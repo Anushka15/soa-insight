@@ -17,7 +17,7 @@ class SoaInsightControllerA {
     }
     @GetMapping("/fetch-from-b")
     public String fetchFromServiceB() {
-        String serviceBUrl = "http://localhost/api/service-b/fetch";
+        String serviceBUrl = "http://nginx/api/service-b/fetch";
         return restTemplate.getForObject(serviceBUrl, String.class);
     }
 }
