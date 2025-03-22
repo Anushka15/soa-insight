@@ -1,2 +1,4 @@
-com/example/SoaInsightWebApp.class
 com/example/controller/SoaInsightControllerWebApp.class
+com/example/SoaInsightWebApp.class
+com/example/models/Course.class
+com/example/controller/SoaInsightControllerWebAppApi.class

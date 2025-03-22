@@ -21,6 +21,16 @@ services:
     networks:
       - app-network
 
+  service-courses:
+    build: ./service-courses
+    container_name: soa-service-courses
+    ports:
+      - "8084:8084"
+    environment:
+      - SPRING_APPLICATION_JSON={"server":{"port":8084}}
+    networks:
+      - app-network
+
   web-app:
     build: ./web-app
     container_name: soa-web-app

@@ -1,14 +1,14 @@
 <nav>
     <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/courses">Courses</a></li>
-        <li th:if="${auth == null}"><a href="/login">Login</a></li>
-        <li th:if="${auth != null}"><a href="/logout">Logout</a></li>
+        <li><a href="/web-app/">Home</a></li>
+        <li><a href="/web-app/courses">Courses</a></li>
+        <li th:if="${auth == null}"><a href="/web-app/login">Login</a></li>
+        <li th:if="${auth != null}"><a href="/web-app/logout">Logout</a></li>
         <li th:if="${auth != null and auth.authorities.?[authority == 'INSTRUCTOR']}">
-            <a href="/manage-courses">Manage Courses</a>
+            <a href="/web-app/manage-courses">Manage Courses</a>
         </li>
         <li th:if="${auth != null and auth.authorities.?[authority == 'ADMIN']}">
-            <a href="/admin">Admin</a>
+            <a href="/web-app/admin">Admin</a>
         </li>
     </ul>
 </nav>
