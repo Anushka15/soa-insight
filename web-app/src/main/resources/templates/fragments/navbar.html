@@ -1,0 +1,14 @@
+<nav>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/courses">Courses</a></li>
+        <li th:if="${auth == null}"><a href="/login">Login</a></li>
+        <li th:if="${auth != null}"><a href="/logout">Logout</a></li>
+        <li th:if="${auth != null and auth.authorities.?[authority == 'INSTRUCTOR']}">
+            <a href="/manage-courses">Manage Courses</a>
+        </li>
+        <li th:if="${auth != null and auth.authorities.?[authority == 'ADMIN']}">
+            <a href="/admin">Admin</a>
+        </li>
+    </ul>
+</nav>
