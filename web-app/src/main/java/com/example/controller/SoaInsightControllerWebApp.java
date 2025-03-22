@@ -5,10 +5,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.stereotype.Controller;
 
 @Controller
-@RequestMapping("/web-app/")
 class SoaInsightControllerWebApp {
-
-
 
     @GetMapping("/")
     public String home() {//home(Model model, Authentication auth) {
