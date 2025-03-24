@@ -1,0 +1,4 @@
+/home/lancelot/Dev/twente/soa-insight/service-environments/src/main/java/com/example/config/KubernetesClientConfig.java
+/home/lancelot/Dev/twente/soa-insight/service-environments/src/main/java/com/example/controller/SoaInsightControllerEnvironments.java
+/home/lancelot/Dev/twente/soa-insight/service-environments/src/main/java/com/example/SoaInsightApplicationEnvironments.java
+/home/lancelot/Dev/twente/soa-insight/service-environments/src/main/java/com/example/service/DeploymentService.java

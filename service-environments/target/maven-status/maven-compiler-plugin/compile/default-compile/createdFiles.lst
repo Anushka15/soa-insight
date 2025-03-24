@@ -1,0 +1,5 @@
+com/example/config/KubernetesClientConfig.class
+com/example/service/DeploymentService$DeploymentInfo.class
+com/example/controller/SoaInsightControllerEnvironments.class
+com/example/SoaInsightApplicationEnvironments.class
+com/example/service/DeploymentService.class

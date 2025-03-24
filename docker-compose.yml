@@ -40,6 +40,16 @@ services:
       - SPRING_APPLICATION_JSON={"server":{"port":8083}}
     networks:
       - app-network
+  
+  service-environments:
+    build: ./service-environments
+    container_name: soa-service-environments
+    ports:
+      - "8085:8085"
+    environment:
+      - SPRING_APPLICATION_JSON={"server":{"port":8085}}
+    networks:
+      - app-network
 
   nginx:
     image: nginx
