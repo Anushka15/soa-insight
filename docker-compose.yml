@@ -31,6 +31,16 @@ services:
     networks:
       - app-network
 
+  service-user-management:
+    build: ./service-user-management
+    container_name: soa-service-user-management
+    ports:
+      - "8085:8085"
+    environment:
+      - SPRING_APPLICATION_JSON={"server":{"port":8085}}
+    networks:
+      - app-network
+
   web-app:
     build: ./web-app
     container_name: soa-web-app
