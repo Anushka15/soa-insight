@@ -11,6 +11,9 @@
   <modules>
     <module>service-a</module>
     <module>service-b</module>
+    <module>service-user-management</module>
+    <module>service-courses</module>
+    <module>web-app</module>
   </modules>
 
   <parent>
