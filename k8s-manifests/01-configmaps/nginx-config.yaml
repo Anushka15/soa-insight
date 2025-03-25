@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: soa-insight
+data:
+  nginx.conf: |
+    events {
+        worker_connections 1024;
+    }
+
+    http {
+        server {
+            listen 80;
+
+            location /api/service-a/ {
+                proxy_pass http://service-a.soa-insight.svc.cluster.local:8081;
+                rewrite ^/api/service-a/(.*)$ /api/service-a/$1 break;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+            }
+
+            location /api/service-b/ {
+                proxy_pass http://service-b.soa-insight.svc.cluster.local:8082;
+                rewrite ^/api/service-b/(.*)$ /api/service-b/$1 break;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+            }
+            
+            location /web-app/ {
+                proxy_pass http://web-app.soa-insight.svc.cluster.local:8083;
+                rewrite ^/web-app/(.*)$ /$1 break;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+            }
+
+            location /api/service-courses/ {
+                proxy_pass http://service-courses.soa-insight.svc.cluster.local:8084;
+                rewrite ^/api/service-courses/(.*)$ /api/service-courses/$1 break;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+            }
+
+            location /api/service-user-management/ {
+                proxy_pass http://service-user-management.soa-insight.svc.cluster.local:8085;
+                rewrite ^/api/service-user-management/(.*)$ /api/service-user-management/$1 break;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+            }
+        }
+    }
