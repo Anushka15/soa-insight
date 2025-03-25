@@ -6,16 +6,16 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
+        <module name="service-user-management" />
+        <module name="web-app" />
+        <module name="service-a" />
+        <module name="service-b" />
+        <module name="service-courses" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
-      <module name="service-a" target="17" />
       <module name="service-a (1)" target="17" />
-      <module name="service-b" target="17" />
-      <module name="service-courses" target="17" />
       <module name="service-environments" target="17" />
-      <module name="soa-insight" target="1.5" />
-      <module name="web-app" target="17" />
     </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
@@ -24,6 +24,7 @@
       <module name="service-a (1)" options="-parameters" />
       <module name="service-b" options="-parameters" />
       <module name="service-courses" options="-parameters" />
+      <module name="service-user-management" options="-parameters" />
       <module name="soa-insight" options="" />
       <module name="web-app" options="-parameters" />
     </option>

@@ -1,0 +1,6 @@
+com/example/controller/SoaInsightControllerCourses.class
+com/swagger/configuration/NotUndefinedValidator.class
+com/example/repository/CourseRepository.class
+com/swagger/configuration/NotUndefined.class
+com/example/models/Course.class
+com/example/SoaInsightApplicationCourses.class
