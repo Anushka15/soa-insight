@@ -5,6 +5,7 @@ import com.example.models.User;
 import com.example.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
@@ -24,16 +25,21 @@ public class SoaInsightControllerUser {
 
     private final UserRepository userRepository;
 
+    // WORKS
     @GetMapping("/hello")
     public String sayHello() {
         return "Hello from User service";
     }
 
+    // WORKS
+    // Getting all users
     @GetMapping("/get-all-users")
     public List<User> get_all_courses() {
         return userRepository.findAll();
     }
 
+    // WORKS
+    // Getting a particular user with userId
     @GetMapping("/{userId}")
     public ResponseEntity<User> getUserById(@PathVariable Long userId) {
         return userRepository.findById(userId)
@@ -41,6 +47,11 @@ public class SoaInsightControllerUser {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    // If not logged in - gives 403
+    // If logged in as a STUDENT - gives 403
+    // Works when logged in as ADMIN
+    // Updating a user with a given userId
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{userId}")
     public ResponseEntity<User> updateUser(@PathVariable Long userId, @RequestBody User updatedUser) {
         return userRepository.findById(userId)
@@ -54,6 +65,11 @@ public class SoaInsightControllerUser {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    // If not logged in - gives 403
+    // If logged in as a STUDENT - gives 403
+    // Works when logged in as ADMIN
+    // Deleting a user with a given userId
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{userId}")
     public ResponseEntity<Void> deleteUser(@PathVariable Long userId) {
         if (!userRepository.existsById(userId)) {
@@ -61,17 +77,6 @@ public class SoaInsightControllerUser {
         }
         userRepository.deleteById(userId);
         return ResponseEntity.noContent().build();
-    }
-
-    private String getCurrentUsername() {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        return auth.getName();
-    }
-
-    private boolean isAdmin() {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        return auth.getAuthorities().stream()
-                .anyMatch(a -> a.getAuthority().equals(Role.ADMIN.toString()));
     }
 
 }

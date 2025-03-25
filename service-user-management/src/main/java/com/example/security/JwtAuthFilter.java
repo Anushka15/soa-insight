@@ -1,5 +1,6 @@
 package com.example.security;
 
+import com.example.models.User;
 import com.example.repository.UserRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -15,6 +16,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
@@ -41,14 +43,21 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         }
 
         String userName = jwtUtil.extractUsername(token);
-        UserDetails user = userRepository.findByUserName(userName)
-                .map(u -> new org.springframework.security.core.userdetails.User(
-                        u.getEmail(), u.getPassword(), List.of())
-                ).orElse(null);
+//        UserDetails user = userRepository.findByUserName(userName)
+//                .map(u -> new org.springframework.security.core.userdetails.User(
+//                        u.getEmail(), u.getPassword(), List.of())
+//                ).orElse(null);
 
-        if (user != null) {
+        Optional<User> user = userRepository.findByUserName(userName);
+        UserDetails userDetails = org.springframework.security.core.userdetails.User
+                .withUsername(user.get().getUserName())
+                .password(user.get().getPassword())
+                .authorities("ROLE_" + user.get().getRole().name()) // ROLE_ADMIN
+                .build();
+
+        if (userDetails != null) {
             UsernamePasswordAuthenticationToken auth =
-                    new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
+                    new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
             SecurityContextHolder.getContext().setAuthentication(auth);
         }
 

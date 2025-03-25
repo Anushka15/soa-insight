@@ -30,6 +30,7 @@ public class User   {
     private String email;
     private String firstName;
     private String lastName;
+    @Enumerated(EnumType.STRING)
     private Role role;
     @CreatedDate
     @Column(updatable = false)
