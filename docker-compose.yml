@@ -62,8 +62,21 @@ services:
       - service-a
       - web-app
       - service-b
+      - postgres
     networks:
       - app-network
+
+  postgres:
+    image: 'postgres:latest'
+    ports:
+      - "15432:5432"
+    env_file:
+      - ./postgres/.env
+    networks:
+      - app-network
+    volumes:
+      - ${PWD}/postgres/db-data/:/var/lib/postgresql/data/
+      - ${PWD}/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
 
 networks:
   app-network:
