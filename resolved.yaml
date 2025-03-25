@@ -1,0 +1,130 @@
+name: soa-insight
+services:
+  nginx:
+    container_name: nginx
+    depends_on:
+      postgres:
+        condition: service_started
+        required: true
+      service-a:
+        condition: service_started
+        required: true
+      service-b:
+        condition: service_started
+        required: true
+      web-app:
+        condition: service_started
+        required: true
+    image: nginx
+    networks:
+      app-network: null
+    ports:
+      - mode: ingress
+        target: 80
+        published: "8080"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /home/lancelot/Dev/twente/soa-insight/nginx.conf
+        target: /etc/nginx/nginx.conf
+        bind:
+          create_host_path: true
+  postgres:
+    environment:
+      PGADMIN_DEFAULT_EMAIL: test@test.com
+      PGADMIN_DEFAULT_PASSWORD: SuPP4rss!!
+      POSTGRES_PASSWORD: SuPP4rss!!
+      POSTGRES_USER: postgres
+    image: postgres:latest
+    networks:
+      app-network: null
+    ports:
+      - mode: ingress
+        target: 5432
+        published: "15432"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /home/lancelot/Dev/twente/soa-insight/postgres/db-data
+        target: /var/lib/postgresql/data
+        bind:
+          create_host_path: true
+      - type: bind
+        source: /home/lancelot/Dev/twente/soa-insight/postgres/init.sql
+        target: /docker-entrypoint-initdb.d/init.sql
+        bind:
+          create_host_path: true
+  service-a:
+    build:
+      context: /home/lancelot/Dev/twente/soa-insight/service-a
+      dockerfile: Dockerfile
+    container_name: soa-service-a
+    environment:
+      SPRING_APPLICATION_JSON: '{"server":{"port":8081}}'
+    networks:
+      app-network: null
+    ports:
+      - mode: ingress
+        target: 8081
+        published: "8081"
+        protocol: tcp
+  service-b:
+    build:
+      context: /home/lancelot/Dev/twente/soa-insight/service-b
+      dockerfile: Dockerfile
+    container_name: soa-service-b
+    environment:
+      SPRING_APPLICATION_JSON: '{"server":{"port":8082}}'
+    networks:
+      app-network: null
+    ports:
+      - mode: ingress
+        target: 8082
+        published: "8082"
+        protocol: tcp
+  service-courses:
+    build:
+      context: /home/lancelot/Dev/twente/soa-insight/service-courses
+      dockerfile: Dockerfile
+    container_name: soa-service-courses
+    environment:
+      SPRING_APPLICATION_JSON: '{"server":{"port":8084}}'
+    networks:
+      app-network: null
+    ports:
+      - mode: ingress
+        target: 8084
+        published: "8084"
+        protocol: tcp
+  service-user-management:
+    build:
+      context: /home/lancelot/Dev/twente/soa-insight/service-user-management
+      dockerfile: Dockerfile
+    container_name: soa-service-user-management
+    environment:
+      SPRING_APPLICATION_JSON: '{"server":{"port":8085}}'
+    networks:
+      app-network: null
+    ports:
+      - mode: ingress
+        target: 8085
+        published: "8085"
+        protocol: tcp
+  web-app:
+    build:
+      context: /home/lancelot/Dev/twente/soa-insight/web-app
+      dockerfile: Dockerfile
+    container_name: soa-web-app
+    environment:
+      SPRING_APPLICATION_JSON: '{"server":{"port":8083}}'
+    networks:
+      app-network: null
+    ports:
+      - mode: ingress
+        target: 8083
+        published: "8083"
+        protocol: tcp
+networks:
+  app-network:
+    name: soa-insight_app-network
+    driver: bridge

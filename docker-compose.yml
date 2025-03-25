@@ -75,8 +75,8 @@ services:
     networks:
       - app-network
     volumes:
-      - ${PWD}/postgres/db-data/:/var/lib/postgresql/data/
-      - ${PWD}/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./postgres/db-data/:/var/lib/postgresql/data/
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
 
 networks:
   app-network:
