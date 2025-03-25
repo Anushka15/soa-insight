@@ -1,9 +1,20 @@
 package com.example.models;
 
+import jakarta.persistence.*;
 
+
+@Entity
+@Table(name = "courses")
 public class Course {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private int id;
+
+    @Column(name = "name")
     private String name;
+
+    @Column(name = "description")
     private String description;
 
     // Constructors, getters, and setters
@@ -12,6 +23,10 @@ public class Course {
         this.id = id;
         this.name = name;
         this.description = description;
+    }
+
+    public Course() {
+
     }
 
     public int getId() {
