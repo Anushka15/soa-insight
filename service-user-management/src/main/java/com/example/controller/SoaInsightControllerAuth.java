@@ -20,11 +20,14 @@ public class SoaInsightControllerAuth {
     public String sayHello() {
         return "Hello from Auth service";
     }
+
+    // WORKS
     @PostMapping("/register")
     public ResponseEntity<String> register(@RequestBody @Valid RegisterUser request) {
         return ResponseEntity.ok(authService.register(request));
     }
 
+    // WORKS - returns token
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@RequestBody @Valid LoginUser request) {
         return ResponseEntity.ok(authService.login(request));
