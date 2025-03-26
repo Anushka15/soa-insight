@@ -1,0 +1,5 @@
+com/example/config/RabbitMQConfig.class
+com/example/controller/SoaInsightControllerA.class
+com/example/messaging/DeployEvent.class
+com/example/messaging/DeployEventConsumer.class
+com/example/SoaInsightApplicationEnvironments.class

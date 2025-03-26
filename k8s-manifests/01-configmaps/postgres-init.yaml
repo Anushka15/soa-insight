@@ -6,19 +6,33 @@ metadata:
 data:
   init.sql: |
     -- Create databases
-    CREATE DATABASE service_courses;
-    -- ...
+      CREATE DATABASE service_courses;
+      CREATE DATABASE service_modules;
+      -- ...
 
-    -- Connect to service_courses database and create its schema
-    \c service_courses;
+      -- Connect to service_courses database and create its schema
+      \c service_courses;
 
-    CREATE TABLE courses (
+      CREATE TABLE courses (
         id SERIAL PRIMARY KEY,
         name VARCHAR(255) NOT NULL,
         description TEXT
-    );
+      );
 
-    INSERT INTO courses (name, description) VALUES
+      INSERT INTO courses (name, description) VALUES
         ('Course 1', 'Description of Course 1'),
         ('Course 2', 'Description of Course 2'),
         ('Course 3', 'Description of Course 3');
+
+      \c service_modules;
+      CREATE TABLE modules (
+        id SERIAL PRIMARY KEY,
+        name VARCHAR(255) NOT NULL,
+        description TEXT,
+        environment_id SERIAL
+      );
+
+      INSERT INTO modules (name, description, environmentId) VALUES
+        ('Module 1', 'Description of Module 1', 1),
+        ('Module 2', 'Description of Module 2', 1),
+        ('Module 3', 'Description of Module 3', 2);

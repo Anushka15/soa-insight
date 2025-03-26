@@ -12,19 +12,19 @@ import java.util.List;
 class SoaInsightControllerCourses {
 
     @Autowired
-    private CourseRepository courseRepository;
+    private CourseRepository moduleRepository;
 
     @GetMapping("/get-all-courses")
     public List<Course> getAllCourses() {
         // log the request
         System.out.println("Request received to get all courses");
         // print the result
-        System.out.println(courseRepository.findAll());
-        return courseRepository.findAll();
+        System.out.println(moduleRepository.findAll());
+        return moduleRepository.findAll();
     }
 
     @PostMapping("/courses")
     public Course createCourse(@RequestBody Course course) {
-        return courseRepository.save(course);
+        return moduleRepository.save(course);
     }
 }

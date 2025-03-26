@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-environments
+  namespace: soa-insight
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: service-environments
+  template:
+    metadata:
+      labels:
+        app: service-environments
+    spec:
+      containers:
+        - name: service-environments
+          image: soa-service-environments
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8086
+          env:
+            - name: SPRING_APPLICATION_JSON
+              value: '{"server":{"port":8086}}'
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-environments
+  namespace: soa-insight
+spec:
+  type: LoadBalancer
+  ports:
+    - port: 8086
+      targetPort: 8086
+  selector:
+    app: service-environments

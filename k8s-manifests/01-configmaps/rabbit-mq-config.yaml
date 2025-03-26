@@ -1,0 +1,83 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rabbitmq-config
+  namespace: soa-insight
+data:
+  rabbitmq.conf: |
+    default_user = guest
+    default_pass = guest
+    default_vhost = /
+    management.tcp.port = 15672
+    management.load_definitions = /etc/rabbitmq/definitions.json
+  
+  definitions.json: |
+    {
+      "users": [
+        {
+          "name": "guest",
+          "password_hash": "BMfxN8drrYcIqXZMr+pWTpDT0nMcOagMduLX0bjr4jwud/pN",
+          "hashing_algorithm": "rabbit_password_hashing_sha256",
+          "tags": "administrator"
+        }
+      ],
+      "vhosts": [
+        {
+          "name": "/"
+        }
+      ],
+      "permissions": [
+        {
+          "user": "guest",
+          "vhost": "/",
+          "configure": ".*",
+          "write": ".*",
+          "read": ".*"
+        }
+      ],
+      "queues": [
+        {
+          "name": "course-events",
+          "vhost": "/",
+          "durable": true,
+          "auto_delete": false,
+          "arguments": {}
+        },
+        {
+          "name": "user-notifications",
+          "vhost": "/",
+          "durable": true,
+          "auto_delete": false,
+          "arguments": {}
+        }
+      ],
+      "exchanges": [
+        {
+          "name": "soa-insight-exchange",
+          "vhost": "/",
+          "type": "topic",
+          "durable": true,
+          "auto_delete": false,
+          "internal": false,
+          "arguments": {}
+        }
+      ],
+      "bindings": [
+        {
+          "source": "soa-insight-exchange",
+          "vhost": "/",
+          "destination": "course-events",
+          "destination_type": "queue",
+          "routing_key": "course.*",
+          "arguments": {}
+        },
+        {
+          "source": "soa-insight-exchange",
+          "vhost": "/",
+          "destination": "user-notifications",
+          "destination_type": "queue",
+          "routing_key": "user.*",
+          "arguments": {}
+        }
+      ]
+    }
