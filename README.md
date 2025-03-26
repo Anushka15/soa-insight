@@ -13,10 +13,12 @@ docker build -t soa-web-app ./web-app
 docker build -t soa-service-a ./service-a
 docker build -t soa-service-b ./service-b
 docker build -t soa-service-courses ./service-courses
+docker build -t soa-service-modules ./service-modules
+docker build -t soa-service-environments ./service-environments
 docker build -t soa-service-user-management ./service-user-management
 ```
 
-## If it's the first time :
+## If it's the first time :
 
 ```bash
 kubectl apply -f k8s-manifests/00-namespace.yaml
@@ -26,6 +28,7 @@ kubectl apply -f k8s-manifests/03-storage/
 kubectl apply -f k8s-manifests/04-database/
 kubectl apply -f k8s-manifests/05-microservices/
 kubectl apply -f k8s-manifests/06-gateway/
+kubectl apply -f k8s-manifests/08-messaging/
 ```
 
 
@@ -50,7 +53,7 @@ You have to run the `package` maven command, rebuild the docker image, then
 
 If you change a yaml file, just `apply` it again, then run :
 ```bash
-kubectl rollout restart deployment nginx -n soa-insight  
+kubectl rollout restart deployment [name of the service] -n soa-insight # name is like : nginx, service-a ...  
 ```
 
 # Useful k8s command
@@ -68,4 +71,5 @@ kubectl logs [pod_name] -n soa-insight # where [pod_name] is like nginx-765d7945
 Want to destroy everything to oblivion ?
 ```bash
 kubectl delete -f k8s-manifests
+sudo rm -rf postgres/db-data # to really delete everything to oblivion
 ```

@@ -40,12 +40,35 @@ data:
                 proxy_set_header Host $host;
                 proxy_set_header X-Real-IP $remote_addr;
             }
+    
+            location /api/service-modules/ {
+                proxy_pass http://service-modules.soa-insight.svc.cluster.local:8087;
+                rewrite ^/api/service-modules/(.*)$ /api/service-modules/$1 break;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+            }
+    
+           location /api/service-environments/ {
+                proxy_pass http://service-environments.soa-insight.svc.cluster.local:8086;
+                rewrite ^/api/service-environments/(.*)$ /api/service-environments/$1 break;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+            }
 
             location /api/service-user-management/ {
                 proxy_pass http://service-user-management.soa-insight.svc.cluster.local:8085;
                 rewrite ^/api/service-user-management/(.*)$ /api/service-user-management/$1 break;
                 proxy_set_header Host $host;
                 proxy_set_header X-Real-IP $remote_addr;
+            }
+
+            location /rabbitmq/ {
+                proxy_pass http://rabbitmq.soa-insight.svc.cluster.local:15672/;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection "upgrade";
             }
         }
     }
