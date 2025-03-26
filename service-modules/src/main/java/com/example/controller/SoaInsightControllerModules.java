@@ -12,11 +12,14 @@ import java.util.List;
 @RequestMapping("/api/service-modules")
 class SoaInsightControllerModules {
 
-    @Autowired
-    private ModuleRepository moduleRepository;
+    private final ModuleRepository moduleRepository;
+    private final DeployEventProducer deployEventProducer;
 
     @Autowired
-    private DeployEventProducer deployEventProducer;
+    public SoaInsightControllerModules(ModuleRepository moduleRepository, DeployEventProducer deployEventProducer) {
+        this.moduleRepository = moduleRepository;
+        this.deployEventProducer = deployEventProducer;
+    }
 
     @GetMapping("/get-all-modules")
     public List<Module> getAllModules() {

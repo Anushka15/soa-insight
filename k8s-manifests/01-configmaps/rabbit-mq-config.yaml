@@ -37,14 +37,7 @@ data:
       ],
       "queues": [
         {
-          "name": "course-events",
-          "vhost": "/",
-          "durable": true,
-          "auto_delete": false,
-          "arguments": {}
-        },
-        {
-          "name": "user-notifications",
+          "name": "deploy-events",
           "vhost": "/",
           "durable": true,
           "auto_delete": false,
@@ -66,17 +59,9 @@ data:
         {
           "source": "soa-insight-exchange",
           "vhost": "/",
-          "destination": "course-events",
+          "destination": "deploy-events",
           "destination_type": "queue",
-          "routing_key": "course.*",
-          "arguments": {}
-        },
-        {
-          "source": "soa-insight-exchange",
-          "vhost": "/",
-          "destination": "user-notifications",
-          "destination_type": "queue",
-          "routing_key": "user.*",
+          "routing_key": "deploy.*",
           "arguments": {}
         }
       ]

@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 public class DeployEvent implements Serializable {
     private int environmentId;
     private String eventType;  // CREATED, UPDATED, DELETED
-    private LocalDateTime timestamp;
+    //private LocalDateTime timestamp;
     
     // Constructors, getters, setters
     
@@ -15,7 +15,7 @@ public class DeployEvent implements Serializable {
     public DeployEvent(int environmentId, String eventType) {
         this.environmentId = environmentId;
         this.eventType = eventType;
-        this.timestamp = LocalDateTime.now();
+        //this.timestamp = LocalDateTime.now();
     }
 
     public int getEnvironmentId() {
@@ -34,12 +34,12 @@ public class DeployEvent implements Serializable {
         this.eventType = eventType;
     }
 
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
+    //public LocalDateTime getTimestamp() {
+    //    return timestamp;
+    //}
 
-    public void setTimestamp(LocalDateTime timestamp) {
-        this.timestamp = timestamp;
-    }
+//    public void setTimestamp(LocalDateTime timestamp) {
+//        this.timestamp = timestamp;
+//    }
 
 }
