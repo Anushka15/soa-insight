@@ -69,8 +69,22 @@ To get the logs of a pod
 kubectl logs [pod_name] -n soa-insight # where [pod_name] is like nginx-765d7945d6-x4xjs
 ```
 
+To connect to the db to debug it
+```bash
+kubectl exec -it postgres-[id that you find using 'get pods'] -n soa-insight -- psql -U postgres
+```
+
+To really reset the DB when doing changes to its schema/data :
+```bash
+kubectl delete deployment postgres -n soa-insight
+kubectl delete pvc postgres-data -n soa-insight
+# then re apply
+kubectl apply -f k8s-manifests/01-configmaps/postgres-init.yaml
+kubectl apply -f k8s-manifests/03-storage/postgres-pvc.yaml
+kubectl apply -f k8s-manifests/04-database/
+```
+
 Want to destroy everything to oblivion ?
 ```bash
 kubectl delete -f k8s-manifests
-sudo rm -rf postgres/db-data # to really delete everything to oblivion
 ```
