@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/service-environments")
-class SoaInsightControllerA {
+class SoaInsightControllerEnvironments {
 
 
     @GetMapping("/hello")

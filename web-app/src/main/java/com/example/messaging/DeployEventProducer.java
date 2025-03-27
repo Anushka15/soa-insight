@@ -4,7 +4,8 @@ import com.example.config.RabbitMQConfig;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
+
+import java.util.UUID;
 
 @Component
 public class DeployEventProducer {
@@ -16,17 +17,17 @@ public class DeployEventProducer {
         this.rabbitTemplate = rabbitTemplate;
     }
 
-    public void publishDeployCreatedEvent(int environmentId) {
+    public void publishDeployCreatedEvent(UUID environmentId) {
         DeployEvent event = new DeployEvent(environmentId, "CREATED");
         rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE_NAME, "deploy.created", event);
     }
 
-    public void publishDeployUpdatedEvent(int environmentId) {
+    public void publishDeployUpdatedEvent(UUID environmentId) {
         DeployEvent event = new DeployEvent(environmentId, "UPDATED");
         rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE_NAME, "deploy.updated", event);
     }
 
-    public void publishDeployDeletedEvent(int environmentId) {
+    public void publishDeployDeletedEvent(UUID environmentId) {
         DeployEvent event = new DeployEvent(environmentId, "DELETED");
         rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE_NAME, "deploy.deleted", event);
     }
