@@ -1,9 +1,10 @@
 package com.example.messaging;
 
 import java.io.Serializable;
+import java.util.UUID;
 
 public class ResultDeployEvent implements Serializable {
-    private int environmentId;
+    private UUID environmentId;
     private String eventType;  // CREATED, UPDATED, DELETED
     private String result_ip;
     private int result_port;
@@ -12,7 +13,7 @@ public class ResultDeployEvent implements Serializable {
 
     public ResultDeployEvent() {}
 
-    public ResultDeployEvent(int environmentId, String eventType, String result_ip, int result_port) {
+    public ResultDeployEvent(UUID environmentId, String eventType, String result_ip, int result_port) {
         this.environmentId = environmentId;
         this.eventType = eventType;
         this.result_ip = result_ip;
@@ -20,11 +21,11 @@ public class ResultDeployEvent implements Serializable {
 
     }
 
-    public int getEnvironmentId() {
+    public UUID getEnvironmentId() {
         return environmentId;
     }
 
-    public void setEnvironmentId(int environmentId) {
+    public void setEnvironmentId(UUID environmentId) {
         this.environmentId = environmentId;
     }
 

@@ -1,3 +1,33 @@
+POST http://192.168.49.2:30994/web-app/api/ask-env-instance?envId=450e8400-e29b-41d4-a716-446655440000
+Content-Length: 94
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.4
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+Received course event: CREATED (ID: 450e8400-e29b-41d4-a716-446655440000)
+Creating instance...
+
+###
+
+POST http://192.168.49.2:30994/web-app/api/ask-env-instance?envId=450e8400-e29b-41d4-a716-446655440000
+Content-Length: 94
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.4
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+Received course event: CREATED (ID: 450e8400-e29b-41d4-a716-446655440000)
+Creating instance...
+
+###
+
+POST http://192.168.49.2:30994/web-app/api/ask-env-instance?envId=450e8400-e29b-41d4-a716-446655440000
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.4
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+content-length: 0
+
+###
+
 POST http://192.168.49.2:31712/web-app/api/ask-env-instance?envId=450e8400-e29b-41d4-a716-446655440000
 User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.4
 Accept-Encoding: br, deflate, gzip, x-gzip
