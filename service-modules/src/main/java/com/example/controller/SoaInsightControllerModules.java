@@ -41,7 +41,7 @@ public class SoaInsightControllerModules {
         module.setTitle(moduleDetails.getTitle());
         module.setText(moduleDetails.getText());
         module.setEnvironmentId(moduleDetails.getEnvironmentId());
-        module.setOrder(moduleDetails.getOrder());
+        module.setNumber(moduleDetails.getNumber());
 
         return moduleRepository.save(module);
     }

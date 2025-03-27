@@ -40,7 +40,7 @@ public class SoaInsightControllerLessons {
 
         lesson.setTitle(lessonDetails.getTitle());
         lesson.setDescription(lessonDetails.getDescription());
-        lesson.setOrder(lessonDetails.getOrder());
+        lesson.setNumber(lessonDetails.getNumber());
 
         return lessonRepository.save(lesson);
     }

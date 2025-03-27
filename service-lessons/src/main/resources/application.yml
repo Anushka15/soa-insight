@@ -1,9 +1,9 @@
 server:
-  port: 8084
+  port: 8088
 
 spring:
   datasource:
-    url: jdbc:postgresql://postgres:5432/service_courses
+    url: jdbc:postgresql://postgres:5432/service_lessons
     username: postgres
     password: SuPP4rss!!
     driver-class-name: org.postgresql.Driver

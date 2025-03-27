@@ -21,8 +21,8 @@ public class Lesson {
     @Column(name = "description")
     private String description;
 
-    @Column(name = "order")
-    private Integer order;
+    @Column(name = "number")
+    private Integer number;
 
     @Column(name = "created_at", nullable = false)
     private OffsetDateTime createdAt;
@@ -35,12 +35,12 @@ public class Lesson {
     public Lesson() {
     }
 
-    public Lesson(UUID id, UUID courseId, String title, String description, Integer order, OffsetDateTime createdAt, OffsetDateTime updatedAt) {
+    public Lesson(UUID id, UUID courseId, String title, String description, Integer number, OffsetDateTime createdAt, OffsetDateTime updatedAt) {
         this.id = id;
         this.courseId = courseId;
         this.title = title;
         this.description = description;
-        this.order = order;
+        this.number = number;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
     }
@@ -77,12 +77,12 @@ public class Lesson {
         this.description = description;
     }
 
-    public Integer getOrder() {
-        return order;
+    public Integer getNumber() {
+        return number;
     }
 
-    public void setOrder(Integer order) {
-        this.order = order;
+    public void setNumber(Integer number) {
+        this.number = number;
     }
 
     public OffsetDateTime getCreatedAt() {

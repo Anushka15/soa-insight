@@ -24,8 +24,8 @@ public class Module {
     @Column(name = "environment_id")
     private UUID environmentId;
 
-    @Column(name = "order")
-    private Integer order;
+    @Column(name = "number")
+    private Integer number;
 
     @Column(name = "created_at", nullable = false)
     private OffsetDateTime createdAt;
@@ -38,13 +38,13 @@ public class Module {
     public Module() {
     }
 
-    public Module(UUID id, UUID lessonId, String title, String text, UUID environmentId, Integer order, OffsetDateTime createdAt, OffsetDateTime updatedAt) {
+    public Module(UUID id, UUID lessonId, String title, String text, UUID environmentId, Integer number, OffsetDateTime createdAt, OffsetDateTime updatedAt) {
         this.id = id;
         this.lessonId = lessonId;
         this.title = title;
         this.text = text;
         this.environmentId = environmentId;
-        this.order = order;
+        this.number = number;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
     }
@@ -89,12 +89,12 @@ public class Module {
         this.environmentId = environmentId;
     }
 
-    public Integer getOrder() {
-        return order;
+    public Integer getNumber() {
+        return number;
     }
 
-    public void setOrder(Integer order) {
-        this.order = order;
+    public void setNumber(Integer number) {
+        this.number = number;
     }
 
     public OffsetDateTime getCreatedAt() {
