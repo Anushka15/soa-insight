@@ -1,6 +1,7 @@
 package com.example.controller;
 
 import com.example.models.Course;
+import com.example.models.CourseResponse;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -22,10 +23,9 @@ class SoaInsightControllerWebAppApi {
 
         // make a request to : http://nginx/api/service-courses/get-all-courses
         // and return the response
-        String url = "http://nginx/api/service-courses/get-all-courses";
-        Course[] courses = restTemplate.getForObject(url, Course[].class);
-        return Arrays.asList(courses);
-
+        String url = "http://nginx/api/service-courses/courses";
+        CourseResponse courseResponse = restTemplate.getForObject(url, CourseResponse.class);
+        return courseResponse.getContent();
     }
 
 }

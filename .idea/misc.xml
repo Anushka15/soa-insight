@@ -7,6 +7,7 @@
         <option value="$PROJECT_DIR$/pom.xml" />
         <option value="$PROJECT_DIR$/service-environments/pom.xml" />
         <option value="$PROJECT_DIR$/service-modules/pom.xml" />
+        <option value="$PROJECT_DIR$/service-lessons/pom.xml" />
       </list>
     </option>
   </component>

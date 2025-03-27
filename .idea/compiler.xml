@@ -12,11 +12,13 @@
         <module name="service-a" />
         <module name="service-b" />
         <module name="service-user-management" />
+        <module name="service-lessons" />
         <module name="service-courses" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="service-a (1)" target="17" />
+      <module name="service-courses (1)" target="17" />
     </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
@@ -25,7 +27,9 @@
       <module name="service-a (1)" options="-parameters" />
       <module name="service-b" options="-parameters" />
       <module name="service-courses" options="-parameters" />
+      <module name="service-courses (1)" options="-parameters" />
       <module name="service-environments" options="-parameters" />
+      <module name="service-lessons" options="-parameters" />
       <module name="service-modules" options="-parameters" />
       <module name="service-user-management" options="-parameters" />
       <module name="soa-insight" options="" />

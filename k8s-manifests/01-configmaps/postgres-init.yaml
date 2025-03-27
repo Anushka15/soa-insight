@@ -7,32 +7,96 @@ data:
   init.sql: |
     -- Create databases
       CREATE DATABASE service_courses;
+      CREATE DATABASE service_lessons;
       CREATE DATABASE service_modules;
-      -- ...
+      CREATE DATABASE service_environments;
+      CREATE DATABASE service_users;
+
+
 
       -- Connect to service_courses database and create its schema
       \c service_courses;
+    
+    CREATE TABLE courses (
+                             id UUID PRIMARY KEY,
+                             title VARCHAR(255) NOT NULL,
+                             description TEXT,
+                             thumbnail VARCHAR(255),
+                             instructor_id UUID NOT NULL,
+                             created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+                             updated_at TIMESTAMP WITH TIME ZONE NOT NULL
+    );
 
-      CREATE TABLE courses (
-        id SERIAL PRIMARY KEY,
-        name VARCHAR(255) NOT NULL,
-        description TEXT
-      );
+    INSERT INTO courses (id, title, description, thumbnail, instructor_id, created_at, updated_at) VALUES
+                             (gen_random_uuid(), 'Course 1', 'Description of Course 1', 'thumbnail1.png', gen_random_uuid(), NOW(), NOW()),
+                             (gen_random_uuid(), 'Course 2', 'Description of Course 2', 'thumbnail2.png', gen_random_uuid(), NOW(), NOW()),
+                             (gen_random_uuid(), 'Course 3', 'Description of Course 3', 'thumbnail3.png', gen_random_uuid(), NOW(), NOW());
+    \c service_lessons;
 
-      INSERT INTO courses (name, description) VALUES
-        ('Course 1', 'Description of Course 1'),
-        ('Course 2', 'Description of Course 2'),
-        ('Course 3', 'Description of Course 3');
+    CREATE TABLE lessons (
+                             id UUID PRIMARY KEY,
+                             course_id UUID NOT NULL,
+                             title VARCHAR(255) NOT NULL,
+                             description TEXT,
+                             order INTEGER,
+                             created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+                             updated_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    );
 
-      \c service_modules;
-      CREATE TABLE modules (
-        id SERIAL PRIMARY KEY,
-        name VARCHAR(255) NOT NULL,
-        description TEXT,
-        environment_id SERIAL
-      );
+    INSERT INTO lessons (id, course_id, title, description, "order", created_at, updated_at) VALUES
+        (gen_random_uuid(), (SELECT id FROM courses LIMIT 1 OFFSET 0), 'Lesson 1', 'Description of Lesson 1', 1, NOW(), NOW()),
+        (gen_random_uuid(), (SELECT id FROM courses LIMIT 1 OFFSET 1), 'Lesson 2', 'Description of Lesson 2', 2, NOW(), NOW()),
+        (gen_random_uuid(), (SELECT id FROM courses LIMIT 1 OFFSET 2), 'Lesson 3', 'Description of Lesson 3', 3, NOW(), NOW());
+        
+    \c service_modules;
 
-      INSERT INTO modules (name, description, environmentId) VALUES
-        ('Module 1', 'Description of Module 1', 1),
-        ('Module 2', 'Description of Module 2', 1),
-        ('Module 3', 'Description of Module 3', 2);
+    CREATE TABLE modules (
+                             id UUID PRIMARY KEY,
+                             lesson_id UUID NOT NULL,
+                             title VARCHAR(255) NOT NULL,
+                             text TEXT,
+                             environment_id UUID,
+                             order INTEGER,
+                             created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+                             updated_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    );
+
+    INSERT INTO modules (id, lesson_id, title, text, environment_id, order, created_at, updated_at) VALUES
+                            (gen_random_uuid(), (SELECT id FROM lessons LIMIT 1 OFFSET 0), 'Module 1', 'Text for Module 1', gen_random_uuid(), 1, NOW(), NOW()),
+                            (gen_random_uuid(), (SELECT id FROM lessons LIMIT 1 OFFSET 1), 'Module 2', 'Text for Module 2', gen_random_uuid(), 2, NOW(), NOW()),
+                            (gen_random_uuid(), (SELECT id FROM lessons LIMIT 1 OFFSET 2), 'Module 3', 'Text for Module 3', gen_random_uuid(), 3, NOW(), NOW());
+
+    \c service_environments;
+
+    CREATE TABLE environments (
+                              id UUID PRIMARY KEY,
+                              name VARCHAR(255) NOT NULL,
+                              description TEXT,
+                              image VARCHAR(255),
+                              created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+                              updated_at TIMESTAMP WITH TIME ZONE NOT NULL
+    );
+    INSERT INTO environments (id, name, description, image, created_at, updated_at) VALUES
+                              (gen_random_uuid(), 'Environment 1', 'Description of Environment 1', 'test-image', NOW(), NOW()),
+                              (gen_random_uuid(), 'Environment 2', 'Description of Environment 2', 'test-image', NOW(), NOW()),
+                              (gen_random_uuid(), 'Environment 3', 'Description of Environment 3', 'test-image', NOW(), NOW());
+    
+    \c
+    service_users;
+    
+    CREATE TABLE users
+    (
+        id         UUID PRIMARY KEY,
+        username   VARCHAR(255)             NOT NULL,
+        email      VARCHAR(255)             NOT NULL,
+        first_name VARCHAR(255),
+        last_name  VARCHAR(255),
+        role       VARCHAR(50) CHECK (role IN ('STUDENT', 'INSTRUCTOR', 'ADMIN')),
+        created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+        updated_at TIMESTAMP WITH TIME ZONE NOT NULL
+    );
+    
+    INSERT INTO users (id, username, email, first_name, last_name, role, created_at, updated_at)
+    VALUES (gen_random_uuid(), 'user1', 'user1@example.com', 'First1', 'Last1', 'STUDENT', NOW(), NOW()),
+           (gen_random_uuid(), 'user2', 'user2@example.com', 'First2', 'Last2', 'INSTRUCTOR', NOW(), NOW()),
+           (gen_random_uuid(), 'user3', 'user3@example.com', 'First3', 'Last3', 'ADMIN', NOW(), NOW());
