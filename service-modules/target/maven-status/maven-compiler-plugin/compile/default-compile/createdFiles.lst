@@ -1,6 +1,7 @@
-com/example/repository/ModuleRepository.class
 com/example/config/RabbitMQConfig.class
+com/example/repository/ModuleRepository.class
 com/example/messaging/DeployEvent.class
+com/example/exceptions/ResourceNotFoundException.class
 com/example/SoaInsightApplicationModules.class
 com/example/models/Module.class
 com/example/messaging/DeployEventProducer.class

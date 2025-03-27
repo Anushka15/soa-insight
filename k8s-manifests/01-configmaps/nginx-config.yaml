@@ -41,6 +41,13 @@ data:
                 proxy_set_header X-Real-IP $remote_addr;
             }
     
+            location /api/service-lessons/ {
+                proxy_pass http://service-lessons.soa-insight.svc.cluster.local:8088;
+                rewrite ^/api/service-lessons/(.*)$ /api/service-lessons/$1 break;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+            }
+    
             location /api/service-modules/ {
                 proxy_pass http://service-modules.soa-insight.svc.cluster.local:8087;
                 rewrite ^/api/service-modules/(.*)$ /api/service-modules/$1 break;

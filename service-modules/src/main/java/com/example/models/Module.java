@@ -1,65 +1,115 @@
 package com.example.models;
 
 import jakarta.persistence.*;
+import java.time.OffsetDateTime;
+import java.util.UUID;
 
 @Entity
 @Table(name = "modules")
 public class Module {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
-    private int id;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "id", nullable = false, updatable = false)
+    private UUID id;
 
-    @Column(name = "name")
-    private String name;
+    @Column(name = "lesson_id", nullable = false)
+    private UUID lessonId;
 
-    @Column(name = "description")
-    private String description;
+    @Column(name = "title", nullable = false)
+    private String title;
+
+    @Column(name = "text")
+    private String text;
 
     @Column(name = "environment_id")
-    private int environment_id;
+    private UUID environmentId;
+
+    @Column(name = "order")
+    private Integer order;
+
+    @Column(name = "created_at", nullable = false)
+    private OffsetDateTime createdAt;
+
+    @Column(name = "updated_at", nullable = false)
+    private OffsetDateTime updatedAt;
 
     // Constructors, getters, and setters
-
-    public Module(int id, String name, String description, int environment_id) {
-        this.id = id;
-        this.name = name;
-        this.description = description;
-        this.environment_id = environment_id;
-    }
 
     public Module() {
     }
 
-    public int getId() {
+    public Module(UUID id, UUID lessonId, String title, String text, UUID environmentId, Integer order, OffsetDateTime createdAt, OffsetDateTime updatedAt) {
+        this.id = id;
+        this.lessonId = lessonId;
+        this.title = title;
+        this.text = text;
+        this.environmentId = environmentId;
+        this.order = order;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+    }
+
+    public UUID getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
-    public String getName() {
-        return name;
+    public UUID getLessonId() {
+        return lessonId;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setLessonId(UUID lessonId) {
+        this.lessonId = lessonId;
     }
 
-    public String getDescription() {
-        return description;
+    public String getTitle() {
+        return title;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setTitle(String title) {
+        this.title = title;
     }
 
-    public int getEnvironmentId() {
-        return environment_id;
+    public String getText() {
+        return text;
     }
 
-    public void setEnvironmentId(int environment_id) {
-        this.environment_id = environment_id;
+    public void setText(String text) {
+        this.text = text;
+    }
+
+    public UUID getEnvironmentId() {
+        return environmentId;
+    }
+
+    public void setEnvironmentId(UUID environmentId) {
+        this.environmentId = environmentId;
+    }
+
+    public Integer getOrder() {
+        return order;
+    }
+
+    public void setOrder(Integer order) {
+        this.order = order;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public OffsetDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(OffsetDateTime updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }
