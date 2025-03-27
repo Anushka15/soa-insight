@@ -1,6 +1,9 @@
 package com.example.config;
 
-import org.springframework.amqp.core.*;
+import org.springframework.amqp.core.Binding;
+import org.springframework.amqp.core.BindingBuilder;
+import org.springframework.amqp.core.Queue;
+import org.springframework.amqp.core.TopicExchange;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
@@ -13,7 +16,9 @@ public class RabbitMQConfig {
 
     public static final String EXCHANGE_NAME = "soa-insight-exchange";
     public static final String DEPLOY_EVENTS_QUEUE = "deploy-events";
+    public static final String RESULT_DEPLOY_EVENTS_QUEUE = "result-deploy-events";
     public static final String DEPLOY_ROUTING_KEY = "deploy.#";
+    public static final String RESULT_DEPLOY_ROUTING_KEY = "result-deploy.#";
 
     @Bean
     public TopicExchange exchange() {
@@ -26,8 +31,19 @@ public class RabbitMQConfig {
     }
 
     @Bean
+    public Queue resultDeployEventsQueue() {
+        return new Queue(RESULT_DEPLOY_EVENTS_QUEUE, true);
+    }
+
+
+    @Bean
     public Binding deployBinding(Queue deployEventsQueue, TopicExchange exchange) {
         return BindingBuilder.bind(deployEventsQueue).to(exchange).with(DEPLOY_ROUTING_KEY);
+    }
+
+    @Bean
+    public Binding resultDeployBinding(Queue resultDeployEventsQueue, TopicExchange exchange) {
+        return BindingBuilder.bind(resultDeployEventsQueue).to(exchange).with(RESULT_DEPLOY_ROUTING_KEY);
     }
 
     @Bean

@@ -2,9 +2,10 @@ package com.example.messaging;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class DeployEvent implements Serializable {
-    private int environmentId;
+    private UUID environmentId;
     private String eventType;  // CREATED, UPDATED, DELETED
     //private LocalDateTime timestamp;
     
@@ -12,17 +13,17 @@ public class DeployEvent implements Serializable {
     
     public DeployEvent() {}
     
-    public DeployEvent(int environmentId, String eventType) {
+    public DeployEvent(UUID environmentId, String eventType) {
         this.environmentId = environmentId;
         this.eventType = eventType;
         //this.timestamp = LocalDateTime.now();
     }
 
-    public int getEnvironmentId() {
+    public UUID getEnvironmentId() {
         return environmentId;
     }
 
-    public void setEnvironmentId(int environmentId) {
+    public void setEnvironmentId(UUID environmentId) {
         this.environmentId = environmentId;
     }
 

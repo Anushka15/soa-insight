@@ -1,3 +1,21 @@
+POST http://192.168.49.2:31712/web-app/api/ask-env-instance?envId=450e8400-e29b-41d4-a716-446655440000
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.4
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+content-length: 0
+
+###
+
+POST http://192.168.49.2:31712/web-app/api/ask-env-instance?envId=450e8400-e29b-41d4-a716-446655440000
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.4
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+content-length: 0
+
+<> 2025-03-27T175715.404.json
+
+###
+
 GET http://localhost:8083/css/styles.css
 User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.4
 Accept-Encoding: br, deflate, gzip, x-gzip
