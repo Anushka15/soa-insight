@@ -1,0 +1,5 @@
+com/example/repository/ModuleRepository.class
+com/example/models/Module.class
+com/example/exceptions/ResourceNotFoundException.class
+com/example/controller/SoaInsightControllerModules.class
+com/example/SoaInsightApplicationModules.class

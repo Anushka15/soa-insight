@@ -6,15 +6,20 @@ import com.example.dto.RegisterUser;
 import com.example.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
-@RequiredArgsConstructor
 public class SoaInsightControllerAuth {
 
     private final AuthService authService;
+
+    @Autowired
+    public SoaInsightControllerAuth(AuthService authService) {
+        this.authService = authService;
+    }
 
     @GetMapping("/hello")
     public String sayHello() {
