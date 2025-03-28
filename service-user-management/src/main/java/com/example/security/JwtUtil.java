@@ -5,6 +5,7 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
@@ -17,6 +18,11 @@ import java.util.Date;
 public class JwtUtil {
 
     private final RefreshSecret refreshSecret;
+
+    @Autowired
+    public JwtUtil(RefreshSecret refreshSecret) {
+        this.refreshSecret = refreshSecret;
+    }
 
     private Key SECRET_KEY;
     private final long EXPIRATION_MS = 86400000; // 1 day

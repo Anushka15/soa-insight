@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home</title>
+    <link rel="stylesheet" th:href="@{/web-app/css/styles.css}">
+    <script>
+        // fetch /api/get-all-courses and append the ocntent in the container
+        fetch('/web-app/api/get-all-courses')
+            .then(response => response.json())
+            .then(data => {
+                let container = document.querySelector('.container');
+                let courses = data.map(course => {
+                    return `<div class="course">
+                        <h2>${course.title}</h2>
+                        <p>${course.description}</p>
+                    </div>`;
+                });
+                container.innerHTML = courses.join('');
+            });
+    </script>
+</head>
+<body>
+<div th:insert="fragments/navbar :: nav"></div>
+<div class="container">
+    <h1>Welcome to the Courses pages</h1>
+
+</div>
+</body>
+</html>
