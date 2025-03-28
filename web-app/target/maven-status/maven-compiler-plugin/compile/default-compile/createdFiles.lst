@@ -1,6 +1,0 @@
-com/example/config/RabbitMQConfig.class
-com/example/messaging/DeployEvent.class
-com/example/models/CourseResponse.class
-com/example/messaging/DeployEventProducer.class
-com/example/messaging/ResultDeployEventConsumer.class
-com/example/messaging/ResultDeployEvent.class

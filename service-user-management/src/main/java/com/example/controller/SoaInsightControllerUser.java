@@ -34,7 +34,7 @@ public class SoaInsightControllerUser {
     // WORKS
     // Getting all users
     @GetMapping("/get-all-users")
-    public List<User> get_all_courses() {
+    public List<User> get_all_users() {
         return userRepository.findAll();
     }
 
