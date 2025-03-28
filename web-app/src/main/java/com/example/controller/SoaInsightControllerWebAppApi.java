@@ -43,7 +43,7 @@ class SoaInsightControllerWebAppApi {
 
     @GetMapping("/get-all-users")
     public List<User> get_all_users() {
-        String url = "http://nginx/api/service-users/get-all-users";
+        String url = "http://nginx/api/users/get-all-users";
         RestResponse<User> userResponse = restTemplate.getForObject(url, RestResponse.class);
         return userResponse.getContent();
     }
