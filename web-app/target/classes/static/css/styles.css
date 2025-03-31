@@ -53,3 +53,12 @@ p {
     line-height: 1.5;
     margin-bottom: 20px;
 }
+
+.course, .lesson {
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.course:hover, .lesson:hover {
+    background-color: #f0f0f0;
+}

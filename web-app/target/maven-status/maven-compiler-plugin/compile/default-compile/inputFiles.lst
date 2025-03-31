@@ -7,8 +7,10 @@
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/messaging/ResultDeployEvent.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/messaging/DeployEvent.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/Role.java
+/home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/Module.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/controller/SoaInsightControllerWebAppApi.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/RestResponse.java
+/home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/Lesson.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/controller/SoaInsightControllerWebApp.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/LoginHistory.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/AuthRequest.java
