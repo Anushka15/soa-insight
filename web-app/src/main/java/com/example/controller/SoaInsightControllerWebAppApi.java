@@ -2,6 +2,8 @@ package com.example.controller;
 
 import com.example.messaging.DeployEventProducer;
 import com.example.models.Course;
+import com.example.models.Lesson;
+import com.example.models.Module;
 import com.example.models.RestResponse;
 import com.example.models.User;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,5 +48,19 @@ class SoaInsightControllerWebAppApi {
         String url = "http://nginx/api/users/get-all-users";
         RestResponse<User> userResponse = restTemplate.getForObject(url, RestResponse.class);
         return userResponse.getContent();
+    }
+
+    @GetMapping("/get-lessons/{courseId}")
+    public List<Lesson> getLessonByCourseId(@PathVariable UUID courseId) {
+        String url = "http://nginx/api/service-lessons/" + courseId + "/lessons";
+        List<Lesson> lessonResponse = restTemplate.getForObject(url, List.class);
+        return lessonResponse;
+    }
+
+    @GetMapping("/get-modules/{lessonId}")
+    public List<Module> getModulesByLessonId(@PathVariable UUID lessonId) {
+        String url = "http://nginx/api/service-modules/" + lessonId + "/modules";
+        List<Module> moduleResponse = restTemplate.getForObject(url, List.class);
+        return moduleResponse;
     }
 }
