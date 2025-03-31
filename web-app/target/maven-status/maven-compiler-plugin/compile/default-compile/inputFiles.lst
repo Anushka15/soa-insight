@@ -12,6 +12,7 @@
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/RestResponse.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/Lesson.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/controller/SoaInsightControllerWebApp.java
+/home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/RunningInstance.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/LoginHistory.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/AuthRequest.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/config/RabbitMQConfig.java
