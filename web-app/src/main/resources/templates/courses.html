@@ -5,6 +5,54 @@
     <link rel="stylesheet" th:href="@{/web-app/css/styles.css}">
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            setInterval(fetchRunningInstances, 3000);
+
+            function fetchRunningInstances() {
+                fetch('/web-app/api/running-instances')
+                    .then(response => response.json())
+                    .then(data => {
+                        let container = document.querySelector('.running-instances-container');
+                        let instances = data.map(instance => {
+                            return `<div class="instance">
+                                <h3>${instance.name}</h3>
+                                <p>IP: ${instance.ipAddress}</p>
+                                <p>Port: ${instance.port}</p>
+                                <button onclick="restartInstance('${instance.id}')">Restart</button>
+                                <button onclick="terminateInstance('${instance.id}')">Terminate</button>
+                            </div>`;
+                        });
+                        container.innerHTML = instances.join('');
+                    });
+            }
+
+            function restartInstance(instanceId) {
+                fetch(`/web-app/api/restart-instance/${instanceId}`, {
+                    method: 'POST'
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        alert('Instance restarted successfully!');
+                    })
+                    .catch(error => {
+                        console.error('Error restarting instance:', error);
+                    });
+            }
+
+            function terminateInstance(instanceId) {
+                fetch(`/web-app/api/terminate-instance/${instanceId}`, {
+                    method: 'POST'
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        alert('Instance terminated successfully!');
+                    })
+                    .catch(error => {
+                        console.error('Error terminating instance:', error);
+                    });
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
             fetchCourses();
 
             function fetchCourses() {
@@ -81,8 +129,11 @@
 </head>
 <body>
 <div th:insert="fragments/navbar :: nav"></div>
-<div class="container">
-    <h1>Welcome to the Courses pages</h1>
+<div class="main-grid">
+    <div class="container">
+        <h1>Welcome to the Courses pages</h1>
+    </div>
+    <div class="running-instances-container"></div>
 </div>
 </body>
 </html>

@@ -1,15 +1,14 @@
 package com.example.controller;
 
 import com.example.messaging.DeployEventProducer;
-import com.example.models.Course;
-import com.example.models.Lesson;
+import com.example.models.*;
 import com.example.models.Module;
-import com.example.models.RestResponse;
-import com.example.models.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
@@ -63,4 +62,14 @@ class SoaInsightControllerWebAppApi {
         List<Module> moduleResponse = restTemplate.getForObject(url, List.class);
         return moduleResponse;
     }
+
+    @GetMapping("/running-instances")
+    public List<RunningInstance> running_instances() {
+        RunningInstance test1 = new RunningInstance("1","Env1", "1.1.1.1","1337");
+        RunningInstance test2 = new RunningInstance("2","Env2", "2.2.2.2","1337");
+        return new ArrayList<RunningInstance>(Arrays.asList(test1, test2));
+
+    }
+
+
 }

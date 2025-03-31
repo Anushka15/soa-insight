@@ -7,6 +7,7 @@ com/example/models/AuthResponse.class
 com/example/models/Module.class
 com/example/controller/SoaInsightControllerWebAppApi.class
 com/example/messaging/DeployEventProducer.class
+com/example/models/RunningInstance.class
 com/example/messaging/ResultDeployEventConsumer.class
 com/example/models/Lesson.class
 com/example/controller/SoaInsightControllerWebApp.class
