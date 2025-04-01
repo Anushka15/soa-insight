@@ -1,6 +1,7 @@
 package com.example.messaging;
 
 import com.example.config.RabbitMQConfig;
+import com.example.models.BasicDeployedEnvironment;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -17,8 +18,8 @@ public class ResultDeployEventProducer {
         this.rabbitTemplate = rabbitTemplate;
     }
 
-    public void publishDeployCreatedEvent(UUID environmentId, String result_ip, int result_port, UUID correlationId, String queueName) {
-        ResultDeployEvent event = new ResultDeployEvent(environmentId, "CREATED", result_ip, result_port);
+    public void publishDeployCreatedEvent(UUID environmentId, BasicDeployedEnvironment basicDeployedEnvironment, UUID correlationId, String queueName) {
+        ResultDeployEvent event = new ResultDeployEvent(environmentId, "CREATED", basicDeployedEnvironment.getResultIp(), basicDeployedEnvironment.getResultPort());
         event.setCorrelationId(correlationId);
         event.setQueueName(queueName);
         rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE_NAME, "result-deploy." + correlationId, event);

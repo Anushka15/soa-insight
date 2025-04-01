@@ -1,7 +1,11 @@
-com/example/messaging/ResultDeployEventProducer.class
 com/example/config/RabbitMQConfig.class
+com/example/messaging/ResultDeployEventProducer.class
+com/example/models/BasicDeployedEnvironment.class
 com/example/messaging/DeployEvent.class
-com/example/messaging/DeployEventConsumer.class
 com/example/controller/SoaInsightControllerEnvironments.class
+com/example/messaging/DeployEventConsumer.class
 com/example/SoaInsightApplicationEnvironments.class
 com/example/messaging/ResultDeployEvent.class
+com/example/repository/EnvironmentsRepository.class
+com/example/models/Environment.class
+com/example/service/DeploymentService.class
