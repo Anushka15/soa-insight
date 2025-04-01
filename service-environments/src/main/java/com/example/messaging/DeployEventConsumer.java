@@ -17,16 +17,18 @@ public class DeployEventConsumer {
 
     @RabbitListener(queues = "deploy-events")
     public void receiveDeployEvent(DeployEvent event) {
-        System.out.println("Received course event: " + event.getEventType() + 
-                           " (ID: " + event.getEnvironmentId() + ")");
-        
+        System.out.println("Received course event: " + event.getEventType() +
+                " (ID: " + event.getEnvironmentId() + ")");
+
         switch (event.getEventType()) {
             case "CREATED":
                 System.out.println("Creating instance...");
-                // TODO
-                resultDeployEventProducer.publishDeployCreatedEvent(event.getEnvironmentId(), "0.0.0.0", 1337);
-
-                // notificationService.notifyUsersAboutNewCourse(event);
+                resultDeployEventProducer.publishDeployCreatedEvent(
+                        event.getEnvironmentId(),
+                        "0.0.0.0",
+                        1337,
+                        event.getCorrelationId(),
+                        event.getResultQueue());
                 break;
             case "UPDATED":
                 // notificationService.notifyUsersAboutCourseUpdate(event);

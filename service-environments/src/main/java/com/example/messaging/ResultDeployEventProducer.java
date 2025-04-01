@@ -17,18 +17,20 @@ public class ResultDeployEventProducer {
         this.rabbitTemplate = rabbitTemplate;
     }
 
-    public void publishDeployCreatedEvent(UUID environmentId, String result_ip, int result_port) {
+    public void publishDeployCreatedEvent(UUID environmentId, String result_ip, int result_port, UUID correlationId, String queueName) {
         ResultDeployEvent event = new ResultDeployEvent(environmentId, "CREATED", result_ip, result_port);
-        rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE_NAME, "result-deploy.created", event);
+        event.setCorrelationId(correlationId);
+        event.setQueueName(queueName);
+        rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE_NAME, "result-deploy." + correlationId, event);
     }
 
-    public void publishDeployUpdatedEvent(UUID environmentId) {
-        DeployEvent event = new DeployEvent(environmentId, "UPDATED");
-        rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE_NAME, "result-deploy.updated", event);
-    }
-
-    public void publishDeployDeletedEvent(UUID environmentId) {
-        DeployEvent event = new DeployEvent(environmentId, "DELETED");
-        rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE_NAME, "result-deploy.deleted", event);
-    }
+//    public void publishDeployUpdatedEvent(UUID environmentId) {
+//        DeployEvent event = new DeployEvent(environmentId, "UPDATED");
+//        rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE_NAME, "result-deploy.updated", event);
+//    }
+//
+//    public void publishDeployDeletedEvent(UUID environmentId) {
+//        DeployEvent event = new DeployEvent(environmentId, "DELETED");
+//        rabbitTemplate.convertAndSend(RabbitMQConfig.EXCHANGE_NAME, "result-deploy.deleted", event);
+//    }
 }
