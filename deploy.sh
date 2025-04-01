@@ -9,4 +9,5 @@ kubectl apply -f k8s-manifests/04-database/
 kubectl apply -f k8s-manifests/05-microservices/
 kubectl apply -f k8s-manifests/06-gateway/
 kubectl apply -f k8s-manifests/08-messaging/
+kubectl apply -f k8s-manifests/09-rbac/
 echo "Deployment complete!"

@@ -4,14 +4,23 @@ import com.example.models.BasicDeployedEnvironment;
 import com.example.models.Environment;
 import com.example.repository.EnvironmentsRepository;
 import com.example.service.DeploymentService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import java.util.Random;
+
+import com.rabbitmq.client.Channel;
+import org.springframework.messaging.handler.annotation.Header;
+import org.springframework.amqp.support.AmqpHeaders;
+import java.io.IOException;
+
+import java.io.IOException;
 
 @Component
 public class DeployEventConsumer {
+
+    private static final Logger logger = LoggerFactory.getLogger(DeployEventConsumer.class);
 
     private final ResultDeployEventProducer resultDeployEventProducer;
     private final DeploymentService deploymentService;
@@ -24,34 +33,51 @@ public class DeployEventConsumer {
         this.environmentsRepository = environmentsRepository;
     }
 
-    @RabbitListener(queues = "deploy-events")
-    public void receiveDeployEvent(DeployEvent event) {
-        Random random = new Random();
+    @RabbitListener(queues = "deploy-events", ackMode = "MANUAL")
+    public void receiveDeployEvent(DeployEvent event, Channel channel,
+                                   @Header(AmqpHeaders.DELIVERY_TAG) long deliveryTag) {
+        logger.info("Received deploy event: {} (ID: {})", event.getEventType(), event.getEnvironmentId());
 
-        System.out.println("Received course event: " + event.getEventType() +
-                " (ID: " + event.getEnvironmentId() + ")");
-
-
-        switch (event.getEventType()) {
-            case "CREATED":
-                Environment environment = environmentsRepository.findById(event.getEnvironmentId()).orElse(null);
-                if (environment != null) {
-                    System.out.println("Creating instance...");
-                    BasicDeployedEnvironment basicDeployedEnvironment = deploymentService.deploy(environment);
-                    resultDeployEventProducer.publishDeployCreatedEvent(
-                            event.getEnvironmentId(),
-                            basicDeployedEnvironment,
-                            event.getCorrelationId(),
-                            event.getResultQueue());
-                }
-
-                break;
-            case "UPDATED":
-                // notificationService.notifyUsersAboutCourseUpdate(event);
-                break;
-            case "DELETED":
-                // notificationService.notifyUsersAboutCourseRemoval(event);
-                break;
+        try {
+            switch (event.getEventType()) {
+                case "CREATED":
+                    Environment environment = environmentsRepository.findById(event.getEnvironmentId()).orElse(null);
+                    if (environment != null) {
+                        logger.info("Creating instance for environmentId: {} with correlationId: {}",
+                                event.getEnvironmentId(), event.getCorrelationId());
+                        BasicDeployedEnvironment basicDeployedEnvironment =
+                                deploymentService.deploy(environment, event.getCorrelationId());
+                        resultDeployEventProducer.publishDeployCreatedEvent(
+                                event.getEnvironmentId(),
+                                basicDeployedEnvironment,
+                                event.getCorrelationId(),
+                                event.getResultQueue());
+                    } else {
+                        logger.warn("Environment not found for ID: {}", event.getEnvironmentId());
+                    }
+                    break;
+                case "UPDATED":
+                    // notificationService.notifyUsersAboutCourseUpdate(event);
+                    break;
+                case "DELETED":
+                    // notificationService.notifyUsersAboutCourseRemoval(event);
+                    break;
+                default:
+                    logger.warn("Unknown event type: {}", event.getEventType());
+            }
+            // Acknowledge the message was processed successfully
+            channel.basicAck(deliveryTag, false);
+        } catch (Exception e) {
+            logger.error("Error while processing event for environmentId: {} with correlationId: {}",
+                    event.getEnvironmentId(), event.getCorrelationId(), e);
+            try {
+                // Acknowledge the message even though there was an error
+                // false = don't requeue
+                channel.basicReject(deliveryTag, false);
+                // Alternative: channel.basicAck(deliveryTag, false);
+            } catch (IOException ioException) {
+                logger.error("Error acknowledging message", ioException);
+            }
         }
     }
 }

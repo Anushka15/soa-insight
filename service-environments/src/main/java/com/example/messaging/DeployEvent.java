@@ -55,6 +55,7 @@ public class DeployEvent implements Serializable {
         this.resultQueue = resultQueue;
     }
 
+
     //public LocalDateTime getTimestamp() {
     //    return timestamp;
     //}

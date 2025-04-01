@@ -10,6 +10,8 @@ import io.kubernetes.client.openapi.apis.AppsV1Api;
 import io.kubernetes.client.openapi.apis.CoreV1Api;
 import io.kubernetes.client.openapi.models.*;
 import io.kubernetes.client.util.Config;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -18,7 +20,11 @@ import java.util.*;
 @Service
 public class DeploymentService {
 
-    public BasicDeployedEnvironment deploy(Environment environment) {
+    private static final Logger logger = LoggerFactory.getLogger(DeploymentService.class);
+
+    public BasicDeployedEnvironment deploy(Environment environment, UUID correlationId) {
+        logger.info("Starting deployment for environment: {} with correlationId: {}", environment.getId(), correlationId);
+
         String resultIp = null;
         int resultPort = 0;
 
@@ -31,7 +37,7 @@ public class DeploymentService {
             CoreV1Api coreApi = new CoreV1Api();
 
             String namespace = "soa-insight";
-            String deploymentName = "env-" + environment.getId().toString().substring(0, 8);
+            String deploymentName = "env-" + environment.getId().toString().substring(0, 8) + "-" + correlationId;
             String serviceName = deploymentName;
 
             // Create labels
@@ -63,6 +69,8 @@ public class DeploymentService {
 
             // Create the deployment
             appsApi.createNamespacedDeployment(namespace, deployment, null, null, null, null);
+            logger.info("Deployment created: {}", deploymentName);
+
             // Create service spec - NodePort type to make it accessible externally
             V1ServiceSpec serviceSpec = new V1ServiceSpec()
                     .selector(labels)
@@ -82,6 +90,7 @@ public class DeploymentService {
 
             // Create the service
             V1Service createdService = coreApi.createNamespacedService(namespace, service, null, null, null, null);
+            logger.info("Service created: {}", serviceName);
 
             // Get the nodePort that was assigned
             resultPort = createdService.getSpec().getPorts().get(0).getNodePort();
@@ -110,9 +119,14 @@ public class DeploymentService {
 
         } catch (ApiException | IOException e) {
             e.printStackTrace();
+            if (e instanceof ApiException) {
+                ApiException apiException = (ApiException) e;
+                System.err.println("Response body: " + apiException.getResponseBody());
+            }
             throw new RuntimeException("Failed to deploy environment: " + e.getMessage());
         }
 
+        logger.info("Deployment completed for environment: {} with correlationId: {}", environment.getId(), correlationId);
         return new BasicDeployedEnvironment(resultIp, resultPort);
     }
 }
