@@ -58,19 +58,18 @@ class SoaInsightControllerWebAppApi {
         return moduleResponse;
     }
 
-    @GetMapping("/running-instances")
-    public List<RunningInstance> running_instances() {
-        RunningInstance test1 = new RunningInstance("1","Env1", "1.1.1.1","1337");
-        RunningInstance test2 = new RunningInstance("2","Env2", "2.2.2.2","1337");
-        return new ArrayList<RunningInstance>(Arrays.asList(test1, test2));
+    @GetMapping("/running-instance/{correlationId}")
+    public DeploymentStatus running_instances(@PathVariable UUID correlationId) {
+
+        return TEMPORARYDEMORunningInstancesMap.runningInstancesMap.get(correlationId);
 
     }
 
     @GetMapping("/deploy-environment/{envId}")
-    public UUID deploy_environment(@PathVariable UUID envId) {
+    public ResponseEntity<UUID> deploy_environment(@PathVariable UUID envId) {
         UUID correlationId = UUID.randomUUID();
         deployEventProducer.publishDeployCreatedEvent(envId, correlationId);
-        return ResponseEntity.ok(correlationId).getBody();
+        return ResponseEntity.ok(correlationId);
     }
 
 

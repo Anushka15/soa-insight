@@ -5,6 +5,7 @@ com/example/messaging/DeployEventProducer.class
 com/example/models/RunningInstance.class
 com/example/messaging/ResultDeployEventConsumer.class
 com/example/models/DeploymentStatus.class
+com/example/models/TEMPORARYDEMORunningInstancesMap.class
 com/example/models/Lesson.class
 com/example/controller/SoaInsightControllerWebApp.class
 com/example/messaging/ResultDeployEvent.class
