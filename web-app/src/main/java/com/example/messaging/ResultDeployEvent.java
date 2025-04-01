@@ -1,13 +1,33 @@
 package com.example.messaging;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.io.Serializable;
 import java.util.UUID;
 
 public class ResultDeployEvent implements Serializable {
+    @JsonProperty("environmentId")
     private UUID environmentId;
-    private String eventType;  // CREATED, UPDATED, DELETED
+
+    @JsonProperty("status")
+    private String status;
+
+    @JsonProperty("eventType")
+    private String eventType;
+
+
+    @JsonProperty("result_ip")
     private String result_ip;
+
+    @JsonProperty("result_port")
     private int result_port;
+
+    @JsonProperty("correlationId")
+    private UUID correlationId;
+
+    @JsonProperty("queueName")
+    private String queueName;
+
 
     // Constructors, getters, setters
 
@@ -52,5 +72,22 @@ public class ResultDeployEvent implements Serializable {
     public void setResult_port(int result_port) {
         this.result_port = result_port;
     }
+
+    public UUID getCorrelationId() {
+        return correlationId;
+    }
+
+    public void setCorrelationId(UUID correlationId) {
+        this.correlationId = correlationId;
+    }
+
+    public String getQueueName() {
+        return queueName;
+    }
+
+    public void setQueueName(String queueName) {
+        this.queueName = queueName;
+    }
+
 
 }

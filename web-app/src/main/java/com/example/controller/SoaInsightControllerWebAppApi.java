@@ -4,6 +4,7 @@ import com.example.messaging.DeployEventProducer;
 import com.example.models.*;
 import com.example.models.Module;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
 
@@ -35,12 +36,6 @@ class SoaInsightControllerWebAppApi {
         return courseResponse.getContent();
     }
 
-    // make a mapping that received a UUID environmentId
-    @PostMapping("/ask-env-instance")
-    public void ask_env_instance(@RequestParam UUID envId) {
-        deployEventProducer.publishDeployCreatedEvent(envId);
-
-    }
 
     @GetMapping("/get-all-users")
     public List<User> get_all_users() {
@@ -69,6 +64,13 @@ class SoaInsightControllerWebAppApi {
         RunningInstance test2 = new RunningInstance("2","Env2", "2.2.2.2","1337");
         return new ArrayList<RunningInstance>(Arrays.asList(test1, test2));
 
+    }
+
+    @GetMapping("/deploy-environment/{envId}")
+    public UUID deploy_environment(@PathVariable UUID envId) {
+        UUID correlationId = UUID.randomUUID();
+        deployEventProducer.publishDeployCreatedEvent(envId, correlationId);
+        return ResponseEntity.ok(correlationId).getBody();
     }
 
 
