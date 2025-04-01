@@ -17,9 +17,12 @@
         //     });
         // }
 
+        let correlationIds = [];
+
             function deployEnvironment(moduleId) {
                 fetch(`/web-app/api/deploy-environment/${moduleId}`)
-                    .then(response => console.log(response))
+                    .then(response => response.json())
+                    .then(correlationId => correlationIds.push(correlationId))
 
                     // .then(correlationId => {
                     //     // Subscribe to specific topic for this deployment
@@ -43,53 +46,58 @@
             }
 
         
-        // document.addEventListener('DOMContentLoaded', () => {
-        //     setInterval(fetchRunningInstances, 3000);
+        document.addEventListener('DOMContentLoaded', () => {
+            setInterval(fetchRunningInstances, 3000);
 
-        //     function fetchRunningInstances() {
-        //         fetch('/web-app/api/running-instances')
-        //             .then(response => response.json())
-        //             .then(data => {
-        //                 let container = document.querySelector('.running-instances-container');
-        //                 let instances = data.map(instance => {
-        //                     return `<div class="instance">
-        //                         <h3>${instance.name}</h3>
-        //                         <p>IP: ${instance.ipAddress}</p>
-        //                         <p>Port: ${instance.port}</p>
-        //                         <button onclick="restartInstance('${instance.id}')">Restart</button>
-        //                         <button onclick="terminateInstance('${instance.id}')">Terminate</button>
-        //                     </div>`;
-        //                 });
-        //                 container.innerHTML = instances.join('');
-        //             });
-        //     }
+            function fetchRunningInstances() {
+                let container = document.querySelector('.running-instances-container');
+                container.innerHTML = ''; // Clear the container
 
-        //     function restartInstance(instanceId) {
-        //         fetch(`/web-app/api/restart-instance/${instanceId}`, {
-        //             method: 'POST'
-        //         })
-        //             .then(response => response.json())
-        //             .then(data => {
-        //                 alert('Instance restarted successfully!');
-        //             })
-        //             .catch(error => {
-        //                 console.error('Error restarting instance:', error);
-        //             });
-        //     }
+                correlationIds.forEach(correlationId => {
+                    fetch(`/web-app/api/running-instance/${correlationId}`)
+                        .then(response => response.json())
+                        .then(instance => {
+                            let instanceHtml = `<div class="instance">
+                                <h3>${instance.environmentId}</h3>
+                                <p>IP: ${instance.ipAddress}</p>
+                                <p>Port: ${instance.port}</p>
+                                <button onclick="restartInstance('${instance.correlationId}')">Restart</button>
+                                <button onclick="terminateInstance('${instance.correlationId}')">Terminate</button>
+                            </div>`;
+                            container.innerHTML += instanceHtml;
+                        })
+                        .catch(error => {
+                            console.error('Error fetching running instance:', error);
+                        });
+                });
+            }
 
-        //     function terminateInstance(instanceId) {
-        //         fetch(`/web-app/api/terminate-instance/${instanceId}`, {
-        //             method: 'POST'
-        //         })
-        //             .then(response => response.json())
-        //             .then(data => {
-        //                 alert('Instance terminated successfully!');
-        //             })
-        //             .catch(error => {
-        //                 console.error('Error terminating instance:', error);
-        //             });
-        //     }
-        // });
+            function restartInstance(instanceId) {
+                fetch(`/web-app/api/restart-instance/${instanceId}`, {
+                    method: 'POST'
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        alert('Instance restarted successfully!');
+                    })
+                    .catch(error => {
+                        console.error('Error restarting instance:', error);
+                    });
+            }
+
+            function terminateInstance(instanceId) {
+                fetch(`/web-app/api/terminate-instance/${instanceId}`, {
+                    method: 'POST'
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        alert('Instance terminated successfully!');
+                    })
+                    .catch(error => {
+                        console.error('Error terminating instance:', error);
+                    });
+            }
+        });
 
         document.addEventListener('DOMContentLoaded', () => {
             fetchCourses();

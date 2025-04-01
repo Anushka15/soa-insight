@@ -2,6 +2,7 @@ package com.example.messaging;
 
 import com.example.controller.WebSocketController;
 import com.example.models.DeploymentStatus;
+import com.example.models.TEMPORARYDEMORunningInstancesMap;
 import org.springframework.amqp.rabbit.annotation.Exchange;
 import org.springframework.amqp.rabbit.annotation.Queue;
 import org.springframework.amqp.rabbit.annotation.QueueBinding;
@@ -43,6 +44,8 @@ public class ResultDeployEventConsumer {
         System.out.println(status.toString());
 
         //webSocketController.sendDeploymentStatus(status);
+
+        TEMPORARYDEMORunningInstancesMap.runningInstancesMap.put(status.getCorrelationId(), status);
 
         // Clean up the queue after processing
         if (rabbitAdmin.getQueueProperties(event.getQueueName()) != null) {

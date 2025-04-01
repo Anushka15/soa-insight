@@ -4,6 +4,7 @@ import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import java.util.Random;
 
 @Component
 public class DeployEventConsumer {
@@ -17,6 +18,8 @@ public class DeployEventConsumer {
 
     @RabbitListener(queues = "deploy-events")
     public void receiveDeployEvent(DeployEvent event) {
+        Random random = new Random();
+
         System.out.println("Received course event: " + event.getEventType() +
                 " (ID: " + event.getEnvironmentId() + ")");
 
@@ -26,7 +29,7 @@ public class DeployEventConsumer {
                 resultDeployEventProducer.publishDeployCreatedEvent(
                         event.getEnvironmentId(),
                         "0.0.0.0",
-                        1337,
+                        random.nextInt(3000)+5000,
                         event.getCorrelationId(),
                         event.getResultQueue());
                 break;

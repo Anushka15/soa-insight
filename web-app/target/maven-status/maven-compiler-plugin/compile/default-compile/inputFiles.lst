@@ -12,6 +12,7 @@
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/Role.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/Module.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/controller/SoaInsightControllerWebAppApi.java
+/home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/TEMPORARYDEMORunningInstancesMap.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/DeploymentStatus.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/RestResponse.java
 /home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/com/example/models/Lesson.java
