@@ -62,11 +62,11 @@ data:
     );
 
     INSERT INTO modules (id, lesson_id, title, text, environment_id, number, created_at, updated_at) VALUES
-       (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440000', 'Module 1 for course 1 lesson 1', 'Text for Module 1', gen_random_uuid(), 1, NOW(), NOW()),
-       (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440000', 'Module 2 for course 1 lesson 1', 'Text for Module 1', gen_random_uuid(), 1, NOW(), NOW()),
-       (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440010', 'Module 1', 'Text for Module 1 for course 1 lesson 2', gen_random_uuid(), 1, NOW(), NOW()),       
-       (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440001', 'Module 2', 'Text for Module 2', gen_random_uuid(), 2, NOW(), NOW()),
-        (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440002', 'Module 3', 'Text for Module 3', gen_random_uuid(), 3, NOW(), NOW());
+       (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440000', 'Module 1 for course 1 lesson 1', 'Text for Module 1', '660e8400-e29b-41d4-a716-446655440000', 1, NOW(), NOW()),
+       (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440000', 'Module 2 for course 1 lesson 1', 'Text for Module 2', '660e8400-e29b-41d4-a716-446655440001', 1, NOW(), NOW()),
+       (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440010', 'Module 1', 'Text for Module 1 for course 1 lesson 2', '660e8400-e29b-41d4-a716-446655440000', 1, NOW(), NOW()),       
+       (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440001', 'Module 2', 'Text for Module 2', '660e8400-e29b-41d4-a716-446655440000', 2, NOW(), NOW()),
+        (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440002', 'Module 3', 'Text for Module 3', '660e8400-e29b-41d4-a716-446655440000', 3, NOW(), NOW());
 
     \c service_environments;
 
@@ -80,9 +80,9 @@ data:
     );
 
     INSERT INTO environments (id, name, description, image, created_at, updated_at) VALUES
-                                                                                        (gen_random_uuid(), 'Environment 1', 'Description of Environment 1', 'test-image', NOW(), NOW()),
-                                                                                        (gen_random_uuid(), 'Environment 2', 'Description of Environment 2', 'test-image', NOW(), NOW()),
-                                                                                        (gen_random_uuid(), 'Environment 3', 'Description of Environment 3', 'test-image', NOW(), NOW());
+                                                                                        ('660e8400-e29b-41d4-a716-446655440000', 'Environment 1', 'Description of Environment 1', 'nginx', NOW(), NOW()),
+                                                                                        ('660e8400-e29b-41d4-a716-446655440001', 'Environment 2', 'Description of Environment 2', 'test-image', NOW(), NOW()),
+                                                                                        ('660e8400-e29b-41d4-a716-446655440002', 'Environment 3', 'Description of Environment 3', 'test-image', NOW(), NOW());
     
     \c service_users;
     
