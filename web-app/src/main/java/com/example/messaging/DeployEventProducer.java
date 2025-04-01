@@ -10,9 +10,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Component
 public class DeployEventProducer {
+
+    private static final Logger logger = LoggerFactory.getLogger(DeployEventProducer.class);
 
     private final RabbitAdmin rabbitAdmin;
     private final RabbitTemplate rabbitTemplate;
@@ -26,6 +30,8 @@ public class DeployEventProducer {
     }
 
     public void publishDeployCreatedEvent(UUID environmentId, UUID correlationId) {
+        logger.info("Publishing deploy created event for environmentId: {} with correlationId: {}", environmentId, correlationId);
+
         // Create a dedicated result queue for this deployment
         String resultQueueName = "result-deploy-" + correlationId;
         Queue resultQueue = new Queue(resultQueueName, false, true, true);

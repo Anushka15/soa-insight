@@ -65,9 +65,11 @@ class SoaInsightControllerWebAppApi {
 
     }
 
-    @GetMapping("/deploy-environment/{envId}")
-    public ResponseEntity<UUID> deploy_environment(@PathVariable UUID envId) {
+    @GetMapping("/deploy-environment/{moduleId}")
+    public ResponseEntity<UUID> deploy_environment(@PathVariable UUID moduleId) {
         UUID correlationId = UUID.randomUUID();
+        Module module = restTemplate.getForObject("http://nginx/api/service-modules/" + moduleId, Module.class);
+        UUID envId = module.getEnvironmentId();
         deployEventProducer.publishDeployCreatedEvent(envId, correlationId);
         return ResponseEntity.ok(correlationId);
     }
