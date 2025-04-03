@@ -19,6 +19,9 @@
     <module>service-b</module>
     <module>service-user-management</module>
     <module>service-courses</module>
+    <module>service-environments</module>
+    <module>service-lessons</module>
+    <module>service-modules</module>
     <module>web-app</module>
   </modules>
 
