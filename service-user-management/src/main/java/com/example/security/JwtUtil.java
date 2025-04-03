@@ -19,10 +19,10 @@ public class JwtUtil {
 
     private final RefreshSecret refreshSecret;
 
-    @Autowired
-    public JwtUtil(RefreshSecret refreshSecret) {
-        this.refreshSecret = refreshSecret;
-    }
+//    @Autowired
+//    public JwtUtil(RefreshSecret refreshSecret) {
+//        this.refreshSecret = refreshSecret;
+//    }
 
     private Key SECRET_KEY;
     private final long EXPIRATION_MS = 86400000; // 1 day
