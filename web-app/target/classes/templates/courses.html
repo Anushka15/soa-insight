@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home</title>
+    <link rel="stylesheet" th:href="@{/web-app/css/styles.css}">
+<!--    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>-->
+<!--    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>-->
+    <script>
+
+        // let stompClient = null;
+        //
+        // function connect() {
+        //     let socket = new SockJS('/web-app/ws');
+        //     stompClient = Stomp.over(socket);
+        //     stompClient.connect({}, function(frame) {
+        //         console.log('Connected: ' + frame);
+        //     });
+        // }
+
+        let correlationIds = [];
+
+            function deployEnvironment(moduleId) {
+                fetch(`/web-app/api/deploy-environment/${moduleId}`)
+                    .then(response => response.json())
+                    .then(correlationId => correlationIds.push(correlationId))
+
+                    // .then(correlationId => {
+                    //     // Subscribe to specific topic for this deployment
+                    //     stompClient.subscribe('/topic/deployment/' + correlationId, function(response) {
+                    //         const status = JSON.parse(response.body);
+                    //         updateDeploymentStatus(status);
+                    //     });
+                    // })
+                    .catch(error => {
+                        console.error('Error deploying environment:', error);
+                    });
+            }
+
+            function updateDeploymentStatus(status) {
+                // Update UI based on deployment status
+                if (status.status === 'COMPLETED') {
+                    alert(`Environment deployed successfully! IP: ${status.ipAddress}:${status.port}`);
+                } else if (status.status === 'FAILED') {
+                    alert('Environment deployment failed!');
+                }
+            }
+
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            setInterval(fetchRunningInstances, 3000);
+
+            function fetchRunningInstances() {
+                let container = document.querySelector('.running-instances-container');
+                container.innerHTML = ''; // Clear the container
+
+                correlationIds.forEach(correlationId => {
+                    fetch(`/web-app/api/running-instance/${correlationId}`)
+                        .then(response => response.json())
+                        .then(instance => {
+                            let instanceHtml = `<div class="instance">
+                                <h3>${instance.environmentId}</h3>
+                                <p>IP: ${instance.ipAddress}</p>
+                                <p>Port: ${instance.port}</p>
+                                <button onclick="restartInstance('${instance.correlationId}')">Restart</button>
+                                <button onclick="terminateInstance('${instance.correlationId}')">Terminate</button>
+                            </div>`;
+                            container.innerHTML += instanceHtml;
+                        })
+                        .catch(error => {
+                            console.error('Error fetching running instance:', error);
+                        });
+                });
+            }
+
+            function restartInstance(instanceId) {
+                fetch(`/web-app/api/restart-instance/${instanceId}`, {
+                    method: 'POST'
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        alert('Instance restarted successfully!');
+                    })
+                    .catch(error => {
+                        console.error('Error restarting instance:', error);
+                    });
+            }
+
+            function terminateInstance(instanceId) {
+                fetch(`/web-app/api/terminate-instance/${instanceId}`, {
+                    method: 'POST'
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        alert('Instance terminated successfully!');
+                    })
+                    .catch(error => {
+                        console.error('Error terminating instance:', error);
+                    });
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchCourses();
+
+            function fetchCourses() {
+                fetch('/web-app/api/get-all-courses')
+                    .then(response => response.json())
+                    .then(data => {
+                        let container = document.querySelector('.container');
+                        let courses = data.map(course => {
+                            return `<div id="${course.id}" class="course">
+                                <h2>${course.title}</h2>
+                                <p>${course.description}</p>
+                            </div>`;
+                        });
+                        container.innerHTML = courses.join('');
+                        addCourseClickHandlers();
+                    });
+            }
+
+            function addCourseClickHandlers() {
+                document.querySelectorAll('.course').forEach(courseDiv => {
+                    courseDiv.addEventListener('click', () => {
+                        fetch(`/web-app/api/get-lessons/${courseDiv.id}`)
+                            .then(response => response.json())
+                            .then(data => {
+                                let container = document.querySelector('.container');
+                                let lessons = data.map(lesson => {
+                                    return `<div id="${lesson.id}" class="lesson">
+                                        <h2>${lesson.title}</h2>
+                                        <p>${lesson.description}</p>
+                                    </div>`;
+                                });
+                                container.innerHTML = lessons.join('');
+                                addLessonClickHandlers();
+                            });
+                    });
+                });
+            }
+
+            
+            function addLessonClickHandlers() {
+                document.querySelectorAll('.lesson').forEach(lessonDiv => {
+                    lessonDiv.addEventListener('click', () => {
+                        fetch(`/web-app/api/get-modules/${lessonDiv.id}`)
+                            .then(response => response.json())
+                            .then(data => {
+                                let container = document.querySelector('.container');
+                                let modules = data.map(module => {
+                                    let deployButton = module.environmentId ? `<button onclick="deployEnvironment('${module.id}')">Deploy Instance</button>` : '';
+                                    return `<div id="${module.id}" class="module">
+                                    <h2>${module.title}</h2>
+                                    <p>${module.text}</p>
+                                    ${deployButton}
+                                </div>`;
+                                });
+                                container.innerHTML = modules.join('');
+                            });
+            
+
+                            
+
+                    });
+                });
+            }
+        });
+
+        
+        // document.addEventListener('DOMContentLoaded', connect);
+
+
+    </script>
+</head>
+<body>
+<div th:insert="fragments/navbar :: nav"></div>
+<div class="main-grid">
+    <div class="container">
+        <h1>Welcome to the Courses pages</h1>
+    </div>
+    <div class="running-instances-container"></div>
+</div>
+</body>
+</html>

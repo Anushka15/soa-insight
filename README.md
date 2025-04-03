@@ -1,5 +1,20 @@
 # soa-insight
 
+# For the peer-reviewers !
+
+Hello and thank you for looking at our project !
+
+This project is a self-hosted learning platform. Each course is made of lessons, and each lesson is made of modules.
+Modules can have "environments" : those are containarized environments that the user can access to do some exercises.
+
+To start the project, be sure to have minikube, kubectl, and have minikube started (`minikube start`). Then doing `./init_run.sh` should be enough to get the project running.
+
+YOU WILL PROBABLY GET THIS ERROR : SVC_UNREACHABLE, do not worry about it, it is just that the script queries for the nginx instance even though it may not be up yet, it should still output the url to connect to.
+To access the web-app, go to http://ip:port/web-app/
+
+If there are docker errors during the build process, it is likely that it's just that the .jar files were not pushed to git, so you have to run the maven "package" command on each service.
+
+As of now we only have dummy implementations of the services, but we have synchronous and asynchronous communication.
 
 # Manual k8s workflow :
 
@@ -30,6 +45,7 @@ kubectl apply -f k8s-manifests/04-database/
 kubectl apply -f k8s-manifests/05-microservices/
 kubectl apply -f k8s-manifests/06-gateway/
 kubectl apply -f k8s-manifests/08-messaging/
+kubectl apply -f k8s-manifests/09-rbac/
 ```
 
 
