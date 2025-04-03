@@ -5,6 +5,7 @@ import org.springframework.amqp.core.BindingBuilder;
 import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.core.TopicExchange;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
+import org.springframework.amqp.rabbit.core.RabbitAdmin;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
 import org.springframework.amqp.support.converter.MessageConverter;
@@ -16,9 +17,14 @@ public class RabbitMQConfig {
 
     public static final String EXCHANGE_NAME = "soa-insight-exchange";
     public static final String DEPLOY_EVENTS_QUEUE = "deploy-events";
-    public static final String RESULT_DEPLOY_EVENTS_QUEUE = "result-deploy-events";
+    public static final String RESULT_DEPLOY_EVENTS_QUEUE = "result-ploy-events";
     public static final String DEPLOY_ROUTING_KEY = "deploy.#";
     public static final String RESULT_DEPLOY_ROUTING_KEY = "result-deploy.#";
+
+    @Bean
+    public RabbitAdmin rabbitAdmin(ConnectionFactory connectionFactory) {
+        return new RabbitAdmin(connectionFactory);
+    }
 
     @Bean
     public TopicExchange exchange() {

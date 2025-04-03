@@ -4,6 +4,7 @@ import com.example.models.Role;
 import com.example.models.User;
 import com.example.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -18,12 +19,16 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/users")
-@RequiredArgsConstructor
 public class SoaInsightControllerUser {
 
     private final RestTemplate restTemplate = new RestTemplate();
 
     private final UserRepository userRepository;
+
+    @Autowired
+    public SoaInsightControllerUser(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     // WORKS
     @GetMapping("/hello")
