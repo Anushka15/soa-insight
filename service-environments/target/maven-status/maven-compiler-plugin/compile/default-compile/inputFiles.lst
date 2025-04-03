@@ -1,9 +1,0 @@
-C:\Users\anush\soa-insight\service-environments\src\main\java\com\example\messaging\DeployEvent.java
-C:\Users\anush\soa-insight\service-environments\src\main\java\com\example\SoaInsightApplicationEnvironments.java
-C:\Users\anush\soa-insight\service-environments\src\main\java\com\example\controller\SoaInsightControllerEnvironments.java
-C:\Users\anush\soa-insight\service-environments\src\main\java\com\example\repository\EnvironmentsRepository.java
-C:\Users\anush\soa-insight\service-environments\src\main\java\com\example\config\RabbitMQConfig.java
-C:\Users\anush\soa-insight\service-environments\src\main\java\com\example\messaging\DeployEventConsumer.java
-C:\Users\anush\soa-insight\service-environments\src\main\java\com\example\service\DeploymentService.java
-C:\Users\anush\soa-insight\service-environments\src\main\java\com\example\messaging\ResultDeployEvent.java
-C:\Users\anush\soa-insight\service-environments\src\main\java\com\example\messaging\ResultDeployEventProducer.java
