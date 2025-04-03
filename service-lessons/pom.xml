@@ -67,6 +67,10 @@
             <scope>runtime</scope>
         </dependency>
 
+        <dependency>
+            <groupId>com.example</groupId>
+            <artifactId>common-utils</artifactId>
+        </dependency>
 
     </dependencies>
 

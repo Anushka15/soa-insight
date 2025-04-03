@@ -1,5 +1,4 @@
-/home/lancelot/Dev/twente/soa-insight/service-lessons/src/main/java/com/example/exceptions/ResourceNotFoundException.java
-/home/lancelot/Dev/twente/soa-insight/service-lessons/src/main/java/com/example/controller/SoaInsightControllerLessons.java
-/home/lancelot/Dev/twente/soa-insight/service-lessons/src/main/java/com/example/models/Lesson.java
-/home/lancelot/Dev/twente/soa-insight/service-lessons/src/main/java/com/example/repository/LessonRepository.java
-/home/lancelot/Dev/twente/soa-insight/service-lessons/src/main/java/com/example/SoaInsightApplicationLessons.java
+C:\Users\anush\soa-insight\service-lessons\src\main\java\com\example\repository\LessonRepository.java
+C:\Users\anush\soa-insight\service-lessons\src\main\java\com\example\controller\SoaInsightControllerLessons.java
+C:\Users\anush\soa-insight\service-lessons\src\main\java\com\example\exceptions\ResourceNotFoundException.java
+C:\Users\anush\soa-insight\service-lessons\src\main\java\com\example\SoaInsightApplicationLessons.java

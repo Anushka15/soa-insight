@@ -1,5 +1,4 @@
-com/example/controller/SoaInsightControllerLessons.class
-com/example/SoaInsightApplicationLessons.class
-com/example/exceptions/ResourceNotFoundException.class
-com/example/repository/LessonRepository.class
-com/example/models/Lesson.class
+com\example\exceptions\ResourceNotFoundException.class
+com\example\repository\LessonRepository.class
+com\example\controller\SoaInsightControllerLessons.class
+com\example\SoaInsightApplicationLessons.class

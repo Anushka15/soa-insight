@@ -15,6 +15,7 @@
   </properties>
 
   <modules>
+    <module>common-utils</module>
     <module>service-a</module>
     <module>service-b</module>
     <module>service-user-management</module>
@@ -30,6 +31,16 @@
     <artifactId>spring-boot-starter-parent</artifactId>
     <version>3.2.0</version>
   </parent>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.example</groupId>
+        <artifactId>common-utils</artifactId>
+        <version>1.0-SNAPSHOT</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
 
   <build>
     <plugins>
