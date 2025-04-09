@@ -60,7 +60,7 @@
     <p id="loginError" class="error"></p>
     <div style="font-size: 0.8em; margin-top: 10px">
       Don't have an account?
-      <a href="/register">Click here to register!</a>
+      <a href="/web-app/register">Click here to register!</a>
     </div>
   </form>
 </div>
@@ -86,7 +86,7 @@
 
       const data = await res.json();
       localStorage.setItem("token", data.token);
-      window.location.href = "/";
+      window.location.href = "/web-app/courses";
     } catch (err) {
       document.getElementById("loginError").textContent = err.message;
     }

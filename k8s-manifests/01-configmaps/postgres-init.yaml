@@ -92,7 +92,7 @@ data:
                            email VARCHAR(255) NOT NULL UNIQUE,
                            first_name VARCHAR(255),
                            last_name VARCHAR(255),
-                           password VARCHAR(10),
+                           password VARCHAR(1000),
                            role VARCHAR(50) CHECK (role IN ('STUDENT', 'INSTRUCTOR', 'ADMIN')),
                            created_at TIMESTAMP WITH TIME ZONE NOT NULL,
                            updated_at TIMESTAMP WITH TIME ZONE NOT NULL
@@ -102,3 +102,9 @@ data:
                                                                                                      (gen_random_uuid(), 'user1', 'user1@example.com', 'First1', 'Last1', 'password1','STUDENT', NOW(), NOW()),
                                                                                                      (gen_random_uuid(), 'user2', 'user2@example.com', 'First2', 'Last2','password2', 'INSTRUCTOR', NOW(), NOW()),
                                                                                                      (gen_random_uuid(), 'user3', 'user3@example.com', 'First3', 'Last3','password3', 'ADMIN', NOW(), NOW());
+    CREATE TABLE login_history (
+        id SERIAL PRIMARY KEY,
+        user_name VARCHAR(255),
+        success BOOLEAN NOT NULL,
+        created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT NOW()
+    );
