@@ -6,57 +6,92 @@
     <title>Registration Page</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background-color: #f4f4f4;
+          font-family: Arial, sans-serif;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+          background-color: #f4f4f4;
         }
         .container {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            width: 300px;
-            text-align: center;
+          background: white;
+          padding: 20px;
+          border-radius: 8px;
+          box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+          width: 300px;
+          text-align: center;
         }
         input, select, button {
-            width: 100%;
-            padding: 10px;
-            margin: 5px -20px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
+          width: 100%;
+          padding: 10px;
+          margin: 5px -20px;
+          border: 1px solid #ccc;
+          border-radius: 5px;
         }
         button {
-            background-color: #28a745;
-            color: white;
-            border: none;
-            cursor: pointer;
+          background-color: #28a745;
+          color: white;
+          border: none;
+          cursor: pointer;
         }
         button:hover {
-            background-color: #218838;
+          background-color: #218838;
+        }
+        .error {
+          color: red;
+          font-size: 0.9em;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h2>Register on Insight!</h2>
-        <form action="/register" method="POST">
-            <input type="text" name="userName" placeholder="Username" required>
-            <input type="email" name="email" placeholder="Email" required>
-            <input type="password" name="password" placeholder="Password" required>
-            <input type="text" name="firstName" placeholder="First Name" required>
-            <input type="text" name="lastName" placeholder="Last Name" required>
-            <select name="role" required>
-                <option value="STUDENT">Student</option>
-                <option value="TEACHER">Teacher</option>
-            </select>
-            <button type="submit">Register</button>
-        </form>
-        <div style="font-size: 0.8em; margin-top: 10px;">
-            Already have an account? <a href="login.html">Login here</a>
-        </div>
+<div class="container">
+    <h2>Register on Insight!</h2>
+    <form id="registerForm">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <input type="text" id="firstName" placeholder="First Name" required>
+        <input type="text" id="lastName" placeholder="Last Name" required>
+        <select id="role" required>
+            <option value="STUDENT">Student</option>
+            <option value="TEACHER">Teacher</option>
+        </select>
+        <button type="submit">Register</button>
+        <p id="registerError" class="error"></p>
+    </form>
+    <div style="font-size: 0.8em; margin-top: 10px;">
+        Already have an account? <a href="login.html">Login here</a>
     </div>
+</div>
+
+<script>
+    document.getElementById("registerForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const payload = {
+        userName: document.getElementById("username").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+        firstName: document.getElementById("firstName").value,
+        lastName: document.getElementById("lastName").value,
+        role: document.getElementById("role").value,
+      };
+
+      try {
+        const res = await fetch("/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        if (!res.ok) throw new Error("Registration failed");
+
+        alert("Registration successful! Redirecting to login...");
+        window.location.href = "/login";
+      } catch (err) {
+        document.getElementById("registerError").textContent = err.message;
+      }
+    });
+</script>
 </body>
 </html>

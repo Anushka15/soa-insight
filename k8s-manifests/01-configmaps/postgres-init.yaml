@@ -92,12 +92,13 @@ data:
                            email VARCHAR(255) NOT NULL UNIQUE,
                            first_name VARCHAR(255),
                            last_name VARCHAR(255),
+                           password VARCHAR(10),
                            role VARCHAR(50) CHECK (role IN ('STUDENT', 'INSTRUCTOR', 'ADMIN')),
                            created_at TIMESTAMP WITH TIME ZONE NOT NULL,
                            updated_at TIMESTAMP WITH TIME ZONE NOT NULL
     );
 
     INSERT INTO users (id, username, email, first_name, last_name, role, created_at, updated_at) VALUES
-                                                                                                     (gen_random_uuid(), 'user1', 'user1@example.com', 'First1', 'Last1', 'STUDENT', NOW(), NOW()),
-                                                                                                     (gen_random_uuid(), 'user2', 'user2@example.com', 'First2', 'Last2', 'INSTRUCTOR', NOW(), NOW()),
-                                                                                                     (gen_random_uuid(), 'user3', 'user3@example.com', 'First3', 'Last3', 'ADMIN', NOW(), NOW());
+                                                                                                     (gen_random_uuid(), 'user1', 'user1@example.com', 'First1', 'Last1', "password1",'STUDENT', NOW(), NOW()),
+                                                                                                     (gen_random_uuid(), 'user2', 'user2@example.com', 'First2', 'Last2',"password1", 'INSTRUCTOR', NOW(), NOW()),
+                                                                                                     (gen_random_uuid(), 'user3', 'user3@example.com', 'First3', 'Last3',"password1", 'ADMIN', NOW(), NOW());

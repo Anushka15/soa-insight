@@ -24,6 +24,11 @@ class SoaInsightControllerWebApp {
         return "login";
     }
 
+    @GetMapping("/register")
+    public String register() {
+        return "register";
+    }
+
     @GetMapping("/logout")
     public String logout() {
         return "logout";
