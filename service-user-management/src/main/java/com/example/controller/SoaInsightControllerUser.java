@@ -16,6 +16,7 @@ import org.threeten.bp.ZoneOffset;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/users")
@@ -46,7 +47,7 @@ public class SoaInsightControllerUser {
     // WORKS
     // Getting a particular user with userId
     @GetMapping("/{userId}")
-    public ResponseEntity<User> getUserById(@PathVariable Long userId) {
+    public ResponseEntity<User> getUserById(@PathVariable UUID userId) {
         return userRepository.findById(userId)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -58,7 +59,7 @@ public class SoaInsightControllerUser {
     // Updating a user with a given userId
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{userId}")
-    public ResponseEntity<User> updateUser(@PathVariable Long userId, @RequestBody User updatedUser) {
+    public ResponseEntity<User> updateUser(@PathVariable UUID userId, @RequestBody User updatedUser) {
         return userRepository.findById(userId)
                 .map(existingUser -> {
                     existingUser.setEmail(updatedUser.getEmail());
@@ -76,7 +77,7 @@ public class SoaInsightControllerUser {
     // Deleting a user with a given userId
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{userId}")
-    public ResponseEntity<Void> deleteUser(@PathVariable Long userId) {
+    public ResponseEntity<Void> deleteUser(@PathVariable UUID userId) {
         if (!userRepository.existsById(userId)) {
             return ResponseEntity.notFound().build();
         }
