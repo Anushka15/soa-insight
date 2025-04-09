@@ -87,7 +87,7 @@
         if (!res.ok) throw new Error("Registration failed");
 
         alert("Registration successful! Redirecting to login...");
-        window.location.href = "/login";
+        window.location.href = "/web-app/login";
       } catch (err) {
         document.getElementById("registerError").textContent = err.message;
       }

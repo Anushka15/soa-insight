@@ -29,9 +29,15 @@ class SoaInsightControllerWebApp {
         return "register";
     }
 
-    @GetMapping("/logout")
-    public String logout() {
-        return "logout";
+//    @GetMapping("/logout")
+//    public String logout() {
+//        return "logout";
+//    }
+
+    @GetMapping("/users")
+    public String users() {//courses(Model model, Authentication auth) {
+        //model.addAttribute("auth", auth);
+        return "users";
     }
 
     @GetMapping("/manage-courses")
