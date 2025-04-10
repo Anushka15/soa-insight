@@ -180,6 +180,52 @@ class SoaInsightControllerWebAppApi {
         }
     }
 
+    @PostMapping("/restart-instance/{instanceId}")
+    public ResponseEntity<String> restartInstance(@PathVariable Long instanceId, @RequestHeader("Authorization") String authHeader) {
+        try {
+            String url = "http://nginx/api/users/restart-instance/" + instanceId;
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.set("Authorization", authHeader);
+            HttpEntity<?> entity = new HttpEntity<>(headers);
+
+            ResponseEntity<String> response = restTemplate.exchange(
+                    url,
+                    HttpMethod.POST,
+                    entity,
+                    String.class
+            );
+
+            return ResponseEntity.ok("Instance restarted successfully!");
+        } catch (Exception e) {
+            System.err.println("Error restarting instance: " + e.getMessage());
+            return ResponseEntity.status(500).body("Failed to restart instance: " + e.getMessage());
+        }
+    }
+
+    @PostMapping("/terminate-instance/{instanceId}")
+    public ResponseEntity<String> terminateInstance(@PathVariable Long instanceId, @RequestHeader("Authorization") String authHeader) {
+        try {
+            String url = "http://nginx/api/users/terminate-instance/" + instanceId;
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.set("Authorization", authHeader);
+            HttpEntity<?> entity = new HttpEntity<>(headers);
+
+            ResponseEntity<String> response = restTemplate.exchange(
+                    url,
+                    HttpMethod.POST,
+                    entity,
+                    String.class
+            );
+
+            return ResponseEntity.ok("Instance terminated successfully!");
+        } catch (Exception e) {
+            System.err.println("Error terminating instance: " + e.getMessage());
+            return ResponseEntity.status(500).body("Failed to terminate instance: " + e.getMessage());
+        }
+    }
+
     @PostMapping("/deploy-environment")
     public ResponseEntity<String> deploy_environment(@RequestBody String moduleIdString, @RequestHeader("Authorization") String authHeader) {
         try {

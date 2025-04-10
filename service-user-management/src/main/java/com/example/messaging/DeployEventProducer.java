@@ -26,12 +26,28 @@ public class DeployEventProducer {
         this.rabbitTemplate = rabbitTemplate;
     }
 
-    public void publishDeployCreatedEvent(UUID environmentId, UserDeployedEnvironment userDeployedEnvironment) {
-        logger.info("Publishing deploy created event for environmentId: {} with correlationId: {}", environmentId, userDeployedEnvironment.getId());
+    public void publishDeployCreatedEvent(UserDeployedEnvironment userDeployedEnvironment) {
+        logger.info("Publishing deploy created event for environmentId: {} with correlationId: {}", userDeployedEnvironment.getEnvironmentId(), userDeployedEnvironment.getId());
 
 
         // Send the deployment event
-        DeployEvent event = new DeployEvent(environmentId, "CREATED", userDeployedEnvironment);
+        DeployEvent event = new DeployEvent( "CREATED", userDeployedEnvironment);
         rabbitTemplate.convertAndSend("soa-insight-exchange", "deploy.created", event);
+    }
+
+    public void publishDeployRestartEvent(UserDeployedEnvironment userDeployedEnvironment) {
+        logger.info("Publishing deploy restart event for environmentId: {} with correlationId: {}", userDeployedEnvironment.getEnvironmentId(), userDeployedEnvironment.getId());
+
+        // Send the deployment event
+        DeployEvent event = new DeployEvent( "RESTART", userDeployedEnvironment);
+        rabbitTemplate.convertAndSend("soa-insight-exchange", "deploy.restart", event);
+    }
+
+    public void publishDeployTerminateEvent(UserDeployedEnvironment userDeployedEnvironment) {
+        logger.info("Publishing deploy delete event for environmentId: {} with correlationId: {}", userDeployedEnvironment.getEnvironmentId(), userDeployedEnvironment.getId());
+
+        // Send the deployment event
+        DeployEvent event = new DeployEvent( "TERMINATE", userDeployedEnvironment);
+        rabbitTemplate.convertAndSend("soa-insight-exchange", "deploy.deleted", event);
     }
 }

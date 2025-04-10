@@ -38,30 +38,39 @@ public class DeployEventConsumer {
     @RabbitListener(queues = "deploy-events", ackMode = "MANUAL")
     public void receiveDeployEvent(DeployEvent event, Channel channel,
                                    @Header(AmqpHeaders.DELIVERY_TAG) long deliveryTag) {
-        logger.info("Received deploy event: {} (ID: {})", event.getEventType(), event.getEnvironmentId());
+        logger.info("Received deploy event: {} (ID: {})", event.getEventType(), event.getUserDeployedEnvironment().getEnvironmentId());
 
         try {
             switch (event.getEventType()) {
                 case "CREATED":
-                    Environment environment = environmentsRepository.findById(event.getEnvironmentId()).orElse(null);
+                    Environment environment = environmentsRepository.findById(event.getUserDeployedEnvironment().getEnvironmentId()).orElse(null);
                     if (environment != null) {
                         logger.info("Creating instance for environmentId: {} with correlationId: {}",
-                        event.getEnvironmentId(), event.getUserDeployedEnvironment());
+                        event.getUserDeployedEnvironment().getEnvironmentId(), event.getUserDeployedEnvironment());
                         BasicDeployedEnvironment basicDeployedEnvironment = deploymentService.deploy(environment, event.getUserDeployedEnvironment().getId());
                         UserDeployedEnvironment userDeployedEnvironment = event.getUserDeployedEnvironment();
                         userDeployedEnvironment.setDeployedPort(basicDeployedEnvironment.getResultPort());
                         userDeployedEnvironment.setDeployedIp(basicDeployedEnvironment.getResultIp());
+                        userDeployedEnvironment.setDisplayName(environment.getName());
 
                         restTemplate.put("http://nginx/api/users/associate-deployed-environment", userDeployedEnvironment);
                     } else {
-                        logger.warn("Environment not found for ID: {}", event.getEnvironmentId());
+                        logger.warn("Environment not found for ID: {}", event.getUserDeployedEnvironment().getEnvironmentId());
                     }
                     break;
-                case "UPDATED":
-                    // notificationService.notifyUsersAboutCourseUpdate(event);
+                case "RESTART":
+                    Environment restartEnvironment = environmentsRepository.findById(event.getUserDeployedEnvironment().getEnvironmentId()).orElse(null);
+                    deploymentService.restartDeployment(restartEnvironment, event.getUserDeployedEnvironment().getId());
                     break;
-                case "DELETED":
-                    // notificationService.notifyUsersAboutCourseRemoval(event);
+                case "TERMINATE":
+                    Environment terminateEnvironment = environmentsRepository.findById(event.getUserDeployedEnvironment().getEnvironmentId()).orElse(null);
+                    try {
+                        deploymentService.terminateDeployment(terminateEnvironment, event.getUserDeployedEnvironment().getId());
+                        restTemplate.delete("http://nginx/api/users/delete-deployed-environment/" + event.getUserDeployedEnvironment().getId());
+                    } catch (Exception e) {
+                        logger.error("Error terminating deployment for environmentId: {} with correlationId: {}",
+                                event.getUserDeployedEnvironment().getEnvironmentId(), event.getUserDeployedEnvironment(), e);
+                    }
                     break;
                 default:
                     logger.warn("Unknown event type: {}", event.getEventType());
@@ -70,7 +79,7 @@ public class DeployEventConsumer {
             channel.basicAck(deliveryTag, false);
         } catch (Exception e) {
             logger.error("Error while processing event for environmentId: {} with correlationId: {}",
-                    event.getEnvironmentId(), event.getUserDeployedEnvironment(), e);
+                    event.getUserDeployedEnvironment().getEnvironmentId(), event.getUserDeployedEnvironment(), e);
             try {
                 // Acknowledge the message even though there was an error
                 // false = don't requeue
