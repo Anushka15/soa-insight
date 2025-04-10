@@ -1,5 +1,8 @@
 package com.example.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.springframework.amqp.core.Binding;
 import org.springframework.amqp.core.BindingBuilder;
 import org.springframework.amqp.core.Queue;
@@ -17,9 +20,8 @@ public class RabbitMQConfig {
 
     public static final String EXCHANGE_NAME = "soa-insight-exchange";
     public static final String DEPLOY_EVENTS_QUEUE = "deploy-events";
-    public static final String RESULT_DEPLOY_EVENTS_QUEUE = "result-ploy-events";
     public static final String DEPLOY_ROUTING_KEY = "deploy.#";
-    public static final String RESULT_DEPLOY_ROUTING_KEY = "result-deploy.#";
+
 
     @Bean
     public RabbitAdmin rabbitAdmin(ConnectionFactory connectionFactory) {
@@ -36,31 +38,25 @@ public class RabbitMQConfig {
         return new Queue(DEPLOY_EVENTS_QUEUE, true);
     }
 
-    @Bean
-    public Queue resultDeployEventsQueue() {
-        return new Queue(RESULT_DEPLOY_EVENTS_QUEUE, true);
-    }
-
 
     @Bean
     public Binding deployBinding(Queue deployEventsQueue, TopicExchange exchange) {
         return BindingBuilder.bind(deployEventsQueue).to(exchange).with(DEPLOY_ROUTING_KEY);
     }
 
-    @Bean
-    public Binding resultDeployBinding(Queue resultDeployEventsQueue, TopicExchange exchange) {
-        return BindingBuilder.bind(resultDeployEventsQueue).to(exchange).with(RESULT_DEPLOY_ROUTING_KEY);
-    }
 
     @Bean
-    public MessageConverter jsonMessageConverter() {
-        return new Jackson2JsonMessageConverter();
+    public Jackson2JsonMessageConverter messageConverter() {
+        ObjectMapper objectMapper = new ObjectMapper();
+        objectMapper.registerModule(new JavaTimeModule());
+        objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+        return new Jackson2JsonMessageConverter(objectMapper);
     }
 
     @Bean
     public RabbitTemplate rabbitTemplate(ConnectionFactory connectionFactory) {
         RabbitTemplate rabbitTemplate = new RabbitTemplate(connectionFactory);
-        rabbitTemplate.setMessageConverter(jsonMessageConverter());
+        rabbitTemplate.setMessageConverter(messageConverter());
         return rabbitTemplate;
     }
 }
