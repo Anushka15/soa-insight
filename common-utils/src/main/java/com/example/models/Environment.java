@@ -21,6 +21,9 @@ public class Environment {
     @Column(name = "image")
     private String image;
 
+    @Column(name = "port")
+    private Integer port;
+
     @Column(name = "created_at", nullable = false)
     private OffsetDateTime createdAt;
 
@@ -67,6 +70,13 @@ public class Environment {
 
     public String getImage() {
         return image;
+    }
+
+    public Integer getPort() {
+        return port;
+    }
+    public void setPort(Integer port) {
+        this.port = port;
     }
 
     public void setImage(String image) {

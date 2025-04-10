@@ -1,0 +1,5 @@
+com/example/controller/WebSocketController.class
+com/example/SoaInsightWebApp.class
+com/example/controller/SoaInsightControllerWebAppApi.class
+com/example/controller/SoaInsightControllerWebApp.class
+com/example/config/WebSocketConfig.class

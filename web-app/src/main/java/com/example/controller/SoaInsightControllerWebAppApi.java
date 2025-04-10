@@ -1,6 +1,5 @@
 package com.example.controller;
 
-import com.example.messaging.DeployEventProducer;
 import com.example.models.*;
 import com.example.models.Module;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,21 +16,13 @@ class SoaInsightControllerWebAppApi {
 
     private final RestTemplate restTemplate = new RestTemplate();
 
-    private final DeployEventProducer deployEventProducer;
-
-    @Autowired
-    public SoaInsightControllerWebAppApi(DeployEventProducer deployEventProducer) {
-        this.deployEventProducer = deployEventProducer;
-    }
 
     @GetMapping("/get-all-courses")
     public List<Course> get_all_courses() {
-
-        // make a request to : http://nginx/api/service-courses/get-all-courses
-        // and return the response
         String url = "http://nginx/api/service-courses/courses";
         RestResponse<Course> courseResponse = restTemplate.getForObject(url, RestResponse.class);
         return courseResponse.getContent();
+
     }
 
 
@@ -56,20 +47,24 @@ class SoaInsightControllerWebAppApi {
         return moduleResponse;
     }
 
-    @GetMapping("/running-instance/{correlationId}")
-    public DeploymentStatus running_instances(@PathVariable UUID correlationId) {
-
-        return TEMPORARYDEMORunningInstancesMap.runningInstancesMap.get(correlationId);
+    @GetMapping("/running-instances")
+    public List<UserDeployedEnvironment> running_instances(@RequestHeader ("Authorization") String authHeader) {
+        String url = "http://nginx/api/users/running-instances/";
+        List<UserDeployedEnvironment> instances = restTemplate.getForObject(url, List.class);
+        return instances != null ? instances : List.of();
 
     }
 
-    @GetMapping("/deploy-environment/{moduleId}")
-    public ResponseEntity<UUID> deploy_environment(@PathVariable UUID moduleId) {
-        UUID correlationId = UUID.randomUUID();
-        Module module = restTemplate.getForObject("http://nginx/api/service-modules/" + moduleId, Module.class);
-        UUID envId = module.getEnvironmentId();
-        deployEventProducer.publishDeployCreatedEvent(envId, correlationId);
-        return ResponseEntity.ok(correlationId);
+    @PostMapping("/deploy-environment")
+    public ResponseEntity<String> deploy_environment(@RequestBody UUID moduleId, @RequestHeader ("Authorization") String authHeader) {
+
+        AssociateDeployedEnvironmentRequest request = new AssociateDeployedEnvironmentRequest(authHeader, moduleId);
+        String result = restTemplate.postForObject("http://nginx/api/users/associate-deployed-environment", request, String.class);
+
+        if (result == null) {
+            return ResponseEntity.status(500).body("Failed to associate deployed environment");
+        }
+        return ResponseEntity.ok(result);
     }
 
 

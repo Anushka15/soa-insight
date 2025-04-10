@@ -12,17 +12,17 @@ import javax.annotation.PostConstruct;
 import java.security.Key;
 import java.util.Base64;
 import java.util.Date;
+import java.util.UUID;
 
 @Component
-@RequiredArgsConstructor
 public class JwtUtil {
 
     private final RefreshSecret refreshSecret;
 
-//    @Autowired
-//    public JwtUtil(RefreshSecret refreshSecret) {
-//        this.refreshSecret = refreshSecret;
-//    }
+    @Autowired
+    public JwtUtil(RefreshSecret refreshSecret) {
+        this.refreshSecret = refreshSecret;
+    }
 
     private Key SECRET_KEY;
     private final long EXPIRATION_MS = 86400000; // 1 day
@@ -36,16 +36,16 @@ public class JwtUtil {
         return Keys.hmacShaKeyFor(Base64.getDecoder().decode(refreshSecret.getSecret()));
     }
 
-    public String generateToken(String email) {
+    public String generateToken(UUID userId) {
         return Jwts.builder()
-                .setSubject(email)
+                .setSubject(userId.toString())
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + EXPIRATION_MS))
                 .signWith(SECRET_KEY, SignatureAlgorithm.HS256)
                 .compact();
     }
 
-    public String extractUsername(String token) {
+    public String extractUserId(String token) {
         return Jwts.parser().setSigningKey(SECRET_KEY).parseClaimsJws(token).getBody().getSubject();
     }
 

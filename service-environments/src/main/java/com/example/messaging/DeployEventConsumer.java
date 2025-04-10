@@ -1,7 +1,9 @@
 package com.example.messaging;
 
 import com.example.models.BasicDeployedEnvironment;
+import com.example.models.DeployEvent;
 import com.example.models.Environment;
+import com.example.models.UserDeployedEnvironment;
 import com.example.repository.EnvironmentsRepository;
 import com.example.service.DeploymentService;
 import org.slf4j.Logger;
@@ -13,7 +15,7 @@ import org.springframework.stereotype.Component;
 import com.rabbitmq.client.Channel;
 import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.amqp.support.AmqpHeaders;
-import java.io.IOException;
+import org.springframework.web.client.RestTemplate;
 
 import java.io.IOException;
 
@@ -22,13 +24,13 @@ public class DeployEventConsumer {
 
     private static final Logger logger = LoggerFactory.getLogger(DeployEventConsumer.class);
 
-    private final ResultDeployEventProducer resultDeployEventProducer;
+    private final RestTemplate restTemplate = new RestTemplate();
+
     private final DeploymentService deploymentService;
     private final EnvironmentsRepository environmentsRepository;
 
     @Autowired
-    public DeployEventConsumer(ResultDeployEventProducer resultDeployEventProducer, DeploymentService deploymentService, EnvironmentsRepository environmentsRepository) {
-        this.resultDeployEventProducer = resultDeployEventProducer;
+    public DeployEventConsumer(DeploymentService deploymentService, EnvironmentsRepository environmentsRepository) {
         this.deploymentService = deploymentService;
         this.environmentsRepository = environmentsRepository;
     }
@@ -44,14 +46,13 @@ public class DeployEventConsumer {
                     Environment environment = environmentsRepository.findById(event.getEnvironmentId()).orElse(null);
                     if (environment != null) {
                         logger.info("Creating instance for environmentId: {} with correlationId: {}",
-                                event.getEnvironmentId(), event.getCorrelationId());
-                        BasicDeployedEnvironment basicDeployedEnvironment =
-                                deploymentService.deploy(environment, event.getCorrelationId());
-                        resultDeployEventProducer.publishDeployCreatedEvent(
-                                event.getEnvironmentId(),
-                                basicDeployedEnvironment,
-                                event.getCorrelationId(),
-                                event.getResultQueue());
+                        event.getEnvironmentId(), event.getUserDeployedEnvironment());
+                        BasicDeployedEnvironment basicDeployedEnvironment = deploymentService.deploy(environment, event.getUserDeployedEnvironment().getId());
+                        UserDeployedEnvironment userDeployedEnvironment = event.getUserDeployedEnvironment();
+                        userDeployedEnvironment.setDeployedPort(basicDeployedEnvironment.getResultPort());
+                        userDeployedEnvironment.setDeployedIp(basicDeployedEnvironment.getResultIp());
+
+                        restTemplate.put("http://nginx/api/users/associate-deployed-environment", userDeployedEnvironment);
                     } else {
                         logger.warn("Environment not found for ID: {}", event.getEnvironmentId());
                     }
@@ -69,7 +70,7 @@ public class DeployEventConsumer {
             channel.basicAck(deliveryTag, false);
         } catch (Exception e) {
             logger.error("Error while processing event for environmentId: {} with correlationId: {}",
-                    event.getEnvironmentId(), event.getCorrelationId(), e);
+                    event.getEnvironmentId(), event.getUserDeployedEnvironment(), e);
             try {
                 // Acknowledge the message even though there was an error
                 // false = don't requeue
