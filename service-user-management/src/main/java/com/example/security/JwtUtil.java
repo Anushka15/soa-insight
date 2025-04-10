@@ -1,5 +1,6 @@
 package com.example.security;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
@@ -13,51 +14,52 @@ import java.security.Key;
 import java.util.Base64;
 import java.util.Date;
 import java.util.UUID;
-
-@Component
 public class JwtUtil {
+    private static final String SECRET = "please-help-me-ferygudslgkrehfdiuslgbitresvfn uipgerznzgbrjeskjg;rebgbersgr!!!!!:r;;gre;g;regknrenjkgnresjkbjgreqbhgfkaezrvbgfvezqufvkeuZGVEZIGKHEZ"; // Must match auth service
 
-    private final RefreshSecret refreshSecret;
-
-    @Autowired
-    public JwtUtil(RefreshSecret refreshSecret) {
-        this.refreshSecret = refreshSecret;
-    }
-
-    private Key SECRET_KEY;
-    private final long EXPIRATION_MS = 86400000; // 1 day
-
-    @PostConstruct
-    public void init() {
-        this.SECRET_KEY = Keys.hmacShaKeyFor(Base64.getDecoder().decode(refreshSecret.getSecret()));
-    }
-
-    public Key generateSecretKey(){
-        return Keys.hmacShaKeyFor(Base64.getDecoder().decode(refreshSecret.getSecret()));
-    }
-
-    public String generateToken(UUID userId) {
-        return Jwts.builder()
-                .setSubject(userId.toString())
-                .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + EXPIRATION_MS))
-                .signWith(SECRET_KEY, SignatureAlgorithm.HS256)
-                .compact();
-    }
-
-    public String extractUserId(String token) {
-        return Jwts.parser().setSigningKey(SECRET_KEY).parseClaimsJws(token).getBody().getSubject();
-    }
-
-    public boolean isTokenValid(String token) {
+    public static String extractUserId(String token) {
         try {
-            Jwts.parser().setSigningKey(SECRET_KEY).parseClaimsJws(token);
+            Key key = Keys.hmacShaKeyFor(SECRET.getBytes());
+            System.out.println("Using secret key: " + SECRET);
+
+            Claims claims = Jwts.parserBuilder()
+                    .setSigningKey(key)
+                    .build()
+                    .parseClaimsJws(token)
+                    .getBody();
+
+            System.out.println("Token claims: " + claims);
+            return claims.getSubject();
+        } catch (Exception e) {
+            System.out.println("Token validation error: " + e.getMessage());
+            throw e;
+        }
+    }
+
+    public static boolean isTokenValid(String token) {
+        try {
+            Key key = Keys.hmacShaKeyFor(SECRET.getBytes());
+            System.out.println("Using secret key: " + SECRET);
+
+            Jwts.parserBuilder()
+                    .setSigningKey(key)
+                    .build()
+                    .parseClaimsJws(token);
+
             return true;
         } catch (Exception e) {
+            System.out.println("Token validation error: " + e.getMessage());
             return false;
         }
     }
 
-
+    public static String generateToken(UUID userId) {
+        Key key = Keys.hmacShaKeyFor(SECRET.getBytes());
+        return Jwts.builder()
+                .setSubject(userId.toString())
+                .setIssuedAt(new Date(System.currentTimeMillis()))
+                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 10)) // 10 hours
+                .signWith(key, SignatureAlgorithm.HS256)
+                .compact();
+    }
 }
-

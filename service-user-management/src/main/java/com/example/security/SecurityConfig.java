@@ -23,7 +23,7 @@ public class SecurityConfig {
         return http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**","/h2-console/**","/api/users/**").permitAll()
+                        .requestMatchers("/api/auth/**", "/h2-console/**", "/api/users/**", "/web-app/api/**", "/api/service-courses/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .headers(headers -> headers.frameOptions().disable())
