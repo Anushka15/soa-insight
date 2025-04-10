@@ -117,7 +117,7 @@ data:
     CREATE TABLE user_deployed_environments (
                                                 id SERIAL PRIMARY KEY,
                                                 user_id UUID NOT NULL REFERENCES users(id),
-                                                deployed_ip VARCHAR(255) NOT NULL,
-                                                deployed_port INTEGER NOT NULL,
+                                                deployed_ip VARCHAR(255),
+                                                deployed_port INTEGER,
                                                 created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT NOW()
     );

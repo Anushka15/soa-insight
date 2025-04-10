@@ -10,6 +10,8 @@ public class LoginUser {
     private String userName;
     @NotBlank
     private String password;
+    @NotBlank
+    private String role;
 
     public String getUserName() {
         return userName;
@@ -25,5 +27,13 @@ public class LoginUser {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 }
