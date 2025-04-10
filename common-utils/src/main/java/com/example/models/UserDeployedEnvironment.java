@@ -12,7 +12,6 @@ import java.util.UUID;
 @Table(name = "user_deployed_environments")
 @Getter
 @Setter
-@NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class UserDeployedEnvironment {

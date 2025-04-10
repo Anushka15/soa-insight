@@ -48,6 +48,8 @@ data:
                 rewrite ^/api/service-lessons/(.*)$ /api/service-lessons/$1 break;
                 proxy_set_header Host $host;
                 proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header Authorization $http_authorization;
+
             }
 
             location /api/service-modules/ {
@@ -55,6 +57,8 @@ data:
                 rewrite ^/api/service-modules/(.*)$ /api/service-modules/$1 break;
                 proxy_set_header Host $host;
                 proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header Authorization $http_authorization;
+
             }
 
            location /api/service-environments/ {
@@ -69,6 +73,8 @@ data:
                 rewrite ^/api/users/(.*)$ /api/users/$1 break;
                 proxy_set_header Host $host;
                 proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header Authorization $http_authorization;
+
             }
 
             location /api/auth/ {

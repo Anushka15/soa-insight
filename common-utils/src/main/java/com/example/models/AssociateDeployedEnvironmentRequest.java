@@ -1,10 +1,21 @@
 package com.example.models;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.deser.std.UUIDDeserializer;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+
 import java.util.UUID;
 
 public class AssociateDeployedEnvironmentRequest {
     private String token;
+
+    @JsonSerialize(using = ToStringSerializer.class)
+    @JsonDeserialize(using = UUIDDeserializer.class)
     private UUID moduleId;
+
+    public AssociateDeployedEnvironmentRequest() {
+    }
 
     public AssociateDeployedEnvironmentRequest(String token, UUID moduleId) {
         this.token = token;
