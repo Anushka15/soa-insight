@@ -3,6 +3,9 @@ package com.example.controller;
 import com.example.models.*;
 import com.example.models.Module;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
@@ -18,10 +21,59 @@ class SoaInsightControllerWebAppApi {
 
 
     @GetMapping("/get-all-courses")
-    public List<Course> get_all_courses() {
-        String url = "http://nginx/api/service-courses/courses";
-        RestResponse<Course> courseResponse = restTemplate.getForObject(url, RestResponse.class);
-        return courseResponse.getContent();
+    public List<Course> get_all_courses(@RequestHeader("Authorization") String authHeader) {
+
+        try {
+            System.out.println("Auth header: " + authHeader);
+            String url = "http://nginx/api/service-courses/courses";
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.set("Authorization", authHeader);
+            HttpEntity<?> entity = new HttpEntity<>(headers);
+
+
+
+            ResponseEntity<RestResponse> courseResponse = restTemplate.exchange(
+                    url,
+                    HttpMethod.GET,
+                    entity,
+                    RestResponse.class
+            );
+
+            RestResponse<Course> coursesResponseBody = courseResponse.getBody();
+            if (coursesResponseBody == null) {
+                System.out.println("Response body is null");
+                return List.of();
+            }
+            System.out.println("Response body: " + coursesResponseBody.getContent());
+            if (coursesResponseBody.getContent() == null) {
+                System.out.println("Courses content is null");
+                return List.of();
+            }
+            System.out.println("Courses content: " + coursesResponseBody.getContent());
+            // Check if the response body is of the expected type
+            if (!(coursesResponseBody.getContent() instanceof List)) {
+                System.out.println("Response body is not of type List");
+                return List.of();
+
+            }
+            // Cast the response body to the expected type
+            List<Course> courses = (List<Course>) coursesResponseBody.getContent();
+            System.out.println("Courses: " + courses);
+            // Return the list of courses
+
+            return courses;
+
+
+        } catch (Exception e) {
+            System.err.println("Detailed error: " + e.getMessage());
+            throw e;
+        }
+
+//    String url = "http://nginx/api/service-courses/courses";
+//    RestResponse<Course> courseResponse = restTemplate.getForObject(url, RestResponse.class);
+//    return courseResponse.getContent();
+
 
     }
 
@@ -48,11 +100,33 @@ class SoaInsightControllerWebAppApi {
     }
 
     @GetMapping("/running-instances")
-    public List<UserDeployedEnvironment> running_instances(@RequestHeader ("Authorization") String authHeader) {
-        String url = "http://nginx/api/users/running-instances/";
-        List<UserDeployedEnvironment> instances = restTemplate.getForObject(url, List.class);
-        return instances != null ? instances : List.of();
+    public List<UserDeployedEnvironment> running_instances(@RequestHeader("Authorization") String authHeader) {
+        try {
+            System.out.println("Auth header: " + authHeader);
+            String url = "http://nginx/api/users/running-instances";
 
+            HttpHeaders headers = new HttpHeaders();
+            headers.set("Authorization", authHeader);
+            HttpEntity<?> entity = new HttpEntity<>(headers);
+
+            // Try with String.class first to see the actual response
+
+            //System.out.println("Response body: " + debugResponse.getBody());
+
+            // Now try with the expected List type
+            ResponseEntity<List> response = restTemplate.exchange(
+                    url,
+                    HttpMethod.GET,
+                    entity,
+                    List.class
+            );
+
+            List<UserDeployedEnvironment> instances = response.getBody();
+            return instances != null ? instances : List.of();
+        } catch (Exception e) {
+            System.err.println("Detailed error: " + e.getMessage());
+            throw e;
+        }
     }
 
     @PostMapping("/deploy-environment")

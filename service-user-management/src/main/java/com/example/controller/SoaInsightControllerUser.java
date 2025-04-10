@@ -19,6 +19,7 @@ import org.threeten.bp.OffsetDateTime;
 import org.threeten.bp.ZoneOffset;
 
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.List;
 import java.util.UUID;
 
@@ -30,15 +31,13 @@ public class SoaInsightControllerUser {
 
     private final UserRepository userRepository;
     private final UserDeployedEnvironmentsRepository userDeployedEnvironmentsRepository;
-    private final JwtUtil jwtUtil;
     private final DeployEventProducer deployEventProducer;
 
 
     @Autowired
-    public SoaInsightControllerUser(UserRepository userRepository, UserDeployedEnvironmentsRepository userDeployedEnvironmentsRepository, JwtUtil jwtUtil, DeployEventProducer deployEventProducer) {
+    public SoaInsightControllerUser(UserRepository userRepository, UserDeployedEnvironmentsRepository userDeployedEnvironmentsRepository, DeployEventProducer deployEventProducer) {
         this.userRepository = userRepository;
         this.userDeployedEnvironmentsRepository = userDeployedEnvironmentsRepository;
-        this.jwtUtil = jwtUtil;
         this.deployEventProducer = deployEventProducer;
     }
 
@@ -108,16 +107,10 @@ public class SoaInsightControllerUser {
             return new ResponseEntity<>("Invalid token", HttpStatus.UNAUTHORIZED);
         }
         token = token.substring(7);
-        if (!jwtUtil.isTokenValid(token)) {
-            return new ResponseEntity<>("Invalid token", HttpStatus.UNAUTHORIZED);
-        }
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !authentication.isAuthenticated()) {
-            return new ResponseEntity<>("User not authenticated", HttpStatus.UNAUTHORIZED);
-        }
 
 
-        UUID userId = UUID.fromString(jwtUtil.extractUserId(token));
+
+        UUID userId = UUID.fromString(JwtUtil.extractUserId(token));
         User user = userRepository.findUserById(userId).orElse(null);
         if (user != null) {
             UserDeployedEnvironment userDeployedEnvironment = new UserDeployedEnvironment();
@@ -149,32 +142,40 @@ public class SoaInsightControllerUser {
 
     }
 
-    @GetMapping("/running-instances/")
-    public ResponseEntity<List<UserDeployedEnvironment>> getRunningInstances(@RequestBody String authHeader) {
+    @GetMapping("/running-instances")
+    public ResponseEntity<List<UserDeployedEnvironment>> getRunningInstances(@RequestHeader("Authorization") String authHeader) {
+        System.out.println("Received auth header: " + authHeader);
 
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            System.out.println("Invalid auth header format");
             return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
-        }
-        authHeader = authHeader.substring(7);
-        if (!jwtUtil.isTokenValid(authHeader)) {
-            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
-        }
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !authentication.isAuthenticated()) {
-            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
-        }
-        UUID userId = UUID.fromString(jwtUtil.extractUserId(authHeader));
-        User user = userRepository.findUserById(userId).orElse(null);
-        if (user == null) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
 
+        String token = authHeader.substring(7);
+        System.out.println("Extracted token: " + token);
 
-        List<UserDeployedEnvironment> runningInstances = userDeployedEnvironmentsRepository.findByUserId(userId);
-        if (runningInstances.isEmpty()) {
-            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        try {
+            System.out.println("Attempting to extract userId from token with JWT parsing");
+            String[] chunks = token.split("\\.");
+            System.out.println("Token header: " + new String(Base64.getDecoder().decode(chunks[0])));
+            System.out.println("Token payload: " + new String(Base64.getDecoder().decode(chunks[1])));
+
+            String userId = JwtUtil.extractUserId(token);
+            System.out.println("Successfully extracted userId: " + userId);
+
+            UUID userUUID = UUID.fromString(userId);
+            List<UserDeployedEnvironment> runningInstances = userDeployedEnvironmentsRepository.findByUserId(userUUID);
+            System.out.println("Found " + runningInstances.size() + " instances for user " + userUUID);
+
+            if (runningInstances.isEmpty()) {
+                return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+            }
+            return new ResponseEntity<>(runningInstances, HttpStatus.OK);
+        } catch (Exception e) {
+            System.out.println("Error processing token: " + e.getClass().getName() + ": " + e.getMessage());
+            e.printStackTrace();
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         }
-        return new ResponseEntity<>(runningInstances, HttpStatus.OK);
     }
 
 }

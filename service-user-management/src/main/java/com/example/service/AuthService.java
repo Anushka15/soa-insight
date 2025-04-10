@@ -27,14 +27,12 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private final JwtUtil jwtUtil;
     private final LoginRepository loginRepository;
 
     @Autowired
-    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtUtil jwtUtil, LoginRepository loginRepository) {
+    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder, LoginRepository loginRepository) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
-        this.jwtUtil = jwtUtil;
         this.loginRepository = loginRepository;
     }
 
@@ -74,7 +72,7 @@ public class AuthService {
                 //request.getPassword().equals(userOpt.get().getPassword())) {
                 passwordEncoder.matches(request.getPassword(), userOpt.get().getPassword())) {
             success = true;
-            token = jwtUtil.generateToken(userOpt.get().getId());
+            token = JwtUtil.generateToken(userOpt.get().getId());
         }
 
         System.out.println("Token: " + token);

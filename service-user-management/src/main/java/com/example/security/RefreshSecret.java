@@ -9,23 +9,20 @@ import java.util.Base64;
 
 @Component
 public class RefreshSecret {
+    private static String currentSecret;
+    private static long currentSecretGeneratedAt;
+    private static final long ROTATION_INTERVAL_MS = 86400000; // 1 day
 
-    private String currentSecret;
-    private long currentSecretGeneratedAt;
-
-    private final long ROTATION_INTERVAL_MS = 86400000; // 1 day
-
-    public synchronized String getSecret() {
+    public static synchronized String getCurrentSecret() {
         long now = System.currentTimeMillis();
         if (currentSecret == null || now - currentSecretGeneratedAt >= ROTATION_INTERVAL_MS) {
             currentSecret = generateSecret();
             currentSecretGeneratedAt = now;
-            System.out.println("🔐 New secret generated at: " + Instant.ofEpochMilli(now));
         }
         return currentSecret;
     }
 
-    private String generateSecret() {
+    private static String generateSecret() {
         try {
             KeyGenerator keyGen = KeyGenerator.getInstance("HmacSHA256");
             keyGen.init(256);

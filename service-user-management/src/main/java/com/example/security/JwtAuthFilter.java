@@ -21,7 +21,6 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class JwtAuthFilter extends OncePerRequestFilter {
 
-    private final JwtUtil jwtUtil;
     private final UserRepository userRepository;
 
     @Override
@@ -35,13 +34,15 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             return;
         }
 
+
         String token = authHeader.substring(7);
-        if (!jwtUtil.isTokenValid(token)) {
+        if (!JwtUtil.isTokenValid(token)) {
             chain.doFilter(req, res);
             return;
         }
 
-        UUID userId = UUID.fromString(jwtUtil.extractUserId(token));
+        System.out.println("Extracted user id : " + JwtUtil.extractUserId(token));
+        UUID userId = UUID.fromString(JwtUtil.extractUserId(token));
 //        UserDetails user = userRepository.findByUsername(userName)
 //                .map(u -> new org.springframework.security.core.userdetails.User(
 //                        u.getEmail(), u.getPassword(), List.of())
