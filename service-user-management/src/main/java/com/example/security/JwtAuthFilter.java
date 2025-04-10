@@ -7,7 +7,6 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -15,8 +14,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
-import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
@@ -24,12 +23,6 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
     private final JwtUtil jwtUtil;
     private final UserRepository userRepository;
-
-//    @Autowired
-//    public JwtAuthFilter(JwtUtil jwtUtil, UserRepository userRepository) {
-//        this.jwtUtil = jwtUtil;
-//        this.userRepository = userRepository;
-//    }
 
     @Override
     protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
@@ -48,13 +41,13 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             return;
         }
 
-        String userName = jwtUtil.extractUsername(token);
-//        UserDetails user = userRepository.findByUserName(userName)
+        UUID userId = UUID.fromString(jwtUtil.extractUserId(token));
+//        UserDetails user = userRepository.findByUsername(userName)
 //                .map(u -> new org.springframework.security.core.userdetails.User(
 //                        u.getEmail(), u.getPassword(), List.of())
 //                ).orElse(null);
 
-        Optional<User> user = userRepository.findByUserName(userName);
+        Optional<User> user = userRepository.findUserById(userId);
         UserDetails userDetails = org.springframework.security.core.userdetails.User
                 .withUsername(user.get().getUserName())
                 .password(user.get().getPassword())

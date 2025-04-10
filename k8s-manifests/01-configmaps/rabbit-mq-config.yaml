@@ -42,13 +42,6 @@ data:
           "durable": true,
           "auto_delete": false,
           "arguments": {}
-        },
-        {
-          "name": "result-deploy-events",
-          "vhost": "/",
-          "durable": true,
-          "auto_delete": false,
-          "arguments": {}
         }
       ],
       "exchanges": [
@@ -69,14 +62,6 @@ data:
           "destination": "deploy-events",
           "destination_type": "queue",
           "routing_key": "deploy.*",
-          "arguments": {}
-        },
-        {
-          "source": "soa-insight-exchange",
-          "vhost": "/",
-          "destination": "result-deploy-events",
-          "destination_type": "queue",
-          "routing_key": "result-deploy.*",
           "arguments": {}
         }
       ]

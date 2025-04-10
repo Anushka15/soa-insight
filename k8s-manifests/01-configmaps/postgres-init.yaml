@@ -5,14 +5,12 @@ metadata:
   namespace: soa-insight
 data:
   init.sql: |
-    -- Create databases
     CREATE DATABASE service_courses;
     CREATE DATABASE service_lessons;
     CREATE DATABASE service_modules;
     CREATE DATABASE service_environments;
     CREATE DATABASE service_users;
 
-    -- Connect to service_courses database and create its schema
     \c service_courses;
 
     CREATE TABLE courses (
@@ -25,10 +23,11 @@ data:
                              updated_at TIMESTAMP WITH TIME ZONE NOT NULL
     );
 
-    INSERT INTO courses (id, title, description, thumbnail, instructor_id, created_at, updated_at) VALUES
-                                                                                                       ('450e8400-e29b-41d4-a716-446655440000', 'Course 1', 'Description of Course 1', 'thumbnail1.png', gen_random_uuid(), NOW(), NOW()),
-                                                                                                       ('450e8400-e29b-41d4-a716-446655440001', 'Course 2', 'Description of Course 2', 'thumbnail2.png', gen_random_uuid(), NOW(), NOW()),
-                                                                                                       ('450e8400-e29b-41d4-a716-446655440002', 'Course 3', 'Description of Course 3', 'thumbnail3.png', gen_random_uuid(), NOW(), NOW());
+    INSERT INTO courses (id, title, description, thumbnail, instructor_id, created_at, updated_at)
+    VALUES
+        ('450e8400-e29b-41d4-a716-446655440000', 'Course 1', 'Description of Course 1', 'thumbnail1.png', gen_random_uuid(), NOW(), NOW()),
+        ('450e8400-e29b-41d4-a716-446655440001', 'Course 2', 'Description of Course 2', 'thumbnail2.png', gen_random_uuid(), NOW(), NOW()),
+        ('450e8400-e29b-41d4-a716-446655440002', 'Course 3', 'Description of Course 3', 'thumbnail3.png', gen_random_uuid(), NOW(), NOW());
 
     \c service_lessons;
 
@@ -37,16 +36,17 @@ data:
                              course_id UUID NOT NULL,
                              title VARCHAR(255) NOT NULL,
                              description TEXT,
-                             number INTEGER, -- the order in which you have to do the lessons
+                             number INTEGER,
                              created_at TIMESTAMP WITH TIME ZONE NOT NULL,
                              updated_at TIMESTAMP WITH TIME ZONE NOT NULL
     );
 
-    INSERT INTO lessons (id, course_id, title, description, number, created_at, updated_at) VALUES
-                                                                                                ('550e8400-e29b-41d4-a716-446655440000', '450e8400-e29b-41d4-a716-446655440000', 'Lesson 1', 'Description of Lesson 1 in course 1', 1, NOW(), NOW()),
-                                                                                                ('550e8400-e29b-41d4-a716-446655440010', '450e8400-e29b-41d4-a716-446655440000', 'Lesson 2', 'Description of Lesson 2 in course 1', 1, NOW(), NOW()),
-                                                                                                ('550e8400-e29b-41d4-a716-446655440001', '450e8400-e29b-41d4-a716-446655440001', 'Lesson 1', 'Description of Lesson 1, in course 2', 2, NOW(), NOW()),
-                                                                                                ('550e8400-e29b-41d4-a716-446655440002', '450e8400-e29b-41d4-a716-446655440002', 'Lesson 1', 'Description of Lesson 1, in course 3', 3, NOW(), NOW());
+    INSERT INTO lessons (id, course_id, title, description, number, created_at, updated_at)
+    VALUES
+        ('550e8400-e29b-41d4-a716-446655440000', '450e8400-e29b-41d4-a716-446655440000', 'Lesson 1', 'Description of Lesson 1 in course 1', 1, NOW(), NOW()),
+        ('550e8400-e29b-41d4-a716-446655440010', '450e8400-e29b-41d4-a716-446655440000', 'Lesson 2', 'Description of Lesson 2 in course 1', 1, NOW(), NOW()),
+        ('550e8400-e29b-41d4-a716-446655440001', '450e8400-e29b-41d4-a716-446655440001', 'Lesson 1', 'Description of Lesson 1, in course 2', 2, NOW(), NOW()),
+        ('550e8400-e29b-41d4-a716-446655440002', '450e8400-e29b-41d4-a716-446655440002', 'Lesson 1', 'Description of Lesson 1, in course 3', 3, NOW(), NOW());
 
     \c service_modules;
 
@@ -61,12 +61,13 @@ data:
                              updated_at TIMESTAMP WITH TIME ZONE NOT NULL
     );
 
-    INSERT INTO modules (id, lesson_id, title, text, environment_id, number, created_at, updated_at) VALUES
-                                                                                                         (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440000', 'Module 1 for course 1 lesson 1', 'Text for Module 1', '660e8400-e29b-41d4-a716-446655440000', 1, NOW(), NOW()),
-                                                                                                         (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440000', 'Module 2 for course 1 lesson 1', 'Text for Module 2', '660e8400-e29b-41d4-a716-446655440001', 1, NOW(), NOW()),
-                                                                                                         (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440010', 'Module 1', 'Text for Module 1 for course 1 lesson 2', '660e8400-e29b-41d4-a716-446655440000', 1, NOW(), NOW()),
-                                                                                                         (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440001', 'Module 2', 'Text for Module 2', '660e8400-e29b-41d4-a716-446655440000', 2, NOW(), NOW()),
-                                                                                                         (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440002', 'Module 3', 'Text for Module 3', '660e8400-e29b-41d4-a716-446655440000', 3, NOW(), NOW());
+    INSERT INTO modules (id, lesson_id, title, text, environment_id, number, created_at, updated_at)
+    VALUES
+        (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440000', 'Module 1 for course 1 lesson 1', 'Text for Module 1', '660e8400-e29b-41d4-a716-446655440000', 1, NOW(), NOW()),
+        (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440000', 'Module 2 for course 1 lesson 1', 'Text for Module 2', '660e8400-e29b-41d4-a716-446655440001', 1, NOW(), NOW()),
+        (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440010', 'Module 1', 'Text for Module 1 for course 1 lesson 2', '660e8400-e29b-41d4-a716-446655440000', 1, NOW(), NOW()),
+        (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440001', 'Module 2', 'Text for Module 2', '660e8400-e29b-41d4-a716-446655440000', 2, NOW(), NOW()),
+        (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440002', 'Module 3', 'Text for Module 3', '660e8400-e29b-41d4-a716-446655440000', 3, NOW(), NOW());
 
     \c service_environments;
 
@@ -75,14 +76,16 @@ data:
                                   name VARCHAR(255) NOT NULL,
                                   description TEXT,
                                   image VARCHAR(255),
+                                  port INTEGER,
                                   created_at TIMESTAMP WITH TIME ZONE NOT NULL,
                                   updated_at TIMESTAMP WITH TIME ZONE NOT NULL
     );
 
-    INSERT INTO environments (id, name, description, image, created_at, updated_at) VALUES
-                                                                                        ('660e8400-e29b-41d4-a716-446655440000', 'Environment 1', 'Description of Environment 1', 'nginx', NOW(), NOW()),
-                                                                                        ('660e8400-e29b-41d4-a716-446655440001', 'Environment 2', 'Description of Environment 2', 'test-image', NOW(), NOW()),
-                                                                                        ('660e8400-e29b-41d4-a716-446655440002', 'Environment 3', 'Description of Environment 3', 'test-image', NOW(), NOW());
+    INSERT INTO environments (id, name, description, image, port, created_at, updated_at)
+    VALUES
+        ('660e8400-e29b-41d4-a716-446655440000', 'Environment 1', 'Description of Environment 1', 'nginx', 80, NOW(), NOW()),
+        ('660e8400-e29b-41d4-a716-446655440001', 'Environment 2', 'Description of Environment 2', 'nginx', 80, NOW(), NOW()),
+        ('660e8400-e29b-41d4-a716-446655440002', 'Environment 3', 'Description of Environment 3', 'nginx', 80, NOW(), NOW());
 
     \c service_users;
 
@@ -97,14 +100,24 @@ data:
                            created_at TIMESTAMP WITH TIME ZONE NOT NULL,
                            updated_at TIMESTAMP WITH TIME ZONE NOT NULL
     );
+    -- All passwords are `password1` hashed with bcrypt
+    INSERT INTO users (id, username, email, first_name, last_name, password, role, created_at, updated_at)
+    VALUES
+        (gen_random_uuid(), 'user1', 'user1@example.com', 'First1', 'Last1', '$2a$10$fOMAgcQpkwhKjy.vchZXVuR.in/5Qfxl.W3qo6J/0qfn5z5EZ.yEG', 'STUDENT', NOW(), NOW()),
+        (gen_random_uuid(), 'user2', 'user2@example.com', 'First2', 'Last2', '$2a$10$fOMAgcQpkwhKjy.vchZXVuR.in/5Qfxl.W3qo6J/0qfn5z5EZ.yEG', 'INSTRUCTOR', NOW(), NOW()),
+        (gen_random_uuid(), 'user3', 'user3@example.com', 'First3', 'Last3', '$2a$10$fOMAgcQpkwhKjy.vchZXVuR.in/5Qfxl.W3qo6J/0qfn5z5EZ.yEG', 'ADMIN', NOW(), NOW());
 
-    INSERT INTO users (id, username, email, first_name, last_name, password,role, created_at, updated_at) VALUES
-                                                                                                     (gen_random_uuid(), 'user1', 'user1@example.com', 'First1', 'Last1', 'password1','STUDENT', NOW(), NOW()),
-                                                                                                     (gen_random_uuid(), 'user2', 'user2@example.com', 'First2', 'Last2','password2', 'INSTRUCTOR', NOW(), NOW()),
-                                                                                                     (gen_random_uuid(), 'user3', 'user3@example.com', 'First3', 'Last3','password3', 'ADMIN', NOW(), NOW());
     CREATE TABLE login_history (
-        id SERIAL PRIMARY KEY,
-        user_name VARCHAR(255),
-        success BOOLEAN NOT NULL,
-        created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT NOW()
+                                   id SERIAL PRIMARY KEY,
+                                   user_name VARCHAR(255),
+                                   success BOOLEAN NOT NULL,
+                                   created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT NOW()
+    );
+
+    CREATE TABLE user_deployed_environments (
+                                                id SERIAL PRIMARY KEY,
+                                                user_id UUID NOT NULL REFERENCES users(id),
+                                                deployed_ip VARCHAR(255) NOT NULL,
+                                                deployed_port INTEGER NOT NULL,
+                                                created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT NOW()
     );

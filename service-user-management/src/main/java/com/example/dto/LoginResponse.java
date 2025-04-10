@@ -1,16 +1,27 @@
 package com.example.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
-@Data
 public class LoginResponse {
+    @JsonProperty("token")
     private String token;
+
+    @JsonProperty("message")
     private String message;
+
+    public LoginResponse() {
+    }
 
     public LoginResponse(String token, String message) {
         this.token = token;
         this.message = message;
     }
-}
 
+    public String getToken() {
+        return token;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+}

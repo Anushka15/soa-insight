@@ -1,0 +1,6 @@
+/home/lancelot/Dev/twente/soa-insight/service-environments/src/main/java/com/example/SoaInsightApplicationEnvironments.java
+/home/lancelot/Dev/twente/soa-insight/service-environments/src/main/java/com/example/controller/SoaInsightControllerEnvironments.java
+/home/lancelot/Dev/twente/soa-insight/service-environments/src/main/java/com/example/messaging/DeployEventConsumer.java
+/home/lancelot/Dev/twente/soa-insight/service-environments/src/main/java/com/example/repository/EnvironmentsRepository.java
+/home/lancelot/Dev/twente/soa-insight/service-environments/src/main/java/com/example/service/DeploymentService.java
+/home/lancelot/Dev/twente/soa-insight/service-environments/src/main/java/com/example/config/RabbitMQConfig.java

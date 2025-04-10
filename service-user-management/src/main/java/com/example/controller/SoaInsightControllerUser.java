@@ -1,10 +1,14 @@
 package com.example.controller;
 
-import com.example.models.Role;
-import com.example.models.User;
+import com.example.messaging.DeployEventProducer;
+import com.example.models.*;
+import com.example.models.Module;
+import com.example.repository.UserDeployedEnvironmentsRepository;
 import com.example.repository.UserRepository;
+import com.example.security.JwtUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -25,10 +29,17 @@ public class SoaInsightControllerUser {
     private final RestTemplate restTemplate = new RestTemplate();
 
     private final UserRepository userRepository;
+    private final UserDeployedEnvironmentsRepository userDeployedEnvironmentsRepository;
+    private final JwtUtil jwtUtil;
+    private final DeployEventProducer deployEventProducer;
+
 
     @Autowired
-    public SoaInsightControllerUser(UserRepository userRepository) {
+    public SoaInsightControllerUser(UserRepository userRepository, UserDeployedEnvironmentsRepository userDeployedEnvironmentsRepository, JwtUtil jwtUtil, DeployEventProducer deployEventProducer) {
         this.userRepository = userRepository;
+        this.userDeployedEnvironmentsRepository = userDeployedEnvironmentsRepository;
+        this.jwtUtil = jwtUtil;
+        this.deployEventProducer = deployEventProducer;
     }
 
     // WORKS
@@ -83,6 +94,87 @@ public class SoaInsightControllerUser {
         }
         userRepository.deleteById(userId);
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/associate-deployed-environment")
+    public ResponseEntity<String> associateDeployedEnvironment(@RequestBody AssociateDeployedEnvironmentRequest associateDeployedEnvironmentRequest) {
+
+        Module module = restTemplate.getForObject("http://nginx/api/service-modules/" + associateDeployedEnvironmentRequest.getModuleId(), Module.class);
+        if (module == null) {
+            return new ResponseEntity<>("Module not found", HttpStatus.NOT_FOUND);
+        }
+        String token = associateDeployedEnvironmentRequest.getToken();
+        if (token == null || !token.startsWith("Bearer ")) {
+            return new ResponseEntity<>("Invalid token", HttpStatus.UNAUTHORIZED);
+        }
+        token = token.substring(7);
+        if (!jwtUtil.isTokenValid(token)) {
+            return new ResponseEntity<>("Invalid token", HttpStatus.UNAUTHORIZED);
+        }
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !authentication.isAuthenticated()) {
+            return new ResponseEntity<>("User not authenticated", HttpStatus.UNAUTHORIZED);
+        }
+
+
+        UUID userId = UUID.fromString(jwtUtil.extractUserId(token));
+        User user = userRepository.findUserById(userId).orElse(null);
+        if (user != null) {
+            UserDeployedEnvironment userDeployedEnvironment = new UserDeployedEnvironment();
+            userDeployedEnvironment.setUserId(userId);
+
+            userDeployedEnvironmentsRepository.save(userDeployedEnvironment);
+
+            deployEventProducer.publishDeployCreatedEvent(module.getEnvironmentId(), userDeployedEnvironment);
+
+            return new ResponseEntity<>("Started deployment environment associated to user", HttpStatus.CREATED);
+        } else {
+            return new ResponseEntity<>("User not found", HttpStatus.NOT_FOUND);
+        }
+    }
+
+    @PutMapping("/associate-deployed-environment")
+    public ResponseEntity<String> associateDeployedEnvironment(@RequestBody UserDeployedEnvironment userDeployedEnvironment) {
+        // just update with userDeployedEnvironmentRepository
+        UserDeployedEnvironment existingUserDeployedEnvironment = userDeployedEnvironmentsRepository.findById(userDeployedEnvironment.getId()).orElse(null);
+        if (existingUserDeployedEnvironment != null) {
+            existingUserDeployedEnvironment.setUserId(userDeployedEnvironment.getUserId());
+            existingUserDeployedEnvironment.setDeployedIp(userDeployedEnvironment.getDeployedIp());
+            existingUserDeployedEnvironment.setDeployedPort(userDeployedEnvironment.getDeployedPort());
+            userDeployedEnvironmentsRepository.save(existingUserDeployedEnvironment);
+            return new ResponseEntity<>("Updated deployed environment associated to user", HttpStatus.OK);
+        } else {
+            return new ResponseEntity<>("User deployed environment not found", HttpStatus.NOT_FOUND);
+        }
+
+    }
+
+    @GetMapping("/running-instances/")
+    public ResponseEntity<List<UserDeployedEnvironment>> getRunningInstances(@RequestBody String authHeader) {
+
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+        }
+        authHeader = authHeader.substring(7);
+        if (!jwtUtil.isTokenValid(authHeader)) {
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+        }
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !authentication.isAuthenticated()) {
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+        }
+        UUID userId = UUID.fromString(jwtUtil.extractUserId(authHeader));
+        User user = userRepository.findUserById(userId).orElse(null);
+        if (user == null) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+
+        List<UserDeployedEnvironment> runningInstances = userDeployedEnvironmentsRepository.findByUserId(userId);
+        if (runningInstances.isEmpty()) {
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+        return new ResponseEntity<>(runningInstances, HttpStatus.OK);
     }
 
 }

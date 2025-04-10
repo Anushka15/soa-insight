@@ -22,7 +22,7 @@ public class DeploymentService {
 
     private static final Logger logger = LoggerFactory.getLogger(DeploymentService.class);
 
-    public BasicDeployedEnvironment deploy(Environment environment, UUID correlationId) {
+    public BasicDeployedEnvironment deploy(Environment environment, Long correlationId) {
         logger.info("Starting deployment for environment: {} with correlationId: {}", environment.getId(), correlationId);
 
         String resultIp = null;
@@ -49,7 +49,7 @@ public class DeploymentService {
                     .name(deploymentName)
                     .image(environment.getImage())
                     .ports(Collections.singletonList(
-                            new V1ContainerPort().containerPort(80)
+                            new V1ContainerPort().containerPort(environment.getPort())
                     ));
 
             // Create deployment spec
@@ -77,8 +77,8 @@ public class DeploymentService {
                     .type("NodePort")
                     .ports(Collections.singletonList(
                             new V1ServicePort()
-                                    .port(80)
-                                    .targetPort(new IntOrString(80))
+                                    .port(environment.getPort()) // TODO change logic to assign new unique port each time
+                                    .targetPort(new IntOrString(environment.getPort()))
                     ));
 
             // Create service

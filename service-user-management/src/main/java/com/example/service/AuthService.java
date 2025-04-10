@@ -60,12 +60,25 @@ public class AuthService {
         boolean success = false;
         String token = null;
 
-        if (userOpt.isPresent() &&
-                passwordEncoder.matches(request.getPassword(), userOpt.get().getPassword())) {
+        System.out.println("User: " + userOpt);
 
-            success = true;
-            token = jwtUtil.generateToken(request.getUserName());
+        System.out.println("Password in request: " + request.getPassword());
+        if (userOpt.isPresent()) {
+            System.out.println("User found: " + userOpt.get().getUserName());
+            System.out.println("Password in DB: " + userOpt.get().getPassword());
+        } else {
+            System.out.println("User not found");
         }
+
+        if (userOpt.isPresent() &&
+                //request.getPassword().equals(userOpt.get().getPassword())) {
+                passwordEncoder.matches(request.getPassword(), userOpt.get().getPassword())) {
+            success = true;
+            token = jwtUtil.generateToken(userOpt.get().getId());
+        }
+
+        System.out.println("Token: " + token);
+        System.out.println("Success: " + success);
 
         // Save login history
         LoginHistory log = new LoginHistory();
