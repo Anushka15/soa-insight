@@ -119,5 +119,7 @@ data:
                                                 user_id UUID NOT NULL REFERENCES users(id),
                                                 deployed_ip VARCHAR(255),
                                                 deployed_port INTEGER,
+                                                display_name VARCHAR(255),
+                                                environment_id UUID,
                                                 created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT NOW()
     );

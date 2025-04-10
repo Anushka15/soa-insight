@@ -4,10 +4,8 @@ import java.io.Serializable;
 import java.util.UUID;
 
 public class DeployEvent implements Serializable {
-    private UUID environmentId;
     private String eventType;  // CREATED, UPDATED, DELETED
     private UserDeployedEnvironment userDeployedEnvironment;
-    private String resultQueue;
 
 
     //private LocalDateTime timestamp;
@@ -16,19 +14,10 @@ public class DeployEvent implements Serializable {
     
     public DeployEvent() {}
     
-    public DeployEvent(UUID environmentId, String eventType, UserDeployedEnvironment userDeployedEnvironment) {
-        this.environmentId = environmentId;
+    public DeployEvent(String eventType, UserDeployedEnvironment userDeployedEnvironment) {
         this.eventType = eventType;
         this.userDeployedEnvironment = userDeployedEnvironment;
         //this.timestamp = LocalDateTime.now();
-    }
-
-    public UUID getEnvironmentId() {
-        return environmentId;
-    }
-
-    public void setEnvironmentId(UUID environmentId) {
-        this.environmentId = environmentId;
     }
 
     public String getEventType() {
@@ -47,13 +36,6 @@ public class DeployEvent implements Serializable {
         this.userDeployedEnvironment = userDeployedEnvironment;
     }
 
-    public String getResultQueue() {
-        return resultQueue;
-    }
-
-    public void setResultQueue(String resultQueue) {
-        this.resultQueue = resultQueue;
-    }
 
 
     //public LocalDateTime getTimestamp() {

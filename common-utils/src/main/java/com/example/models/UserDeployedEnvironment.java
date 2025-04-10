@@ -29,14 +29,21 @@ public class UserDeployedEnvironment {
     @Column(name = "deployed_port")
     private Integer deployedPort;
 
+    @Column(name = "display_name")
+    private String displayName;
+
+    @Column(name = "environment_id")
+    private UUID environmentId;
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
 
-    public UserDeployedEnvironment(UUID userId, String deployedIp, Integer deployedPort) {
+    public UserDeployedEnvironment(UUID userId, String deployedIp, Integer deployedPort, UUID environmentId) {
         this.userId = userId;
         this.deployedIp = deployedIp;
         this.deployedPort = deployedPort;
+        this.environmentId = environmentId;
     }
 
     public UserDeployedEnvironment() {}
@@ -84,4 +91,20 @@ public class UserDeployedEnvironment {
         this.createdAt = OffsetDateTime.now();
     }
 
+    public String getDisplayName() {
+        return displayName;
+    }
+
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
+
+
+    public UUID getEnvironmentId() {
+        return environmentId;
+    }
+
+    public void setEnvironmentId(UUID environmentId) {
+        this.environmentId = environmentId;
+    }
 }

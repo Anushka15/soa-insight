@@ -115,14 +115,75 @@ public class SoaInsightControllerUser {
         if (user != null) {
             UserDeployedEnvironment userDeployedEnvironment = new UserDeployedEnvironment();
             userDeployedEnvironment.setUserId(userId);
+            userDeployedEnvironment.setDisplayName("Creating instance...");
+            userDeployedEnvironment.setEnvironmentId(module.getEnvironmentId());
 
             userDeployedEnvironmentsRepository.save(userDeployedEnvironment);
 
-            deployEventProducer.publishDeployCreatedEvent(module.getEnvironmentId(), userDeployedEnvironment);
+            deployEventProducer.publishDeployCreatedEvent(userDeployedEnvironment);
 
             return new ResponseEntity<>("Started deployment environment associated to user", HttpStatus.CREATED);
         } else {
             return new ResponseEntity<>("User not found", HttpStatus.NOT_FOUND);
+        }
+    }
+
+    @PostMapping("/restart-instance/{instanceId}")
+    public ResponseEntity<String> restartInstance(@PathVariable Long instanceId, @RequestHeader("Authorization") String authHeader) {
+        try {
+            System.out.println("Restarting instance with ID: " + instanceId);
+
+            // Validate the token and extract user information
+            if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid authorization header");
+            }
+            String token = authHeader.substring(7);
+            String userId = JwtUtil.extractUserId(token);
+
+            // Perform the restart logic (e.g., update instance status in the database)
+            UserDeployedEnvironment instance = userDeployedEnvironmentsRepository.findById(instanceId)
+                    .orElseThrow(() -> new IllegalArgumentException("Instance not found"));
+            if (!instance.getUserId().toString().equals(userId)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Unauthorized to restart this instance");
+            }
+
+            // Simulate restart logic
+            //userDeployedEnvironmentsRepository.save(instance);
+            deployEventProducer.publishDeployRestartEvent(instance);
+
+            return ResponseEntity.ok("Instance restart asked successfully!");
+        } catch (Exception e) {
+            System.err.println("Error restarting instance: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Failed to restart instance: " + e.getMessage());
+        }
+    }
+
+    @PostMapping("/terminate-instance/{instanceId}")
+    public ResponseEntity<String> terminateInstance(@PathVariable Long instanceId, @RequestHeader("Authorization") String authHeader) {
+        try {
+            System.out.println("Terminating instance with ID: " + instanceId);
+
+            // Validate the token and extract user information
+            if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid authorization header");
+            }
+            String token = authHeader.substring(7);
+            String userId = JwtUtil.extractUserId(token);
+
+            // Perform the termination logic (e.g., delete instance from the database)
+            UserDeployedEnvironment instance = userDeployedEnvironmentsRepository.findById(instanceId)
+                    .orElseThrow(() -> new IllegalArgumentException("Instance not found"));
+            if (!instance.getUserId().toString().equals(userId)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Unauthorized to terminate this instance");
+            }
+
+            // Simulate termination logic
+            deployEventProducer.publishDeployTerminateEvent(instance);
+
+            return ResponseEntity.ok("Instance terminatation asked successfully!");
+        } catch (Exception e) {
+            System.err.println("Error terminating instance: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Failed to terminate instance: " + e.getMessage());
         }
     }
 
@@ -139,7 +200,16 @@ public class SoaInsightControllerUser {
         } else {
             return new ResponseEntity<>("User deployed environment not found", HttpStatus.NOT_FOUND);
         }
+    }
 
+    @DeleteMapping("/delete-deployed-environment/{instanceId}")
+    public ResponseEntity<String> deleteDeployedEnvironment(@PathVariable Long instanceId) {
+        try {
+            userDeployedEnvironmentsRepository.deleteById(instanceId);
+            return new ResponseEntity<>("Deleted deployed environment associated to user", HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>("Failed to delete deployed environment", HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
     @GetMapping("/running-instances")

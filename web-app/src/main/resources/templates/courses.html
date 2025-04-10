@@ -125,12 +125,14 @@
                     container.innerHTML = '';
 
                     instances.forEach(instance => {
-                        let instanceHtml = `<div class="instance">
-                <h3>Environment ID: ${instance.id}</h3>
-                <p>IP: ${instance.deployedIp || 'Pending...'}</p>
-                <p>Port: ${instance.deployedPort || 'Pending...'}</p>
-                <p>Created: ${new Date(instance.createdAt).toLocaleString()}</p>
-            </div>`;
+                        let instanceHtml = `<div class="instance" id="${instance.id}">
+        <h3>Environment ID: ${instance.display_name}</h3>
+        <p>IP: ${instance.deployedIp || 'Pending...'}</p>
+        <p>Port: ${instance.deployedPort || 'Pending...'}</p>
+        <p>Created: ${new Date(instance.createdAt).toLocaleString()}</p>
+        <button onclick="restartInstance('${instance.id}')">Restart</button>
+        <button onclick="terminateInstance('${instance.id}')">Terminate</button>
+    </div>`;
                         container.innerHTML += instanceHtml;
                     });
                 })

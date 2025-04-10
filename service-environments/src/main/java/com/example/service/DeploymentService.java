@@ -129,4 +129,73 @@ public class DeploymentService {
         logger.info("Deployment completed for environment: {} with correlationId: {}", environment.getId(), correlationId);
         return new BasicDeployedEnvironment(resultIp, resultPort);
     }
+
+    public void restartDeployment(Environment environment, Long correlationId) {
+        logger.info("Restarting deployment for environment: {} with correlationId: {}", environment.getId(), correlationId);
+
+        try {
+            // Load Kubernetes config
+            ApiClient client = Config.defaultClient();
+            Configuration.setDefaultApiClient(client);
+            AppsV1Api appsApi = new AppsV1Api();
+
+            String namespace = "soa-insight";
+            String deploymentName = "env-" + environment.getId().toString().substring(0, 8) + "-" + correlationId;
+
+            // Scale down to 0
+            logger.info("Scaling down deployment: {}", deploymentName);
+            V1Scale scaleDown = new V1Scale()
+                    .metadata(new V1ObjectMeta().name(deploymentName).namespace(namespace))
+                    .spec(new V1ScaleSpec().replicas(0));
+            appsApi.replaceNamespacedDeploymentScale(
+                    deploymentName, namespace, scaleDown, null, null, null, null);
+
+            // Wait briefly to ensure pods are terminated
+            Thread.sleep(2000);
+
+            // Scale back up to 1
+            logger.info("Scaling up deployment: {}", deploymentName);
+            V1Scale scaleUp = new V1Scale()
+                    .metadata(new V1ObjectMeta().name(deploymentName).namespace(namespace))
+                    .spec(new V1ScaleSpec().replicas(1));
+            appsApi.replaceNamespacedDeploymentScale(
+                    deploymentName, namespace, scaleUp, null, null, null, null);
+
+        } catch (ApiException | IOException | InterruptedException e) {
+            logger.error("Failed to restart deployment: {}", e.getMessage());
+            if (e instanceof ApiException) {
+                ApiException apiException = (ApiException) e;
+                logger.error("Response body: {}", apiException.getResponseBody());
+            }
+            throw new RuntimeException("Failed to restart environment: " + e.getMessage());
+        }
+        logger.info("Restart completed for environment: {} with correlationId: {}", environment.getId(), correlationId);
+    }
+
+    public void terminateDeployment(Environment environment, Long correlationId) {
+        logger.info("Terminating deployment for environment: {} with correlationId: {}", environment.getId(), correlationId);
+
+        try {
+            // Load Kubernetes config
+            ApiClient client = Config.defaultClient();
+            Configuration.setDefaultApiClient(client);
+            AppsV1Api appsApi = new AppsV1Api();
+
+            String namespace = "soa-insight";
+            String deploymentName = "env-" + environment.getId().toString().substring(0, 8) + "-" + correlationId;
+
+            // Delete the deployment
+            logger.info("Deleting deployment: {}", deploymentName);
+            appsApi.deleteNamespacedDeployment(deploymentName, namespace, null, null, null, null, null, null);
+
+        } catch (ApiException | IOException e) {
+            logger.error("Failed to terminate deployment: {}", e.getMessage());
+            if (e instanceof ApiException) {
+                ApiException apiException = (ApiException) e;
+                logger.error("Response body: {}", apiException.getResponseBody());
+            }
+            throw new RuntimeException("Failed to terminate environment: " + e.getMessage());
+        }
+        logger.info("Termination completed for environment: {} with correlationId: {}", environment.getId(), correlationId);
+    }
 }
