@@ -1,6 +1,0 @@
-com/example/config/RabbitMQConfig.class
-com/example/messaging/DeployEventConsumer.class
-com/example/controller/SoaInsightControllerEnvironments.class
-com/example/SoaInsightApplicationEnvironments.class
-com/example/repository/EnvironmentsRepository.class
-com/example/service/DeploymentService.class
