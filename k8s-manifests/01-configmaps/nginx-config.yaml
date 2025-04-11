@@ -68,18 +68,18 @@ data:
                 proxy_set_header X-Real-IP $remote_addr;
             }
 
-            location /api/users/ {
+            location /api/service-users/ {
                 proxy_pass http://service-user-management.soa-insight.svc.cluster.local:8085;
-                rewrite ^/api/users/(.*)$ /api/users/$1 break;
+                rewrite ^/api/service-users/(.*)$ /api/service-users/$1 break;
                 proxy_set_header Host $host;
                 proxy_set_header X-Real-IP $remote_addr;
                 proxy_set_header Authorization $http_authorization;
 
             }
 
-            location /api/auth/ {
+            location /api/service-auth/ {
                 proxy_pass http://service-user-management.soa-insight.svc.cluster.local:8085;
-                rewrite ^/api/auth/(.*)$ /api/auth/$1 break;
+                rewrite ^/api/service-auth/(.*)$ /api/service-auth/$1 break;
                 proxy_set_header Host $host;
                 proxy_set_header X-Real-IP $remote_addr;
             }

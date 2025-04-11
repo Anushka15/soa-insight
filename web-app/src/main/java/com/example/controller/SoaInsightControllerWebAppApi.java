@@ -2,7 +2,6 @@ package com.example.controller;
 
 import com.example.models.*;
 import com.example.models.Module;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -25,43 +24,21 @@ class SoaInsightControllerWebAppApi {
     public List<Course> get_all_courses(@RequestHeader("Authorization") String authHeader) {
 
         try {
-            System.out.println("Auth header: " + authHeader);
             String url = "http://nginx/api/service-courses/courses";
 
             HttpHeaders headers = new HttpHeaders();
             headers.set("Authorization", authHeader);
             HttpEntity<?> entity = new HttpEntity<>(headers);
 
-
-
-            ResponseEntity<RestResponse<Course>> courseResponse = restTemplate.exchange(
+            ResponseEntity<List> courseResponse = restTemplate.exchange(
                     url,
                     HttpMethod.GET,
                     entity,
-                    new ParameterizedTypeReference<RestResponse<Course>>() {}
+                    List.class
             );
 
-            RestResponse<Course> coursesResponseBody = courseResponse.getBody();
-            if (coursesResponseBody == null) {
-                System.out.println("Response body is null");
-                return List.of();
-            }
-            System.out.println("Response body: " + coursesResponseBody.getContent());
-            if (coursesResponseBody.getContent() == null) {
-                System.out.println("Courses content is null");
-                return List.of();
-            }
-            System.out.println("Courses content: " + coursesResponseBody.getContent());
-            // Check if the response body is of the expected type
-            if (!(coursesResponseBody.getContent() instanceof List)) {
-                System.out.println("Response body is not of type List");
-                return List.of();
+            List<Course> courses = courseResponse.getBody();
 
-            }
-            // Cast the response body to the expected type
-            List<Course> courses = (List<Course>) coursesResponseBody.getContent();
-            System.out.println("Courses: " + courses);
-            // Return the list of courses
 
             return courses;
 
@@ -79,9 +56,9 @@ class SoaInsightControllerWebAppApi {
     }
 
 
-    @GetMapping("/get-all-users")
+    @GetMapping("/users")
     public List<User> get_all_users() {
-        String url = "http://nginx/api/users/get-all-users";
+        String url = "http://nginx/api/service-users/users";
         RestResponse<User> userResponse = restTemplate.getForObject(url, RestResponse.class);
         return userResponse.getContent();
 
@@ -154,7 +131,7 @@ class SoaInsightControllerWebAppApi {
     public List<UserDeployedEnvironment> running_instances(@RequestHeader("Authorization") String authHeader) {
         try {
             System.out.println("Auth header: " + authHeader);
-            String url = "http://nginx/api/users/running-instances";
+            String url = "http://nginx/api/service-users/running-instances";
 
             HttpHeaders headers = new HttpHeaders();
             headers.set("Authorization", authHeader);
@@ -183,7 +160,7 @@ class SoaInsightControllerWebAppApi {
     @PostMapping("/restart-instance/{instanceId}")
     public ResponseEntity<String> restartInstance(@PathVariable Long instanceId, @RequestHeader("Authorization") String authHeader) {
         try {
-            String url = "http://nginx/api/users/restart-instance/" + instanceId;
+            String url = "http://nginx/api/service-users/restart-instance/" + instanceId;
 
             HttpHeaders headers = new HttpHeaders();
             headers.set("Authorization", authHeader);
@@ -206,7 +183,7 @@ class SoaInsightControllerWebAppApi {
     @PostMapping("/terminate-instance/{instanceId}")
     public ResponseEntity<String> terminateInstance(@PathVariable Long instanceId, @RequestHeader("Authorization") String authHeader) {
         try {
-            String url = "http://nginx/api/users/terminate-instance/" + instanceId;
+            String url = "http://nginx/api/service-users/terminate-instance/" + instanceId;
 
             HttpHeaders headers = new HttpHeaders();
             headers.set("Authorization", authHeader);
@@ -233,16 +210,16 @@ class SoaInsightControllerWebAppApi {
             UUID moduleId = UUID.fromString(moduleIdString);
 
             // Create the proper request object
-            AssociateDeployedEnvironmentRequest requestBody = new AssociateDeployedEnvironmentRequest(authHeader, moduleId);
+            AssociateInstanceRequest requestBody = new AssociateInstanceRequest(authHeader, moduleId);
 
             // Set up headers
             HttpHeaders headers = new HttpHeaders();
             headers.set("Authorization", authHeader);
-            HttpEntity<AssociateDeployedEnvironmentRequest> entity = new HttpEntity<>(requestBody, headers);
+            HttpEntity<AssociateInstanceRequest> entity = new HttpEntity<>(requestBody, headers);
 
             // Make the request and capture the response
             ResponseEntity<String> response = restTemplate.exchange(
-                    "http://nginx/api/users/associate-deployed-environment",
+                    "http://nginx/api/service-users/associate-instance",
                     HttpMethod.POST,
                     entity,
                     String.class

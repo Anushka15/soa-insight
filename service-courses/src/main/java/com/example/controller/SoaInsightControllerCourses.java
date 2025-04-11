@@ -22,15 +22,8 @@ public class SoaInsightControllerCourses {
 
 
     @GetMapping("/courses")
-    public Page<Course> getCourses(@RequestParam(defaultValue = "0") int page,
-                                   @RequestParam(defaultValue = "10") int size,
-                                   @RequestParam(required = false) UUID instructorId) {
-        Pageable pageable = PageRequest.of(page, size);
-        if (instructorId != null) {
-            return courseRepository.findByInstructorId(instructorId, pageable);
-        } else {
-            return courseRepository.findAll(pageable);
-        }
+    public List<Course> getCourses() {
+        return courseRepository.findAll();
     }
 
     @PostMapping("/courses")

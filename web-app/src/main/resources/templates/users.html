@@ -67,13 +67,13 @@
       console.log("Is Admin?", isAdmin);
 
       if (isAdmin) {
-        fetch("/api/users/get-all-users", {
+        fetch("/api/service-users/users", {
           headers: { "Authorization": `Bearer ${token}` }
         })
         .then(res => res.json())
         .then(users => displayUsers(users, loggedInUsername, isAdmin));
       } else {
-        fetch("/api/users/get-all-users", {
+        fetch("/api/service-users/users", {
           headers: { "Authorization": `Bearer ${token}` }
         })
         .then(res => res.json())
@@ -142,7 +142,7 @@
       const token = localStorage.getItem("token");
       if (!token || !editUserId) return;
 
-      fetch(`/api/users/${editUserId}`, {
+      fetch(`/api/service-users/${editUserId}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -168,7 +168,7 @@
       const token = localStorage.getItem("token");
       if (!confirm("Delete this user?")) return;
 
-      fetch(`/api/users/${userId}`, {
+      fetch(`/api/service-users/${userId}`, {
         method: "DELETE",
         headers: { "Authorization": `Bearer ${token}` }
       })
