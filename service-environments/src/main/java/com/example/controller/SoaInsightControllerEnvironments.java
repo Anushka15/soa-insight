@@ -9,9 +9,4 @@ import org.springframework.web.bind.annotation.RestController;
 class SoaInsightControllerEnvironments {
 
 
-    @GetMapping("/hello")
-    public String sayHello() {
-        return "Hello from Service Environments";
-    }
-
 }

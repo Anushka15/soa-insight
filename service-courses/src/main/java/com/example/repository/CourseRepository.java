@@ -9,5 +9,5 @@ import java.util.List;
 import java.util.UUID;
 
 public interface CourseRepository extends JpaRepository<Course, UUID> {
-    Page<Course> findByInstructorId(UUID instructorId, Pageable pageable);
+    List<Course> findByInstructorId(UUID instructorId);
 }

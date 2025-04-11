@@ -6,25 +6,19 @@ import com.example.models.Module;
 import com.example.repository.UserDeployedEnvironmentsRepository;
 import com.example.repository.UserRepository;
 import com.example.security.JwtUtil;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
-import org.threeten.bp.OffsetDateTime;
-import org.threeten.bp.ZoneOffset;
 
-import java.util.Arrays;
 import java.util.Base64;
 import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/api/service-users")
 public class SoaInsightControllerUser {
 
     private final RestTemplate restTemplate = new RestTemplate();
@@ -42,14 +36,8 @@ public class SoaInsightControllerUser {
     }
 
     // WORKS
-    @GetMapping("/hello")
-    public String sayHello() {
-        return "Hello from User service";
-    }
-
-    // WORKS
     // Getting all users
-    @GetMapping("/get-all-users")
+    @GetMapping("/users")
     public List<User> get_all_users() {
         return userRepository.findAll();
     }
@@ -95,14 +83,14 @@ public class SoaInsightControllerUser {
         return ResponseEntity.noContent().build();
     }
 
-    @PostMapping("/associate-deployed-environment")
-    public ResponseEntity<String> associateDeployedEnvironment(@RequestBody AssociateDeployedEnvironmentRequest associateDeployedEnvironmentRequest) {
+    @PostMapping("/associate-instance")
+    public ResponseEntity<String> associateDeployedEnvironment(@RequestBody AssociateInstanceRequest associateInstanceRequest) {
 
-        Module module = restTemplate.getForObject("http://nginx/api/service-modules/" + associateDeployedEnvironmentRequest.getModuleId(), Module.class);
+        Module module = restTemplate.getForObject("http://nginx/api/service-modules/" + associateInstanceRequest.getModuleId(), Module.class);
         if (module == null) {
             return new ResponseEntity<>("Module not found", HttpStatus.NOT_FOUND);
         }
-        String token = associateDeployedEnvironmentRequest.getToken();
+        String token = associateInstanceRequest.getToken();
         if (token == null || !token.startsWith("Bearer ")) {
             return new ResponseEntity<>("Invalid token", HttpStatus.UNAUTHORIZED);
         }
@@ -187,7 +175,7 @@ public class SoaInsightControllerUser {
         }
     }
 
-    @PutMapping("/associate-deployed-environment")
+    @PutMapping("/associate-instance")
     public ResponseEntity<String> associateDeployedEnvironment(@RequestBody UserDeployedEnvironment userDeployedEnvironment) {
         // just update with userDeployedEnvironmentRepository
         UserDeployedEnvironment existingUserDeployedEnvironment = userDeployedEnvironmentsRepository.findById(userDeployedEnvironment.getId()).orElse(null);
@@ -202,7 +190,7 @@ public class SoaInsightControllerUser {
         }
     }
 
-    @DeleteMapping("/delete-deployed-environment/{instanceId}")
+    @DeleteMapping("/delete-instance/{instanceId}")
     public ResponseEntity<String> deleteDeployedEnvironment(@PathVariable Long instanceId) {
         try {
             userDeployedEnvironmentsRepository.deleteById(instanceId);
