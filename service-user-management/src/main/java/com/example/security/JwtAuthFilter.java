@@ -57,7 +57,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         UserDetails userDetails = org.springframework.security.core.userdetails.User
                 .withUsername(user.get().getUserName())
                 .password(user.get().getPassword())
-                .authorities("ROLE_" + user.get().getRole().name()) // ROLE_ADMIN
+                .authorities(user.get().getRole().name())
                 .build();
 
         if (userDetails != null) {

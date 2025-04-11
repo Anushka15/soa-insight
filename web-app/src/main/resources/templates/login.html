@@ -85,7 +85,7 @@
       if (!res.ok) throw new Error("Invalid credentials");
 
       const data = await res.json();
-      localStorage.setItem("token", data.token);
+      localStorage.setItem('authToken', data.token);
       window.location.href = "/web-app/courses";
     } catch (err) {
       document.getElementById("loginError").textContent = err.message;

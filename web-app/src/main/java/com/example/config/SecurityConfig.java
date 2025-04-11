@@ -1,23 +1,48 @@
 package com.example.config;
 
+import com.example.security.AuthenticationLoggingFilter;
+import com.example.security.JwtAuthenticationManager;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 public class SecurityConfig {
+
+    private final JwtAuthenticationManager jwtAuthenticationManager;
+
+    @Autowired
+    public SecurityConfig(JwtAuthenticationManager jwtAuthenticationManager) {
+        this.jwtAuthenticationManager = jwtAuthenticationManager;
+    }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        return http
+        http
                 .csrf(csrf -> csrf.disable())
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/web-app/api/**","/api/**", "/css/**", "/js/**", "/*.html", "/**", "/api/service-courses/**", "/api/get-all-courses", "/api/service-users/associate-instance").permitAll()
-                        .anyRequest().permitAll()
+                        .requestMatchers("/","/login", "/web-app/login", "/web-app/register", "/css/**", "/js/**").permitAll()
+                        .requestMatchers("/web-app/instructor/**").hasRole("INSTRUCTOR")
+                        .anyRequest().authenticated()
                 )
-                .build();
+                .addFilterBefore(new AuthenticationLoggingFilter(), UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(authenticationFilter(), UsernamePasswordAuthenticationFilter.class);
+
+        return http.build();
+    }
+
+    @Bean
+    public BearerTokenAuthenticationFilter authenticationFilter() {
+        return new BearerTokenAuthenticationFilter(jwtAuthenticationManager);
     }
 }

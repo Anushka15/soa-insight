@@ -61,8 +61,6 @@ class SoaInsightControllerWebAppApi {
         String url = "http://nginx/api/service-users/users";
         RestResponse<User> userResponse = restTemplate.getForObject(url, RestResponse.class);
         return userResponse.getContent();
-
-
     }
 
     @GetMapping("/get-lessons/{courseId}")

@@ -23,13 +23,17 @@ public class SecurityConfig {
         return http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/service-auth/**", "/h2-console/**", "/api/service-users/**", "/web-app/api/**", "/api/service-courses/**").permitAll()
+                        .requestMatchers("/api/service-auth/**").permitAll() // Ensure this includes /validate
+                        .requestMatchers("/h2-console/**").permitAll()
+                        .requestMatchers("/api/service-users/**").authenticated()
                         .anyRequest().authenticated()
                 )
                 .headers(headers -> headers.frameOptions().disable())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
+
+
 
     @Bean
     public PasswordEncoder passwordEncoder() {

@@ -4,6 +4,12 @@ server:
 spring:
   application:
     name: web-app
+  cloud:
+    compatibility-verifier:
+      enabled: false
+
+auth-service:
+  url: http://nginx/api/service-auth
 
 eureka:
   client:
