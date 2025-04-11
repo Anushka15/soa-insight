@@ -84,7 +84,7 @@ public class SoaInsightControllerUser {
     }
 
     @PostMapping("/associate-instance")
-    public ResponseEntity<String> associateDeployedEnvironment(@RequestBody AssociateInstanceRequest associateInstanceRequest) {
+    public ResponseEntity<String> associateInstance(@RequestBody AssociateInstanceRequest associateInstanceRequest) {
 
         Module module = restTemplate.getForObject("http://nginx/api/service-modules/" + associateInstanceRequest.getModuleId(), Module.class);
         if (module == null) {
@@ -176,7 +176,7 @@ public class SoaInsightControllerUser {
     }
 
     @PutMapping("/associate-instance")
-    public ResponseEntity<String> associateDeployedEnvironment(@RequestBody UserDeployedEnvironment userDeployedEnvironment) {
+    public ResponseEntity<String> updateAssociateInstance(@RequestBody UserDeployedEnvironment userDeployedEnvironment) {
         // just update with userDeployedEnvironmentRepository
         UserDeployedEnvironment existingUserDeployedEnvironment = userDeployedEnvironmentsRepository.findById(userDeployedEnvironment.getId()).orElse(null);
         if (existingUserDeployedEnvironment != null) {
@@ -191,7 +191,7 @@ public class SoaInsightControllerUser {
     }
 
     @DeleteMapping("/delete-instance/{instanceId}")
-    public ResponseEntity<String> deleteDeployedEnvironment(@PathVariable Long instanceId) {
+    public ResponseEntity<String> deleteInstance(@PathVariable Long instanceId) {
         try {
             userDeployedEnvironmentsRepository.deleteById(instanceId);
             return new ResponseEntity<>("Deleted deployed environment associated to user", HttpStatus.OK);
