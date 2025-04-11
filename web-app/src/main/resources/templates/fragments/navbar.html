@@ -14,10 +14,10 @@
 
 
 <script>
+    // Add to navbar.html or wherever logout is handled
     function logout() {
-      localStorage.removeItem("token");
-      sessionStorage.setItem("logoutMessage", "You have been successfully logged out.");
-      window.location.replace("/web-app/login");
+        document.cookie = "jwt=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+        window.location.href = "/web-app/login";
     }
 
     // Show logout message on login page if redirected

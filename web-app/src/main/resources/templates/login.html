@@ -78,14 +78,16 @@
     try {
       const res = await fetch("/api/service-auth/login", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept" : "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        credentials: 'include',  // Important for cookies
         body: JSON.stringify(payload)
       });
 
       if (!res.ok) throw new Error("Invalid credentials");
 
-      const data = await res.json();
-      localStorage.setItem('authToken', data.token);
       window.location.href = "/web-app/courses";
     } catch (err) {
       document.getElementById("loginError").textContent = err.message;

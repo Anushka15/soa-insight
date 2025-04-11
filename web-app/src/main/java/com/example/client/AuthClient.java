@@ -2,6 +2,7 @@ package com.example.client;
 
 import com.example.models.TokenValidationResponse;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 
@@ -9,5 +10,5 @@ import org.springframework.web.bind.annotation.RequestHeader;
 public interface AuthClient {
 
     @PostMapping("/validate")
-    TokenValidationResponse validateToken(@RequestHeader("Authorization") String token);
+    TokenValidationResponse validateToken(@CookieValue("jwt") String token);
 }

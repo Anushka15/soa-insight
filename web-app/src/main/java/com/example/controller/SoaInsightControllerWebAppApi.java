@@ -2,6 +2,9 @@ package com.example.controller;
 
 import com.example.models.*;
 import com.example.models.Module;
+
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
+
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -21,38 +24,58 @@ class SoaInsightControllerWebAppApi {
 
 
     @GetMapping("/get-all-courses")
-    public List<Course> get_all_courses(@RequestHeader("Authorization") String authHeader) {
-
+    public List<Course> get_all_courses() {
         try {
             String url = "http://nginx/api/service-courses/courses";
-
-            HttpHeaders headers = new HttpHeaders();
-            headers.set("Authorization", authHeader);
-            HttpEntity<?> entity = new HttpEntity<>(headers);
-
-            ResponseEntity<List> courseResponse = restTemplate.exchange(
-                    url,
-                    HttpMethod.GET,
-                    entity,
-                    List.class
-            );
-
-            List<Course> courses = courseResponse.getBody();
-
-
-            return courses;
-
-
+            return restTemplate.getForObject(url, List.class);
         } catch (Exception e) {
             System.err.println("Detailed error: " + e.getMessage());
             throw e;
         }
+    }
 
-//    String url = "http://nginx/api/service-courses/courses";
-//    RestResponse<Course> courseResponse = restTemplate.getForObject(url, RestResponse.class);
-//    return courseResponse.getContent();
+    @GetMapping("/get-lessons/{courseId}")
+    public List<Lesson> getLessonByCourseId(@PathVariable UUID courseId) {
+        try {
+            String url = "http://nginx/api/service-lessons/" + courseId + "/lessons";
+            return restTemplate.getForObject(url, List.class);
+        } catch (Exception e) {
+            System.err.println("Detailed error: " + e.getMessage());
+            throw e;
+        }
+    }
+
+    @GetMapping("/get-modules/{lessonId}")
+    public List<Module> getModulesByLessonId(@PathVariable UUID lessonId) {
+        try {
+            String url = "http://nginx/api/service-modules/" + lessonId + "/modules";
+            return restTemplate.getForObject(url, List.class);
+        } catch (Exception e) {
+            System.err.println("Detailed error: " + e.getMessage());
+            throw e;
+        }
+    }
 
 
+    @GetMapping("/running-instances")
+    public List<UserDeployedEnvironment> get_running_instances() {
+        String url = "http://nginx/api/service-users/running-instances";
+        List<UserDeployedEnvironment> result = restTemplate.getForObject(url, List.class);
+        return result;
+    }
+
+    @GetMapping("/restarted-instance/{instanceId}")
+    public ResponseEntity<String> get_restarted_instance(@PathVariable Long instanceId) {
+        String url = "http://nginx/api/service-users/restarted-instance/" + instanceId;
+        String result = restTemplate.getForObject(url, String.class);
+        return ResponseEntity.ok(result);
+    }
+
+    @PostMapping("/terminate-instance/{instanceId}")
+    public ResponseEntity<String> terminate_instance(@PathVariable Long instanceId) {
+        String url = "http://nginx/api/service-users/terminate-instance/" + instanceId;
+        String result = restTemplate.postForObject(url, null, String.class);
+        return ResponseEntity.ok(result);
     }
 
 
@@ -63,167 +86,26 @@ class SoaInsightControllerWebAppApi {
         return userResponse.getContent();
     }
 
-    @GetMapping("/get-lessons/{courseId}")
-    public List<Lesson> getLessonByCourseId(@PathVariable UUID courseId, @RequestHeader("Authorization") String authHeader) {
 
-        try {
-            String url = "http://nginx/api/service-lessons/" + courseId + "/lessons";
-
-            HttpHeaders headers = new HttpHeaders();
-            headers.set("Authorization", authHeader);
-            HttpEntity<?> entity = new HttpEntity<>(headers);
-
-
-
-            ResponseEntity<List> courseResponse = restTemplate.exchange(
-                    url,
-                    HttpMethod.GET,
-                    entity,
-                    List.class
-            );
-
-            List<Lesson> lessons = courseResponse.getBody();
-
-
-            return lessons;
-
-
-        } catch (Exception e) {
-            System.err.println("Detailed error: " + e.getMessage());
-            throw e;
-        }
-
-
-    }
-
-    @GetMapping("/get-modules/{lessonId}")
-    public List<Module> getModulesByLessonId(@PathVariable UUID lessonId, @RequestHeader("Authorization") String authHeader) {
-
-        try {
-            String url = "http://nginx/api/service-modules/" + lessonId + "/modules";
-
-            HttpHeaders headers = new HttpHeaders();
-            headers.set("Authorization", authHeader);
-            HttpEntity<?> entity = new HttpEntity<>(headers);
-
-            ResponseEntity<List> moduleRestResponse = restTemplate.exchange(
-                    url,
-                    HttpMethod.GET,
-                    entity,
-                    List.class
-            );
-
-            List<Module> modules = moduleRestResponse.getBody();
-
-
-            return modules;
-
-
-        } catch (Exception e) {
-            System.err.println("Detailed error: " + e.getMessage());
-            throw e;
-        }
-    }
-
-    @GetMapping("/running-instances")
-    public List<UserDeployedEnvironment> running_instances(@RequestHeader("Authorization") String authHeader) {
-        try {
-            System.out.println("Auth header: " + authHeader);
-            String url = "http://nginx/api/service-users/running-instances";
-
-            HttpHeaders headers = new HttpHeaders();
-            headers.set("Authorization", authHeader);
-            HttpEntity<?> entity = new HttpEntity<>(headers);
-
-            // Try with String.class first to see the actual response
-
-            //System.out.println("Response body: " + debugResponse.getBody());
-
-            // Now try with the expected List type
-            ResponseEntity<List> response = restTemplate.exchange(
-                    url,
-                    HttpMethod.GET,
-                    entity,
-                    List.class
-            );
-
-            List<UserDeployedEnvironment> instances = response.getBody();
-            return instances != null ? instances : List.of();
-        } catch (Exception e) {
-            System.err.println("Detailed error: " + e.getMessage());
-            throw e;
-        }
-    }
-
-    @PostMapping("/restart-instance/{instanceId}")
-    public ResponseEntity<String> restartInstance(@PathVariable Long instanceId, @RequestHeader("Authorization") String authHeader) {
-        try {
-            String url = "http://nginx/api/service-users/restart-instance/" + instanceId;
-
-            HttpHeaders headers = new HttpHeaders();
-            headers.set("Authorization", authHeader);
-            HttpEntity<?> entity = new HttpEntity<>(headers);
-
-            ResponseEntity<String> response = restTemplate.exchange(
-                    url,
-                    HttpMethod.POST,
-                    entity,
-                    String.class
-            );
-
-            return ResponseEntity.ok("Instance restarted successfully!");
-        } catch (Exception e) {
-            System.err.println("Error restarting instance: " + e.getMessage());
-            return ResponseEntity.status(500).body("Failed to restart instance: " + e.getMessage());
-        }
-    }
-
-    @PostMapping("/terminate-instance/{instanceId}")
-    public ResponseEntity<String> terminateInstance(@PathVariable Long instanceId, @RequestHeader("Authorization") String authHeader) {
-        try {
-            String url = "http://nginx/api/service-users/terminate-instance/" + instanceId;
-
-            HttpHeaders headers = new HttpHeaders();
-            headers.set("Authorization", authHeader);
-            HttpEntity<?> entity = new HttpEntity<>(headers);
-
-            ResponseEntity<String> response = restTemplate.exchange(
-                    url,
-                    HttpMethod.POST,
-                    entity,
-                    String.class
-            );
-
-            return ResponseEntity.ok("Instance terminated successfully!");
-        } catch (Exception e) {
-            System.err.println("Error terminating instance: " + e.getMessage());
-            return ResponseEntity.status(500).body("Failed to terminate instance: " + e.getMessage());
-        }
-    }
 
     @PostMapping("/deploy-environment")
-    public ResponseEntity<String> deploy_environment(@RequestBody String moduleIdString, @RequestHeader("Authorization") String authHeader) {
+    public ResponseEntity<String> deploy_environment(@RequestBody String moduleIdString, @CookieValue("jwt") String token) {
         try {
             // Extract moduleId from the JSON
             UUID moduleId = UUID.fromString(moduleIdString);
 
             // Create the proper request object
-            AssociateInstanceRequest requestBody = new AssociateInstanceRequest(authHeader, moduleId);
-
-            // Set up headers
-            HttpHeaders headers = new HttpHeaders();
-            headers.set("Authorization", authHeader);
-            HttpEntity<AssociateInstanceRequest> entity = new HttpEntity<>(requestBody, headers);
+            AssociateInstanceRequest requestBody = new AssociateInstanceRequest(token, moduleId);
 
             // Make the request and capture the response
-            ResponseEntity<String> response = restTemplate.exchange(
-                    "http://nginx/api/service-users/associate-instance",
-                    HttpMethod.POST,
-                    entity,
-                    String.class
-            );
+            String url = "http://nginx/api/service-users/associate-instance";
+            String response = restTemplate.postForObject(url, null, String.class);
 
-            return response;
+            if (response == null) {
+                return ResponseEntity.status(500).body("Failed to deploy environment");
+            }
+
+            return ResponseEntity.ok(response);
         } catch (Exception e) {
             System.err.println("Error deploying environment: " + e.getMessage());
             return ResponseEntity.status(500).body("Failed to associate deployed environment: " + e.getMessage());

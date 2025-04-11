@@ -27,7 +27,7 @@ public class JwtAuthenticationManager implements AuthenticationManager {
         String token = (String) authentication.getCredentials();
 
         try {
-            var response = authClient.validateToken("Bearer " + token);
+            var response = authClient.validateToken(token);
 
             // Extract user details from the response
             String username = response.getUsername();

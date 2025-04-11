@@ -91,10 +91,9 @@ public class SoaInsightControllerUser {
             return new ResponseEntity<>("Module not found", HttpStatus.NOT_FOUND);
         }
         String token = associateInstanceRequest.getToken();
-        if (token == null || !token.startsWith("Bearer ")) {
+        if (token == null) {
             return new ResponseEntity<>("Invalid token", HttpStatus.UNAUTHORIZED);
         }
-        token = token.substring(7);
 
 
 
@@ -117,15 +116,10 @@ public class SoaInsightControllerUser {
     }
 
     @PostMapping("/restart-instance/{instanceId}")
-    public ResponseEntity<String> restartInstance(@PathVariable Long instanceId, @RequestHeader("Authorization") String authHeader) {
+    public ResponseEntity<String> restartInstance(@PathVariable Long instanceId, @CookieValue("jwt") String token) {
         try {
             System.out.println("Restarting instance with ID: " + instanceId);
 
-            // Validate the token and extract user information
-            if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid authorization header");
-            }
-            String token = authHeader.substring(7);
             String userId = JwtUtil.extractUserId(token);
 
             // Perform the restart logic (e.g., update instance status in the database)
@@ -147,15 +141,12 @@ public class SoaInsightControllerUser {
     }
 
     @PostMapping("/terminate-instance/{instanceId}")
-    public ResponseEntity<String> terminateInstance(@PathVariable Long instanceId, @RequestHeader("Authorization") String authHeader) {
+    public ResponseEntity<String> terminateInstance(@PathVariable Long instanceId, @CookieValue("jwt") String token) {
         try {
             System.out.println("Terminating instance with ID: " + instanceId);
 
             // Validate the token and extract user information
-            if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid authorization header");
-            }
-            String token = authHeader.substring(7);
+
             String userId = JwtUtil.extractUserId(token);
 
             // Perform the termination logic (e.g., delete instance from the database)
@@ -201,15 +192,8 @@ public class SoaInsightControllerUser {
     }
 
     @GetMapping("/running-instances")
-    public ResponseEntity<List<UserDeployedEnvironment>> getRunningInstances(@RequestHeader("Authorization") String authHeader) {
-        System.out.println("Received auth header: " + authHeader);
+    public ResponseEntity<List<UserDeployedEnvironment>> getRunningInstances(@CookieValue("jwt") String token) {
 
-        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-            System.out.println("Invalid auth header format");
-            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
-        }
-
-        String token = authHeader.substring(7);
         System.out.println("Extracted token: " + token);
 
         try {

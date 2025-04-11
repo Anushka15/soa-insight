@@ -8,6 +8,8 @@ import com.example.models.User;
 import com.example.repository.UserRepository;
 import com.example.security.JwtUtil;
 import com.example.service.AuthService;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 
 import java.util.List;
@@ -43,18 +45,38 @@ public class SoaInsightControllerAuth {
 
     // WORKS - returns token
     @PostMapping("/login")
-    public ResponseEntity<LoginResponse> login(@RequestBody LoginUser request) {
-        LoginResponse response = authService.login(request);
+    public ResponseEntity<LoginResponse> login(@RequestBody LoginUser request, HttpServletResponse response) {
+        LoginResponse loginResponse = authService.login(request);
+
+        Cookie jwtCookie = new Cookie("jwt", loginResponse.getToken());
+        //jwtCookie.setName("jwt", loginResponse.getToken());
+        jwtCookie.setHttpOnly(true);  // Prevents JavaScript access
+        jwtCookie.setPath("/");       // Available for all paths
+        jwtCookie.setMaxAge(3600); // 1 hour
+
+        response.addCookie(jwtCookie);
+
+
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_JSON)
                 .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
-                .body(response);
+                .body(loginResponse);
     }
 
     @PostMapping("/validate")
-    public ResponseEntity<TokenValidationResponse> validateToken(@RequestHeader("Authorization") String bearerToken) {
+    public ResponseEntity<TokenValidationResponse> validateToken(@RequestHeader("Cookie") String cookieHeader) {
+        System.out.println("Validating token (header) : " +cookieHeader);
         try {
-            String token = bearerToken.substring(7);
+
+            String token = null;
+            if (cookieHeader != null && cookieHeader.startsWith("jwt=")) {
+                token = cookieHeader.substring(4); // Skip "jwt="
+            }
+
+            if (token == null) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                        .body(new TokenValidationResponse(null, null, false, null));
+            }
             UUID userId = UUID.fromString(JwtUtil.extractUserId(token));
             Optional<User> user = userRepository.findUserById(userId);
             
