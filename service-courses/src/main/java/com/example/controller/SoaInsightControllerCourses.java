@@ -2,6 +2,7 @@ package com.example.controller;
 
 import com.example.exceptions.ResourceNotFoundException;
 import com.example.models.Course;
+import com.example.models.CourseRequest;
 import com.example.repository.CourseRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -38,7 +39,7 @@ public class SoaInsightControllerCourses {
     }
 
     @PutMapping("/{courseId}")
-    public Course updateCourse(@PathVariable UUID courseId, @RequestBody Course courseDetails) {
+    public Course updateCourse(@PathVariable UUID courseId, @RequestBody CourseRequest courseDetails) {
         Course course = courseRepository.findById(courseId)
                 .orElseThrow(() -> new ResourceNotFoundException("Course not found"));
 
