@@ -44,9 +44,11 @@
 <!-- Edit Modal -->
 <div id="editModal" style="display:none; background:white; padding:20px; border:1px solid #ccc;">
     <h3>Edit User</h3>
+    <input id="editUserName" type="text" placeholder="Username"><br><br>
     <input id="editEmail" type="email" placeholder="Email"><br><br>
     <input id="editFirstName" type="text" placeholder="First Name"><br><br>
     <input id="editLastName" type="text" placeholder="Last Name"><br><br>
+    <input id="editRole" type="text" placeholder="Role"><br><br>
     <button onclick="submitEdit()">Save</button>
     <button onclick="closeModal()">Cancel</button>
 </div>
@@ -60,10 +62,10 @@
       if (!token) return window.location.href = "/web-app/login";
 
       const decoded = jwt_decode(token);
-      const loggedInUsername = decoded?.sub;
+      const loggedInUserId = decoded?.sub;
       const isAdmin = decoded?.role === "ADMIN" || decoded?.roles?.includes("ADMIN");
 
-      console.log("Logged-in username from token:", loggedInUsername);
+      console.log("Logged-in id from token:", loggedInUserId);
       console.log("Is Admin?", isAdmin);
 
       if (isAdmin) {
@@ -71,16 +73,16 @@
           headers: { "Authorization": `Bearer ${token}` }
         })
         .then(res => res.json())
-        .then(users => displayUsers(users, loggedInUsername, isAdmin));
+        .then(users => displayUsers(users, loggedInUserId, isAdmin));
       } else {
         fetch("/api/service-users/users", {
           headers: { "Authorization": `Bearer ${token}` }
         })
         .then(res => res.json())
         .then(users => {
-          const self = users.find(u => u.userName.trim().toLowerCase() === loggedInUsername.trim().toLowerCase());
+          const self = users.find(u => u.id.trim().toLowerCase() === loggedInUserId.trim().toLowerCase());
           if (self) {
-            displayUsers([self], loggedInUsername, false);
+            displayUsers([self], loggedInUserId, false);
           } else {
             alert("You are not in the user list.");
           }
@@ -88,7 +90,7 @@
       }
     });
 
-    function displayUsers(users, loggedInUsername, isAdmin) {
+    function displayUsers(users, loggedInUserId, isAdmin) {
       const container = document.getElementById("userContainer");
       container.innerHTML = '';
 
@@ -100,9 +102,9 @@
           <p><strong>Username:</strong> ${user.userName}</p>
           <p><strong>Email:</strong> ${user.email}</p>
           <p><strong>Role:</strong> ${user.role}</p>
-        `;
+          `;
 
-        const isSelf = user.userName === loggedInUsername;
+        const isSelf = user.id === loggedInUserId;
 
         if (isAdmin || isSelf) {
           const editBtn = document.createElement("button");
@@ -129,6 +131,8 @@
       document.getElementById("editEmail").value = user.email;
       document.getElementById("editFirstName").value = user.firstName;
       document.getElementById("editLastName").value = user.lastName;
+      document.getElementById("editUserName").value = user.userName;
+      document.getElementById("editRole").value = user.role;
       editUserId = user.id;
       document.getElementById("editModal").style.display = "block";
     }
@@ -142,7 +146,7 @@
       const token = localStorage.getItem("token");
       if (!token || !editUserId) return;
 
-      fetch(`/api/service-users/${editUserId}`, {
+      fetch(`/web-app/api/update-user/${editUserId}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -151,7 +155,9 @@
         body: JSON.stringify({
           email: document.getElementById("editEmail").value,
           firstName: document.getElementById("editFirstName").value,
-          lastName: document.getElementById("editLastName").value
+          lastName: document.getElementById("editLastName").value,
+          userName: document.getElementById("editUserName").value,
+            role: document.getElementById("editRole").value
         })
       })
       .then(res => {
@@ -168,7 +174,7 @@
       const token = localStorage.getItem("token");
       if (!confirm("Delete this user?")) return;
 
-      fetch(`/api/service-users/${userId}`, {
+      fetch(`/web-app/api/delete-user/${userId}`, {
         method: "DELETE",
         headers: { "Authorization": `Bearer ${token}` }
       })

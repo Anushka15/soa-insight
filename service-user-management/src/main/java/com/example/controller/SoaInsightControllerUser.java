@@ -45,7 +45,25 @@ public class SoaInsightControllerUser {
     // WORKS
     // Getting a particular user with userId
     @GetMapping("/{userId}")
-    public ResponseEntity<User> getUserById(@PathVariable UUID userId) {
+    public ResponseEntity<User> getUserById(@PathVariable UUID userId, @RequestHeader("Authorization") String authHeader) {
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+        String token = authHeader.substring(7);
+        String extractUserId = JwtUtil.extractUserId(token);
+        Role extractedRole = JwtUtil.extractUserRole(token);
+
+
+        if (extractUserId == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+
+        if (!extractUserId.equals(userId.toString()) && !extractedRole.equals(Role.ADMIN)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(null);
+        }
+
+
+
         return userRepository.findById(userId)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -55,14 +73,30 @@ public class SoaInsightControllerUser {
     // If logged in as a STUDENT - gives 403
     // Works when logged in as ADMIN
     // Updating a user with a given userId
-    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{userId}")
-    public ResponseEntity<User> updateUser(@PathVariable UUID userId, @RequestBody User updatedUser) {
+    public ResponseEntity<User> updateUser(@PathVariable UUID userId, @RequestBody UserUpdateRequest updatedUser, @RequestHeader("Authorization") String authHeader) {
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+        String token = authHeader.substring(7);
+        String extractUserId = JwtUtil.extractUserId(token);
+        Role extractedRole = JwtUtil.extractUserRole(token);
+
+        if (extractUserId == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+
+        if (!extractUserId.equals(userId.toString()) && !extractedRole.equals(Role.ADMIN)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(null);
+        }
+
         return userRepository.findById(userId)
                 .map(existingUser -> {
                     existingUser.setEmail(updatedUser.getEmail());
                     existingUser.setFirstName(updatedUser.getFirstName());
                     existingUser.setLastName(updatedUser.getLastName());
+                    existingUser.setUserName(updatedUser.getUserName());
+                    existingUser.setRole(Role.valueOf(updatedUser.getRole()));
                     userRepository.save(existingUser);
                     return ResponseEntity.ok(existingUser);
                 })
@@ -73,9 +107,22 @@ public class SoaInsightControllerUser {
     // If logged in as a STUDENT - gives 403
     // Works when logged in as ADMIN
     // Deleting a user with a given userId
-    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{userId}")
-    public ResponseEntity<Void> deleteUser(@PathVariable UUID userId) {
+    public ResponseEntity<Void> deleteUser(@PathVariable UUID userId, @RequestHeader("Authorization") String authHeader) {
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+        String token = authHeader.substring(7);
+        String extractUserId = JwtUtil.extractUserId(token);
+        Role extractedRole = JwtUtil.extractUserRole(token);
+
+        if (extractUserId == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+
+        if (!extractUserId.equals(userId.toString()) && !extractedRole.equals(Role.ADMIN)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(null);
+        }
         if (!userRepository.existsById(userId)) {
             return ResponseEntity.notFound().build();
         }

@@ -72,7 +72,7 @@ public class AuthService {
                 //request.getPassword().equals(userOpt.get().getPassword())) {
                 passwordEncoder.matches(request.getPassword(), userOpt.get().getPassword())) {
             success = true;
-            token = JwtUtil.generateToken(userOpt.get().getId());
+            token = JwtUtil.generateToken(userOpt.get().getId(), userOpt.get().getRole());
         }
 
         System.out.println("Token: " + token);
