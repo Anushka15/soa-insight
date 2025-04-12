@@ -288,5 +288,247 @@ class SoaInsightControllerWebAppApi {
         return response;
     }
 
+    // Create Course
+    @PostMapping("/create-course")
+    public ResponseEntity<Course> createCourse(@RequestBody Course course, @RequestHeader("Authorization") String authHeader) {
+        String url = "http://nginx/api/service-courses/courses";
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Authorization", authHeader);
+        HttpEntity<Course> entity = new HttpEntity<>(course, headers);
+
+        ResponseEntity<Course> response = restTemplate.exchange(
+                url,
+                HttpMethod.POST,
+                entity,
+                Course.class
+        );
+
+        return response;
+    }
+
+    // Get Course by ID
+    @GetMapping("/get-course/{courseId}")
+    public Course getCourseById(@PathVariable UUID courseId, @RequestHeader("Authorization") String authHeader) {
+        String url = "http://nginx/api/service-courses/" + courseId;
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Authorization", authHeader);
+        HttpEntity<?> entity = new HttpEntity<>(headers);
+
+        ResponseEntity<Course> response = restTemplate.exchange(
+                url,
+                HttpMethod.GET,
+                entity,
+                Course.class
+        );
+
+        return response.getBody();
+    }
+
+    // Update Course
+    @PutMapping("/update-course/{courseId}")
+    public ResponseEntity<Course> updateCourse(
+            @PathVariable UUID courseId,
+            @RequestBody Course course,
+            @RequestHeader("Authorization") String authHeader) {
+        String url = "http://nginx/api/service-courses/" + courseId;
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Authorization", authHeader);
+        HttpEntity<Course> entity = new HttpEntity<>(course, headers);
+
+        ResponseEntity<Course> response = restTemplate.exchange(
+                url,
+                HttpMethod.PUT,
+                entity,
+                Course.class
+        );
+
+        return response;
+    }
+
+    // Delete Course
+    @DeleteMapping("/delete-course/{courseId}")
+    public ResponseEntity<String> deleteCourse(@PathVariable UUID courseId, @RequestHeader("Authorization") String authHeader) {
+        String url = "http://nginx/api/service-courses/" + courseId;
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Authorization", authHeader);
+        HttpEntity<?> entity = new HttpEntity<>(headers);
+
+        ResponseEntity<String> response = restTemplate.exchange(
+                url,
+                HttpMethod.DELETE,
+                entity,
+                String.class
+        );
+
+        return response;
+    }
+
+    // Create Lesson
+    @PostMapping("/create-lesson/{courseId}")
+    public ResponseEntity<Lesson> createLesson(
+            @PathVariable UUID courseId,
+            @RequestBody Lesson lesson,
+            @RequestHeader("Authorization") String authHeader) {
+        String url = "http://nginx/api/service-lessons/" + courseId + "/lessons";
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Authorization", authHeader);
+        HttpEntity<Lesson> entity = new HttpEntity<>(lesson, headers);
+
+        ResponseEntity<Lesson> response = restTemplate.exchange(
+                url,
+                HttpMethod.POST,
+                entity,
+                Lesson.class
+        );
+
+        return response;
+    }
+
+    // Get Lesson by ID
+    @GetMapping("/get-lesson/{lessonId}")
+    public Lesson getLessonById(@PathVariable UUID lessonId, @RequestHeader("Authorization") String authHeader) {
+        String url = "http://nginx/api/service-lessons/" + lessonId;
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Authorization", authHeader);
+        HttpEntity<?> entity = new HttpEntity<>(headers);
+
+        ResponseEntity<Lesson> response = restTemplate.exchange(
+                url,
+                HttpMethod.GET,
+                entity,
+                Lesson.class
+        );
+
+        return response.getBody();
+    }
+
+    // Update Lesson
+    @PutMapping("/update-lesson/{lessonId}")
+    public ResponseEntity<Lesson> updateLesson(
+            @PathVariable UUID lessonId,
+            @RequestBody Lesson lesson,
+            @RequestHeader("Authorization") String authHeader) {
+        String url = "http://nginx/api/service-lessons/" + lessonId;
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Authorization", authHeader);
+        HttpEntity<Lesson> entity = new HttpEntity<>(lesson, headers);
+
+        ResponseEntity<Lesson> response = restTemplate.exchange(
+                url,
+                HttpMethod.PUT,
+                entity,
+                Lesson.class
+        );
+
+        return response;
+    }
+
+    // Delete Lesson
+    @DeleteMapping("/delete-lesson/{lessonId}")
+    public ResponseEntity<String> deleteLesson(@PathVariable UUID lessonId, @RequestHeader("Authorization") String authHeader) {
+        String url = "http://nginx/api/service-lessons/" + lessonId;
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Authorization", authHeader);
+        HttpEntity<?> entity = new HttpEntity<>(headers);
+
+        ResponseEntity<String> response = restTemplate.exchange(
+                url,
+                HttpMethod.DELETE,
+                entity,
+                String.class
+        );
+
+        return response;
+    }
+
+    // Create Module
+    @PostMapping("/create-module/{lessonId}")
+    public ResponseEntity<Module> createModule(
+            @PathVariable UUID lessonId,
+            @RequestBody Module module,
+            @RequestHeader("Authorization") String authHeader) {
+        String url = "http://nginx/api/service-modules/" + lessonId + "/modules";
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Authorization", authHeader);
+        HttpEntity<Module> entity = new HttpEntity<>(module, headers);
+
+        ResponseEntity<Module> response = restTemplate.exchange(
+                url,
+                HttpMethod.POST,
+                entity,
+                Module.class
+        );
+
+        return response;
+    }
+
+    // Get Module by ID
+    @GetMapping("/get-module/{moduleId}")
+    public Module getModuleById(@PathVariable UUID moduleId, @RequestHeader("Authorization") String authHeader) {
+        String url = "http://nginx/api/service-modules/" + moduleId;
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Authorization", authHeader);
+        HttpEntity<?> entity = new HttpEntity<>(headers);
+
+        ResponseEntity<Module> response = restTemplate.exchange(
+                url,
+                HttpMethod.GET,
+                entity,
+                Module.class
+        );
+
+        return response.getBody();
+    }
+
+    // Update Module
+    @PutMapping("/update-module/{moduleId}")
+    public ResponseEntity<Module> updateModule(
+            @PathVariable UUID moduleId,
+            @RequestBody Module module,
+            @RequestHeader("Authorization") String authHeader) {
+        String url = "http://nginx/api/service-modules/" + moduleId;
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Authorization", authHeader);
+        HttpEntity<Module> entity = new HttpEntity<>(module, headers);
+
+        ResponseEntity<Module> response = restTemplate.exchange(
+                url,
+                HttpMethod.PUT,
+                entity,
+                Module.class
+        );
+
+        return response;
+    }
+
+    // Delete Module
+    @DeleteMapping("/delete-module/{moduleId}")
+    public ResponseEntity<String> deleteModule(@PathVariable UUID moduleId, @RequestHeader("Authorization") String authHeader) {
+        String url = "http://nginx/api/service-modules/" + moduleId;
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Authorization", authHeader);
+        HttpEntity<?> entity = new HttpEntity<>(headers);
+
+        ResponseEntity<String> response = restTemplate.exchange(
+                url,
+                HttpMethod.DELETE,
+                entity,
+                String.class
+        );
+
+        return response;
+    }
 
 }
