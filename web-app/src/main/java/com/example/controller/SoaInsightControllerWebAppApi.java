@@ -290,11 +290,16 @@ class SoaInsightControllerWebAppApi {
 
     // Create Course
     @PostMapping("/create-course")
-    public ResponseEntity<Course> createCourse(@RequestBody Course course, @RequestHeader("Authorization") String authHeader) {
+    public ResponseEntity<Course> createCourse(@RequestBody CourseRequest courseRequest, @RequestHeader("Authorization") String authHeader) {
         String url = "http://nginx/api/service-courses/courses";
 
         HttpHeaders headers = new HttpHeaders();
         headers.set("Authorization", authHeader);
+        Course course = new Course();
+        course.setTitle(courseRequest.getTitle());
+        course.setDescription(courseRequest.getDescription());
+        course.setThumbnail(courseRequest.getThumbnail());
+
         HttpEntity<Course> entity = new HttpEntity<>(course, headers);
 
         ResponseEntity<Course> response = restTemplate.exchange(
@@ -304,7 +309,7 @@ class SoaInsightControllerWebAppApi {
                 Course.class
         );
 
-        return response;
+        return ResponseEntity.status(response.getStatusCode()).build();
     }
 
     // Get Course by ID
@@ -330,13 +335,13 @@ class SoaInsightControllerWebAppApi {
     @PutMapping("/update-course/{courseId}")
     public ResponseEntity<Course> updateCourse(
             @PathVariable UUID courseId,
-            @RequestBody Course course,
+            @RequestBody CourseRequest courseRequest,
             @RequestHeader("Authorization") String authHeader) {
         String url = "http://nginx/api/service-courses/" + courseId;
 
         HttpHeaders headers = new HttpHeaders();
         headers.set("Authorization", authHeader);
-        HttpEntity<Course> entity = new HttpEntity<>(course, headers);
+        HttpEntity<CourseRequest> entity = new HttpEntity<>(courseRequest, headers);
 
         ResponseEntity<Course> response = restTemplate.exchange(
                 url,
@@ -345,7 +350,7 @@ class SoaInsightControllerWebAppApi {
                 Course.class
         );
 
-        return response;
+        return ResponseEntity.status(response.getStatusCode()).build();
     }
 
     // Delete Course
@@ -364,19 +369,24 @@ class SoaInsightControllerWebAppApi {
                 String.class
         );
 
-        return response;
+        return ResponseEntity.status(response.getStatusCode()).build();
     }
 
     // Create Lesson
     @PostMapping("/create-lesson/{courseId}")
     public ResponseEntity<Lesson> createLesson(
             @PathVariable UUID courseId,
-            @RequestBody Lesson lesson,
+            @RequestBody LessonRequest lessonRequest,
             @RequestHeader("Authorization") String authHeader) {
         String url = "http://nginx/api/service-lessons/" + courseId + "/lessons";
 
         HttpHeaders headers = new HttpHeaders();
         headers.set("Authorization", authHeader);
+        Lesson lesson = new Lesson();
+        lesson.setTitle(lessonRequest.getTitle());
+        lesson.setDescription(lessonRequest.getDescription());
+        lesson.setNumber(lessonRequest.getNumber());
+        lesson.setCourseId(courseId);
         HttpEntity<Lesson> entity = new HttpEntity<>(lesson, headers);
 
         ResponseEntity<Lesson> response = restTemplate.exchange(
@@ -386,7 +396,7 @@ class SoaInsightControllerWebAppApi {
                 Lesson.class
         );
 
-        return response;
+        return ResponseEntity.status(response.getStatusCode()).build();
     }
 
     // Get Lesson by ID
@@ -412,13 +422,13 @@ class SoaInsightControllerWebAppApi {
     @PutMapping("/update-lesson/{lessonId}")
     public ResponseEntity<Lesson> updateLesson(
             @PathVariable UUID lessonId,
-            @RequestBody Lesson lesson,
+            @RequestBody LessonRequest lesson,
             @RequestHeader("Authorization") String authHeader) {
         String url = "http://nginx/api/service-lessons/" + lessonId;
 
         HttpHeaders headers = new HttpHeaders();
         headers.set("Authorization", authHeader);
-        HttpEntity<Lesson> entity = new HttpEntity<>(lesson, headers);
+        HttpEntity<LessonRequest> entity = new HttpEntity<>(lesson, headers);
 
         ResponseEntity<Lesson> response = restTemplate.exchange(
                 url,
@@ -427,7 +437,7 @@ class SoaInsightControllerWebAppApi {
                 Lesson.class
         );
 
-        return response;
+        return ResponseEntity.status(response.getStatusCode()).build();
     }
 
     // Delete Lesson
@@ -446,19 +456,25 @@ class SoaInsightControllerWebAppApi {
                 String.class
         );
 
-        return response;
+        return ResponseEntity.status(response.getStatusCode()).build();
     }
 
     // Create Module
     @PostMapping("/create-module/{lessonId}")
     public ResponseEntity<Module> createModule(
             @PathVariable UUID lessonId,
-            @RequestBody Module module,
+            @RequestBody ModuleRequest moduleRequest,
             @RequestHeader("Authorization") String authHeader) {
         String url = "http://nginx/api/service-modules/" + lessonId + "/modules";
 
         HttpHeaders headers = new HttpHeaders();
         headers.set("Authorization", authHeader);
+        Module module = new Module();
+        module.setTitle(moduleRequest.getTitle());
+        module.setText(moduleRequest.getText());
+        module.setEnvironmentId(moduleRequest.getEnvironmentId());
+        module.setNumber(moduleRequest.getNumber());
+        module.setLessonId(lessonId);
         HttpEntity<Module> entity = new HttpEntity<>(module, headers);
 
         ResponseEntity<Module> response = restTemplate.exchange(
@@ -468,7 +484,7 @@ class SoaInsightControllerWebAppApi {
                 Module.class
         );
 
-        return response;
+        return ResponseEntity.status(response.getStatusCode()).build();
     }
 
     // Get Module by ID
@@ -494,13 +510,13 @@ class SoaInsightControllerWebAppApi {
     @PutMapping("/update-module/{moduleId}")
     public ResponseEntity<Module> updateModule(
             @PathVariable UUID moduleId,
-            @RequestBody Module module,
+            @RequestBody ModuleRequest module,
             @RequestHeader("Authorization") String authHeader) {
         String url = "http://nginx/api/service-modules/" + moduleId;
 
         HttpHeaders headers = new HttpHeaders();
         headers.set("Authorization", authHeader);
-        HttpEntity<Module> entity = new HttpEntity<>(module, headers);
+        HttpEntity<ModuleRequest> entity = new HttpEntity<>(module, headers);
 
         ResponseEntity<Module> response = restTemplate.exchange(
                 url,
@@ -509,7 +525,7 @@ class SoaInsightControllerWebAppApi {
                 Module.class
         );
 
-        return response;
+        return ResponseEntity.status(response.getStatusCode()).build();
     }
 
     // Delete Module
@@ -528,7 +544,7 @@ class SoaInsightControllerWebAppApi {
                 String.class
         );
 
-        return response;
+        return ResponseEntity.status(response.getStatusCode()).build();
     }
 
 }

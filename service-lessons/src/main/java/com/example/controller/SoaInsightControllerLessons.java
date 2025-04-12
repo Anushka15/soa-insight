@@ -2,6 +2,7 @@ package com.example.controller;
 
 import com.example.exceptions.ResourceNotFoundException;
 import com.example.models.Lesson;
+import com.example.models.LessonRequest;
 import com.example.repository.LessonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -34,7 +35,7 @@ public class SoaInsightControllerLessons {
     }
 
     @PutMapping("/{lessonId}")
-    public Lesson updateLesson(@PathVariable UUID lessonId, @RequestBody Lesson lessonDetails) {
+    public Lesson updateLesson(@PathVariable UUID lessonId, @RequestBody LessonRequest lessonDetails) {
         Lesson lesson = lessonRepository.findById(lessonId)
                 .orElseThrow(() -> new ResourceNotFoundException("Lesson not found"));
 

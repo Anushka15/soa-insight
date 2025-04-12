@@ -2,6 +2,7 @@ package com.example.controller;
 
 import com.example.exceptions.ResourceNotFoundException;
 import com.example.models.Module;
+import com.example.models.ModuleRequest;
 import com.example.repository.ModuleRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -34,7 +35,7 @@ public class SoaInsightControllerModules {
     }
 
     @PutMapping("/{moduleId}")
-    public Module updateModule(@PathVariable UUID moduleId, @RequestBody Module moduleDetails) {
+    public Module updateModule(@PathVariable UUID moduleId, @RequestBody ModuleRequest moduleDetails) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new ResourceNotFoundException("Module not found"));
 
