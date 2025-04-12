@@ -57,7 +57,7 @@ public class User {
         this.id = id;
     }
 
-    public String getUserName() {
+    public String   getUserName() {
         return userName;
     }
 

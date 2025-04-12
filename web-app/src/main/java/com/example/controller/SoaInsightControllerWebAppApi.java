@@ -232,5 +232,61 @@ class SoaInsightControllerWebAppApi {
         }
     }
 
+    @GetMapping("/get-user-info/{userId}")
+    public User getUserInfo(@PathVariable UUID userId, @RequestHeader("Authorization") String authHeader) {
+        String url = "http://nginx/api/service-users/" + userId;
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Authorization", authHeader);
+        HttpEntity<?> entity = new HttpEntity<>(headers);
+
+        ResponseEntity<User> userResponse = restTemplate.exchange(
+                url,
+                HttpMethod.GET,
+                entity,
+                User.class
+        );
+
+        return userResponse.getBody();
+    }
+
+    @PutMapping("/update-user/{userId}")
+    public ResponseEntity<User> updateUser(
+            @PathVariable UUID userId,
+            @RequestBody UserUpdateRequest user,
+            @RequestHeader("Authorization") String authHeader) {
+        String url = "http://nginx/api/service-users/" + userId;
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Authorization", authHeader);
+        HttpEntity<UserUpdateRequest> entity = new HttpEntity<>(user, headers);
+
+        ResponseEntity<Object> response = restTemplate.exchange(
+                url,
+                HttpMethod.PUT,
+                entity,
+                Object.class
+        );
+
+        return ResponseEntity.status(response.getStatusCode()).build();
+    }
+    @DeleteMapping("/delete-user/{userId}")
+    public ResponseEntity<String> deleteUser(@PathVariable UUID userId, @RequestHeader("Authorization") String authHeader) {
+        String url = "http://nginx/api/service-users/" + userId;
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Authorization", authHeader);
+        HttpEntity<?> entity = new HttpEntity<>(headers);
+
+        ResponseEntity<String> response = restTemplate.exchange(
+                url,
+                HttpMethod.DELETE,
+                entity,
+                String.class
+        );
+
+        return response;
+    }
+
 
 }
