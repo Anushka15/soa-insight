@@ -4,18 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="55cb34df-ea91-4eb3-b412-ff8878a9b5ea" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/common-utils/target/classes/org/nl/utwente/soa/insight/models/LoginHistory.class" beforeDir="false" afterPath="$PROJECT_DIR$/common-utils/target/classes/org/nl/utwente/soa/insight/models/LoginHistory.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/common-utils/target/classes/org/nl/utwente/soa/insight/models/User.class" beforeDir="false" afterPath="$PROJECT_DIR$/common-utils/target/classes/org/nl/utwente/soa/insight/models/User.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/common-utils/target/classes/org/nl/utwente/soa/insight/models/UserDeployedEnvironment.class" beforeDir="false" afterPath="$PROJECT_DIR$/common-utils/target/classes/org/nl/utwente/soa/insight/models/UserDeployedEnvironment.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-user-management/src/test/java/org/nl/utwente/soa/insight/controller/SoaInsightControllerAuthTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/service-user-management/src/test/java/org/nl/utwente/soa/insight/controller/SoaInsightControllerAuthTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-user-management/src/test/java/org/nl/utwente/soa/insight/controller/SoaInsightControllerUserTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/service-user-management/src/test/java/org/nl/utwente/soa/insight/controller/SoaInsightControllerUserTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-user-management/target/classes/org/nl/utwente/soa/insight/dto/LoginUser.class" beforeDir="false" afterPath="$PROJECT_DIR$/service-user-management/target/classes/org/nl/utwente/soa/insight/dto/LoginUser.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-user-management/target/classes/org/nl/utwente/soa/insight/dto/RegisterUser.class" beforeDir="false" afterPath="$PROJECT_DIR$/service-user-management/target/classes/org/nl/utwente/soa/insight/dto/RegisterUser.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-user-management/target/test-classes/org/nl/utwente/soa/insight/controller/SoaInsightControllerAuthTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/service-user-management/target/test-classes/org/nl/utwente/soa/insight/controller/SoaInsightControllerAuthTest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-user-management/target/test-classes/org/nl/utwente/soa/insight/controller/SoaInsightControllerUserTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/service-user-management/target/test-classes/org/nl/utwente/soa/insight/controller/SoaInsightControllerUserTest.class" afterDir="false" />
-    </list>
+    <list default="true" id="55cb34df-ea91-4eb3-b412-ff8878a9b5ea" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -80,7 +69,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "fixing-tests-full-app",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/home/lancelot/Dev/twente/soa-insight/service-modules/src/main/java/com/example",
     "node.js.detected.package.eslint": "true",
@@ -391,7 +380,7 @@
       <workItem from="1744493944901" duration="2286000" />
       <workItem from="1744496239456" duration="7300000" />
       <workItem from="1744537272635" duration="48000" />
-      <workItem from="1744537842257" duration="3875000" />
+      <workItem from="1744537842257" duration="4690000" />
     </task>
     <servers />
   </component>
