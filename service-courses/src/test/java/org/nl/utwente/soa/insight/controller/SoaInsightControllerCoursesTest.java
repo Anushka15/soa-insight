@@ -6,6 +6,7 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.nl.utwente.soa.controller.SoaInsightApplicationCourses;
+import org.nl.utwente.soa.controller.controller.SoaInsightControllerCourses;
 import org.nl.utwente.soa.controller.repository.CourseRepository;
 import org.nl.utwente.soa.insight.models.Course;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,10 +24,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest(
-        classes = SoaInsightApplicationCourses.class,
-        properties = "spring.main.allow-bean-definition-overriding=true"
-)
+@SpringBootTest(classes = SoaInsightApplicationCourses.class)
 @AutoConfigureMockMvc
 @TestPropertySource(locations = "classpath:application-test.properties")
 class SoaInsightControllerCoursesTest {
