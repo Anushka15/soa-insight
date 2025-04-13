@@ -429,8 +429,8 @@
             thumbnail
         };
 
-        const method = currentModuleId ? 'PUT' : 'POST';
-        const url = currentModuleId
+        const method = currentCourseId ? 'PUT' : 'POST';
+        const url = currentCourseId
             ? `/web-app/api/update-course/${currentCourseId}`
             : `/web-app/api/create-course`;
 
