@@ -5,30 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="55cb34df-ea91-4eb3-b412-ff8878a9b5ea" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/common-utils/src/main/java/org/nl/utwente/soa/insight/models/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/common-utils/src/main/java/org/nl/utwente/soa/insight/models/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/common-utils/target/classes/org/nl/utwente/soa/insight/models/User.class" beforeDir="false" afterPath="$PROJECT_DIR$/common-utils/target/classes/org/nl/utwente/soa/insight/models/User.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/common-utils/target/common-utils-1.0-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/common-utils/target/common-utils-1.0-SNAPSHOT.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-a/target/service-a-1.0-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/service-a/target/service-a-1.0-SNAPSHOT.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-a/target/service-a-1.0-SNAPSHOT.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/service-a/target/service-a-1.0-SNAPSHOT.jar.original" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-b/target/service-b-1.0-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/service-b/target/service-b-1.0-SNAPSHOT.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-b/target/service-b-1.0-SNAPSHOT.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/service-b/target/service-b-1.0-SNAPSHOT.jar.original" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-courses/target/service-courses-1.0-SNAPSHOT.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/service-courses/target/service-courses-1.0-SNAPSHOT.jar.original" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-environments/target/service-environments-1.0-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/service-environments/target/service-environments-1.0-SNAPSHOT.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-environments/target/service-environments-1.0-SNAPSHOT.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/service-environments/target/service-environments-1.0-SNAPSHOT.jar.original" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-lessons/target/service-lessons-1.0-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/service-lessons/target/service-lessons-1.0-SNAPSHOT.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-lessons/target/service-lessons-1.0-SNAPSHOT.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/service-lessons/target/service-lessons-1.0-SNAPSHOT.jar.original" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-modules/target/service-modules-1.0-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/service-modules/target/service-modules-1.0-SNAPSHOT.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-modules/target/service-modules-1.0-SNAPSHOT.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/service-modules/target/service-modules-1.0-SNAPSHOT.jar.original" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-user-management/src/main/java/org/nl/utwente/soa/insight/security/JwtUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/service-user-management/src/main/java/org/nl/utwente/soa/insight/security/JwtUtil.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-user-management/src/test/java/org/nl/utwente/soa/insight/controller/SoaInsightControllerUserTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/service-user-management/src/test/java/org/nl/utwente/soa/insight/controller/SoaInsightControllerUserTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-user-management/target/classes/org/nl/utwente/soa/insight/security/JwtUtil.class" beforeDir="false" afterPath="$PROJECT_DIR$/service-user-management/target/classes/org/nl/utwente/soa/insight/security/JwtUtil.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-user-management/target/service-user-management-1.0-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/service-user-management/target/service-user-management-1.0-SNAPSHOT.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-user-management/target/service-user-management-1.0-SNAPSHOT.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/service-user-management/target/service-user-management-1.0-SNAPSHOT.jar.original" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service-user-management/target/test-classes/org/nl/utwente/soa/insight/controller/SoaInsightControllerUserTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/service-user-management/target/test-classes/org/nl/utwente/soa/insight/controller/SoaInsightControllerUserTest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/web-app/target/web-app-1.0-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/web-app/target/web-app-1.0-SNAPSHOT.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/web-app/target/web-app-1.0-SNAPSHOT.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/web-app/target/web-app-1.0-SNAPSHOT.jar.original" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -69,6 +46,7 @@
     "JUnit.SoaInsightControllerUserTest.testGetAllUsers.executor": "Run",
     "JUnit.SoaInsightControllerUserTest.testGetUserById.executor": "Run",
     "JUnit.SoaInsightControllerWebAppTest.executor": "Run",
+    "JUnit.SoaInsightControllerWebAppTest.testGetAllCourses.executor": "Run",
     "Maven.common-utils [package].executor": "Run",
     "Maven.service-a [compile].executor": "Run",
     "Maven.service-a [package].executor": "Run",
@@ -148,9 +126,9 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="JUnit.SoaInsightControllerWebAppTest">
-    <configuration name="SoaInsightControllerAuthTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="service-user-management" />
+  <component name="RunManager" selected="JUnit.SoaInsightControllerCoursesTest.testGetAllCourses">
+    <configuration name="SoaInsightControllerCoursesTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="service-courses" />
       <extension name="coverage">
         <pattern>
           <option name="PATTERN" value="org.nl.utwente.soa.insight.controller.*" />
@@ -158,8 +136,24 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="org.nl.utwente.soa.insight.controller" />
-      <option name="MAIN_CLASS_NAME" value="org.nl.utwente.soa.insight.controller.SoaInsightControllerAuthTest" />
+      <option name="MAIN_CLASS_NAME" value="org.nl.utwente.soa.insight.controller.SoaInsightControllerCoursesTest" />
       <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SoaInsightControllerCoursesTest.testGetAllCourses" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="service-courses" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.nl.utwente.soa.insight.controller.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="org.nl.utwente.soa.insight.controller" />
+      <option name="MAIN_CLASS_NAME" value="org.nl.utwente.soa.insight.controller.SoaInsightControllerCoursesTest" />
+      <option name="METHOD_NAME" value="testGetAllCourses" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -179,38 +173,6 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="SoaInsightControllerUserTest.testGetAllUsers" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="service-user-management" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="org.nl.utwente.soa.insight.controller.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="org.nl.utwente.soa.insight.controller" />
-      <option name="MAIN_CLASS_NAME" value="org.nl.utwente.soa.insight.controller.SoaInsightControllerUserTest" />
-      <option name="METHOD_NAME" value="testGetAllUsers" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="SoaInsightControllerUserTest.testGetUserById" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="service-user-management" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="org.nl.utwente.soa.insight.controller.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="org.nl.utwente.soa.insight.controller" />
-      <option name="MAIN_CLASS_NAME" value="org.nl.utwente.soa.insight.controller.SoaInsightControllerUserTest" />
-      <option name="METHOD_NAME" value="testGetUserById" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="SoaInsightControllerWebAppTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="web-app" />
       <extension name="coverage">
@@ -222,6 +184,22 @@
       <option name="PACKAGE_NAME" value="org.nl.utwente.soa.insight.controller" />
       <option name="MAIN_CLASS_NAME" value="org.nl.utwente.soa.insight.controller.SoaInsightControllerWebAppTest" />
       <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SoaInsightControllerWebAppTest.testGetAllCourses" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="web-app" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.nl.utwente.soa.insight.controller.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="org.nl.utwente.soa.insight.controller" />
+      <option name="MAIN_CLASS_NAME" value="org.nl.utwente.soa.insight.controller.SoaInsightControllerWebAppTest" />
+      <option name="METHOD_NAME" value="testGetAllCourses" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -356,11 +334,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.SoaInsightControllerCoursesTest.testGetAllCourses" />
+        <item itemvalue="JUnit.SoaInsightControllerCoursesTest" />
+        <item itemvalue="JUnit.SoaInsightControllerWebAppTest.testGetAllCourses" />
         <item itemvalue="JUnit.SoaInsightControllerWebAppTest" />
         <item itemvalue="JUnit.SoaInsightControllerUserTest" />
-        <item itemvalue="JUnit.SoaInsightControllerUserTest.testGetUserById" />
-        <item itemvalue="JUnit.SoaInsightControllerUserTest.testGetAllUsers" />
-        <item itemvalue="JUnit.SoaInsightControllerAuthTest" />
       </list>
     </recent_temporary>
   </component>
@@ -421,7 +399,7 @@
       <workItem from="1744493944901" duration="2286000" />
       <workItem from="1744496239456" duration="7300000" />
       <workItem from="1744537272635" duration="48000" />
-      <workItem from="1744537842257" duration="10044000" />
+      <workItem from="1744537842257" duration="10349000" />
     </task>
     <servers />
   </component>

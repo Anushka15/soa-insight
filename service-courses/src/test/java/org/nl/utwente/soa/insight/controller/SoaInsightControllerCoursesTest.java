@@ -59,7 +59,7 @@ class SoaInsightControllerCoursesTest {
     void testGetAllCourses() throws Exception {
         mockMvc.perform(get("/api/service-courses/courses"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.content[0].title").value("Intro to AI"));
+                .andExpect(jsonPath("$[0].title").value("Intro to AI"));
     }
 
     @Test
