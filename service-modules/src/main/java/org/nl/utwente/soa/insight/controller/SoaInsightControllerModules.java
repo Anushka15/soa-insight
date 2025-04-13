@@ -3,6 +3,10 @@ package org.nl.utwente.soa.insight.controller;
 import org.nl.utwente.soa.insight.exceptions.ResourceNotFoundException;
 import org.nl.utwente.soa.insight.repository.ModuleRepository;
 import org.nl.utwente.soa.insight.models.Module;
+import org.nl.utwente.soa.insight.exceptions.ResourceNotFoundException;
+import org.nl.utwente.soa.insight.models.Module;
+import org.nl.utwente.soa.insight.models.ModuleRequest;
+import org.nl.utwente.soa.insight.repository.ModuleRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -34,7 +38,7 @@ public class SoaInsightControllerModules {
     }
 
     @PutMapping("/{moduleId}")
-    public Module updateModule(@PathVariable UUID moduleId, @RequestBody Module moduleDetails) {
+    public Module updateModule(@PathVariable UUID moduleId, @RequestBody ModuleRequest moduleDetails) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new ResourceNotFoundException("Module not found"));
 

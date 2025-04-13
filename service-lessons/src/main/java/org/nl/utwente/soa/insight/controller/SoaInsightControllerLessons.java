@@ -3,6 +3,10 @@ package org.nl.utwente.soa.insight.controller;
 import org.nl.utwente.soa.insight.exceptions.ResourceNotFoundException;
 import org.nl.utwente.soa.insight.models.Lesson;
 import org.nl.utwente.soa.insight.repository.LessonRepository;
+import org.nl.utwente.soa.insight.exceptions.ResourceNotFoundException;
+import org.nl.utwente.soa.insight.models.Lesson;
+import org.nl.utwente.soa.insight.models.LessonRequest;
+import org.nl.utwente.soa.insight.repository.LessonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -34,7 +38,7 @@ public class SoaInsightControllerLessons {
     }
 
     @PutMapping("/{lessonId}")
-    public Lesson updateLesson(@PathVariable UUID lessonId, @RequestBody Lesson lessonDetails) {
+    public Lesson updateLesson(@PathVariable UUID lessonId, @RequestBody LessonRequest lessonDetails) {
         Lesson lesson = lessonRepository.findById(lessonId)
                 .orElseThrow(() -> new ResourceNotFoundException("Lesson not found"));
 

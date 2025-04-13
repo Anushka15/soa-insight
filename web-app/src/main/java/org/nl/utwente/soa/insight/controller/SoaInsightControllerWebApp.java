@@ -45,7 +45,7 @@ class SoaInsightControllerWebApp {
 //            model.addAttribute("auth", auth);
 //            return "manage_courses";
 //        }
-        return "redirect:/";
+        return "manage_courses";
     }
 
     @GetMapping("/admin")

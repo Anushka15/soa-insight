@@ -12,7 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/auth")
+@RequestMapping("/api/service-auth")
 public class SoaInsightControllerAuth {
 
     private final AuthService authService;
@@ -20,11 +20,6 @@ public class SoaInsightControllerAuth {
     @Autowired
     public SoaInsightControllerAuth(AuthService authService) {
         this.authService = authService;
-    }
-
-    @GetMapping("/hello")
-    public String sayHello() {
-        return "Hello from Auth service";
     }
 
     // WORKS

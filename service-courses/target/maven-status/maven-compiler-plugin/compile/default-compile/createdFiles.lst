@@ -1,0 +1,5 @@
+org/nl/utwente/soa/controller/SoaInsightApplicationCourses.class
+org/nl/utwente/soa/controller/exceptions/ResourceNotFoundException.class
+org/nl/utwente/soa/controller/config/SecurityConfig.class
+org/nl/utwente/soa/controller/controller/SoaInsightControllerCourses.class
+org/nl/utwente/soa/controller/repository/CourseRepository.class

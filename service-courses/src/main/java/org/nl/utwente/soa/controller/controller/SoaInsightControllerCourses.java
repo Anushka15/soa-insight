@@ -3,12 +3,14 @@ package org.nl.utwente.soa.controller.controller;
 import org.nl.utwente.soa.controller.exceptions.ResourceNotFoundException;
 import org.nl.utwente.soa.controller.repository.CourseRepository;
 import org.nl.utwente.soa.insight.models.Course;
+
+import org.nl.utwente.soa.insight.models.Course;
+import org.nl.utwente.soa.insight.models.CourseRequest;
+import org.nl.utwente.soa.controller.repository.CourseRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -20,15 +22,8 @@ public class SoaInsightControllerCourses {
 
 
     @GetMapping("/courses")
-    public Page<Course> getCourses(@RequestParam(defaultValue = "0") int page,
-                                   @RequestParam(defaultValue = "10") int size,
-                                   @RequestParam(required = false) UUID instructorId) {
-        Pageable pageable = PageRequest.of(page, size);
-        if (instructorId != null) {
-            return courseRepository.findByInstructorId(instructorId, pageable);
-        } else {
-            return courseRepository.findAll(pageable);
-        }
+    public List<Course> getCourses() {
+        return courseRepository.findAll();
     }
 
     @PostMapping("/courses")
@@ -43,7 +38,7 @@ public class SoaInsightControllerCourses {
     }
 
     @PutMapping("/{courseId}")
-    public Course updateCourse(@PathVariable UUID courseId, @RequestBody Course courseDetails) {
+    public Course updateCourse(@PathVariable UUID courseId, @RequestBody CourseRequest courseDetails) {
         Course course = courseRepository.findById(courseId)
                 .orElseThrow(() -> new ResourceNotFoundException("Course not found"));
 

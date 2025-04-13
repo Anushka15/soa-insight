@@ -7,17 +7,17 @@ import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 
 import java.util.UUID;
 
-public class AssociateDeployedEnvironmentRequest {
+public class AssociateInstanceRequest {
     private String token;
 
     @JsonSerialize(using = ToStringSerializer.class)
     @JsonDeserialize(using = UUIDDeserializer.class)
     private UUID moduleId;
 
-    public AssociateDeployedEnvironmentRequest() {
+    public AssociateInstanceRequest() {
     }
 
-    public AssociateDeployedEnvironmentRequest(String token, UUID moduleId) {
+    public AssociateInstanceRequest(String token, UUID moduleId) {
         this.token = token;
         this.moduleId = moduleId;
     }

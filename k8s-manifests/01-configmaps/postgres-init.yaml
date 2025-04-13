@@ -18,7 +18,7 @@ data:
                              title VARCHAR(255) NOT NULL,
                              description TEXT,
                              thumbnail VARCHAR(255),
-                             instructor_id UUID NOT NULL,
+                             instructor_id UUID,
                              created_at TIMESTAMP WITH TIME ZONE NOT NULL,
                              updated_at TIMESTAMP WITH TIME ZONE NOT NULL
     );
@@ -55,7 +55,7 @@ data:
                              lesson_id UUID NOT NULL,
                              title VARCHAR(255) NOT NULL,
                              text TEXT,
-                             environment_id UUID NOT NULL,
+                             environment_id UUID,
                              number INTEGER,
                              created_at TIMESTAMP WITH TIME ZONE NOT NULL,
                              updated_at TIMESTAMP WITH TIME ZONE NOT NULL

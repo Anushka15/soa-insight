@@ -1,0 +1,5 @@
+/home/lancelot/Dev/twente/soa-insight/service-lessons/src/main/java/org/nl/utwente/soa/insight/controller/SoaInsightControllerLessons.java
+/home/lancelot/Dev/twente/soa-insight/service-lessons/src/main/java/org/nl/utwente/soa/insight/SoaInsightApplicationLessons.java
+/home/lancelot/Dev/twente/soa-insight/service-lessons/src/main/java/org/nl/utwente/soa/insight/config/SecurityConfig.java
+/home/lancelot/Dev/twente/soa-insight/service-lessons/src/main/java/org/nl/utwente/soa/insight/exceptions/ResourceNotFoundException.java
+/home/lancelot/Dev/twente/soa-insight/service-lessons/src/main/java/org/nl/utwente/soa/insight/repository/LessonRepository.java

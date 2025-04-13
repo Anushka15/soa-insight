@@ -1,0 +1,6 @@
+/home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/org/nl/utwente/soa/insight/SoaInsightWebApp.java
+/home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/org/nl/utwente/soa/insight/controller/SoaInsightControllerWebAppApi.java
+/home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/org/nl/utwente/soa/insight/config/WebSocketConfig.java
+/home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/org/nl/utwente/soa/insight/config/SecurityConfig.java
+/home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/org/nl/utwente/soa/insight/controller/WebSocketController.java
+/home/lancelot/Dev/twente/soa-insight/web-app/src/main/java/org/nl/utwente/soa/insight/controller/SoaInsightControllerWebApp.java

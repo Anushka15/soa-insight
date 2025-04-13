@@ -1,0 +1,6 @@
+org/nl/utwente/soa/insight/SoaInsightApplicationEnvironments.class
+org/nl/utwente/soa/insight/config/RabbitMQConfig.class
+org/nl/utwente/soa/insight/service/DeploymentService.class
+org/nl/utwente/soa/insight/messaging/DeployEventConsumer.class
+org/nl/utwente/soa/insight/controller/SoaInsightControllerEnvironments.class
+org/nl/utwente/soa/insight/repository/EnvironmentsRepository.class

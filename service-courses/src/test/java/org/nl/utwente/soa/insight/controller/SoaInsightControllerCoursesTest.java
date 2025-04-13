@@ -1,5 +1,6 @@
 package org.nl.utwente.soa.insight.controller;
 
+import org.nl.utwente.soa.insight.models.CourseRequest;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
@@ -90,7 +91,7 @@ class SoaInsightControllerCoursesTest {
 
     @Test
     void testUpdateCourse() throws Exception {
-        Course updated = new Course();
+        CourseRequest updated = new CourseRequest();
         updated.setTitle("Advanced AI");
         updated.setDescription("Deep dive");
         updated.setThumbnail("new.jpg");

@@ -2,12 +2,17 @@ package org.nl.utwente.soa.insight.controller;
 
 import org.nl.utwente.soa.insight.messaging.DeployEventProducer;
 import org.nl.utwente.soa.insight.security.JwtUtil;
-import org.nl.utwente.soa.insight.models.AssociateDeployedEnvironmentRequest;
+import org.nl.utwente.soa.insight.models.AssociateInstanceRequest;
 import org.nl.utwente.soa.insight.models.Module;
 import org.nl.utwente.soa.insight.repository.UserDeployedEnvironmentsRepository;
 import org.nl.utwente.soa.insight.repository.UserRepository;
 import org.nl.utwente.soa.insight.models.User;
 import org.nl.utwente.soa.insight.models.UserDeployedEnvironment;
+import org.nl.utwente.soa.insight.messaging.DeployEventProducer;
+import org.nl.utwente.soa.insight.models.*;
+import org.nl.utwente.soa.insight.repository.UserDeployedEnvironmentsRepository;
+import org.nl.utwente.soa.insight.repository.UserRepository;
+import org.nl.utwente.soa.insight.security.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +25,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/api/service-users")
 public class SoaInsightControllerUser {
 
     private final RestTemplate restTemplate = new RestTemplate();
@@ -38,14 +43,8 @@ public class SoaInsightControllerUser {
     }
 
     // WORKS
-    @GetMapping("/hello")
-    public String sayHello() {
-        return "Hello from User service";
-    }
-
-    // WORKS
     // Getting all users
-    @GetMapping("/get-all-users")
+    @GetMapping("/users")
     public List<User> get_all_users() {
         return userRepository.findAll();
     }
@@ -53,7 +52,25 @@ public class SoaInsightControllerUser {
     // WORKS
     // Getting a particular user with userId
     @GetMapping("/{userId}")
-    public ResponseEntity<User> getUserById(@PathVariable UUID userId) {
+    public ResponseEntity<User> getUserById(@PathVariable UUID userId, @RequestHeader("Authorization") String authHeader) {
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+        String token = authHeader.substring(7);
+        String extractUserId = JwtUtil.extractUserId(token);
+        Role extractedRole = JwtUtil.extractUserRole(token);
+
+
+        if (extractUserId == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+
+        if (!extractUserId.equals(userId.toString()) && !extractedRole.equals(Role.ADMIN)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(null);
+        }
+
+
+
         return userRepository.findById(userId)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -63,14 +80,30 @@ public class SoaInsightControllerUser {
     // If logged in as a STUDENT - gives 403
     // Works when logged in as ADMIN
     // Updating a user with a given userId
-    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{userId}")
-    public ResponseEntity<User> updateUser(@PathVariable UUID userId, @RequestBody User updatedUser) {
+    public ResponseEntity<User> updateUser(@PathVariable UUID userId, @RequestBody UserUpdateRequest updatedUser, @RequestHeader("Authorization") String authHeader) {
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+        String token = authHeader.substring(7);
+        String extractUserId = JwtUtil.extractUserId(token);
+        Role extractedRole = JwtUtil.extractUserRole(token);
+
+        if (extractUserId == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+
+        if (!extractUserId.equals(userId.toString()) && !extractedRole.equals(Role.ADMIN)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(null);
+        }
+
         return userRepository.findById(userId)
                 .map(existingUser -> {
                     existingUser.setEmail(updatedUser.getEmail());
                     existingUser.setFirstName(updatedUser.getFirstName());
                     existingUser.setLastName(updatedUser.getLastName());
+                    existingUser.setUserName(updatedUser.getUserName());
+                    existingUser.setRole(Role.valueOf(updatedUser.getRole()));
                     userRepository.save(existingUser);
                     return ResponseEntity.ok(existingUser);
                 })
@@ -81,9 +114,22 @@ public class SoaInsightControllerUser {
     // If logged in as a STUDENT - gives 403
     // Works when logged in as ADMIN
     // Deleting a user with a given userId
-    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{userId}")
-    public ResponseEntity<Void> deleteUser(@PathVariable UUID userId) {
+    public ResponseEntity<Void> deleteUser(@PathVariable UUID userId, @RequestHeader("Authorization") String authHeader) {
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+        String token = authHeader.substring(7);
+        String extractUserId = JwtUtil.extractUserId(token);
+        Role extractedRole = JwtUtil.extractUserRole(token);
+
+        if (extractUserId == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+
+        if (!extractUserId.equals(userId.toString()) && !extractedRole.equals(Role.ADMIN)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(null);
+        }
         if (!userRepository.existsById(userId)) {
             return ResponseEntity.notFound().build();
         }
@@ -91,14 +137,14 @@ public class SoaInsightControllerUser {
         return ResponseEntity.noContent().build();
     }
 
-    @PostMapping("/associate-deployed-environment")
-    public ResponseEntity<String> associateDeployedEnvironment(@RequestBody AssociateDeployedEnvironmentRequest associateDeployedEnvironmentRequest) {
+    @PostMapping("/associate-instance")
+    public ResponseEntity<String> associateInstance(@RequestBody AssociateInstanceRequest associateInstanceRequest) {
 
-        Module module = restTemplate.getForObject("http://nginx/api/service-modules/" + associateDeployedEnvironmentRequest.getModuleId(), Module.class);
+        Module module = restTemplate.getForObject("http://nginx/api/service-modules/" + associateInstanceRequest.getModuleId(), Module.class);
         if (module == null) {
             return new ResponseEntity<>("Module not found", HttpStatus.NOT_FOUND);
         }
-        String token = associateDeployedEnvironmentRequest.getToken();
+        String token = associateInstanceRequest.getToken();
         if (token == null || !token.startsWith("Bearer ")) {
             return new ResponseEntity<>("Invalid token", HttpStatus.UNAUTHORIZED);
         }
@@ -183,8 +229,8 @@ public class SoaInsightControllerUser {
         }
     }
 
-    @PutMapping("/associate-deployed-environment")
-    public ResponseEntity<String> associateDeployedEnvironment(@RequestBody UserDeployedEnvironment userDeployedEnvironment) {
+    @PutMapping("/associate-instance")
+    public ResponseEntity<String> updateAssociateInstance(@RequestBody UserDeployedEnvironment userDeployedEnvironment) {
         // just update with userDeployedEnvironmentRepository
         UserDeployedEnvironment existingUserDeployedEnvironment = userDeployedEnvironmentsRepository.findById(userDeployedEnvironment.getId()).orElse(null);
         if (existingUserDeployedEnvironment != null) {
@@ -198,8 +244,8 @@ public class SoaInsightControllerUser {
         }
     }
 
-    @DeleteMapping("/delete-deployed-environment/{instanceId}")
-    public ResponseEntity<String> deleteDeployedEnvironment(@PathVariable Long instanceId) {
+    @DeleteMapping("/delete-instance/{instanceId}")
+    public ResponseEntity<String> deleteInstance(@PathVariable Long instanceId) {
         try {
             userDeployedEnvironmentsRepository.deleteById(instanceId);
             return new ResponseEntity<>("Deleted deployed environment associated to user", HttpStatus.OK);
