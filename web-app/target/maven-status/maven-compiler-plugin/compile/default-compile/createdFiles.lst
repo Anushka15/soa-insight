@@ -1,6 +1,0 @@
-org/nl/utwente/soa/insight/controller/SoaInsightControllerWebAppApi.class
-org/nl/utwente/soa/insight/config/SecurityConfig.class
-org/nl/utwente/soa/insight/config/WebSocketConfig.class
-org/nl/utwente/soa/insight/controller/SoaInsightControllerWebApp.class
-org/nl/utwente/soa/insight/SoaInsightWebApp.class
-org/nl/utwente/soa/insight/controller/WebSocketController.class

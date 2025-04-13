@@ -1,0 +1,8 @@
+6bc4ab5bccf5079273abda538b1c30b5c9c4d329,DELETE,regular-file,common-utils/target/common-utils-1.0-SNAPSHOT.jar,21942,
+ebb72fa20f1b27d2b26528df80700c8ecbe891ef,DELETE,regular-file,service-a/target/service-a-1.0-SNAPSHOT.jar,51843866,
+fd379e5b43474a38e92aa86ea70457736be6af63,DELETE,regular-file,service-b/target/service-b-1.0-SNAPSHOT.jar,59848684,
+18c253be4bb5505ea44780b29c3e912037e4dfb0,DELETE,regular-file,service-environments/target/service-environments-1.0-SNAPSHOT.jar,86498851,
+5f8b51937ab09c57addf7a891bca90a40411a09d,DELETE,regular-file,service-lessons/target/service-lessons-1.0-SNAPSHOT.jar,49235042,
+4634635808a8fe949322be41873d0efe0734aee5,DELETE,regular-file,service-modules/target/service-modules-1.0-SNAPSHOT.jar,49235084,
+2036c5ad9ce03ce928547027d5d737708bee244c,DELETE,regular-file,service-user-management/target/service-user-management-1.0-SNAPSHOT.jar,53500317,
+13470e2a68075a15a410bf6d3011254ce1284b50,DELETE,regular-file,web-app/target/web-app-1.0-SNAPSHOT.jar,55486948,

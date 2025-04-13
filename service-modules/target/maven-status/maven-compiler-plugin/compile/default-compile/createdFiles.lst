@@ -1,5 +1,0 @@
-org/nl/utwente/soa/insight/controller/SoaInsightControllerModules.class
-org/nl/utwente/soa/insight/exceptions/ResourceNotFoundException.class
-org/nl/utwente/soa/insight/config/SecurityConfig.class
-org/nl/utwente/soa/insight/SoaInsightApplicationModules.class
-org/nl/utwente/soa/insight/repository/ModuleRepository.class
