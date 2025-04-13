@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.example</groupId>
+        <groupId>org.nl.utwente.soa.insight</groupId>
         <artifactId>soa-insight</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
@@ -51,8 +51,18 @@
             <artifactId>spring-security-web</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.example</groupId>
+            <groupId>org.nl.utwente.soa.insight</groupId>
             <artifactId>common-utils</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 
@@ -62,7 +72,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
-                    <mainClass>com.example.SoaInsightWebApp</mainClass>
+                    <mainClass>org.nl.utwente.soa.insight.SoaInsightWebApp</mainClass>
                 </configuration>
             </plugin>
             <plugin>
