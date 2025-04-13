@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.example</groupId>
+        <groupId>org.nl.utwente.soa.insight</groupId>
         <artifactId>soa-insight</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
@@ -68,14 +68,24 @@
         </dependency>
 
         <dependency>
-            <groupId>com.example</groupId>
+            <groupId>org.nl.utwente.soa.insight</groupId>
             <artifactId>common-utils</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.example</groupId>
+            <groupId>org.nl.utwente.soa.insight</groupId>
             <artifactId>service-user-management</artifactId>
             <version>1.0-SNAPSHOT</version>
             <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
         </dependency>
 
     </dependencies>
@@ -86,7 +96,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
-                    <mainClass>com.example.SoaInsightApplicationCourses</mainClass>
+                    <mainClass>org.nl.utwente.soa.controller.SoaInsightApplicationCourses</mainClass>
                 </configuration>
             </plugin>
 
