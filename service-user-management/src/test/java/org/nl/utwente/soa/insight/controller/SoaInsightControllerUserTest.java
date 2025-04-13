@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.nl.utwente.soa.insight.SoaInsightApplicationUser;
 import org.nl.utwente.soa.insight.models.Role;
 import org.nl.utwente.soa.insight.models.User;
+import org.nl.utwente.soa.insight.models.UserUpdateRequest;
 import org.nl.utwente.soa.insight.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -55,16 +56,10 @@ public class SoaInsightControllerUserTest {
 
         testUserId = userRepository.save(user).getId();
     }
-    @Test
-    void testHello() throws Exception {
-        mockMvc.perform(get("/api/users/hello"))
-                .andExpect(status().isOk())
-                .andExpect(content().string("Hello from User service"));
-    }
 
     @Test
     void testGetAllUsers() throws Exception {
-        mockMvc.perform(get("/api/users/get-all-users"))
+        mockMvc.perform(get("/api/service-users/users"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].email").value("user1@example.com"));
     }
@@ -79,12 +74,14 @@ public class SoaInsightControllerUserTest {
     @Test
     @WithMockUser(username = "admin", roles = {"ADMIN"})
     void testUpdateUser() throws Exception {
-        User updated = new User();
+        UserUpdateRequest updated = new UserUpdateRequest();
         updated.setFirstName("Updated");
         updated.setLastName("Name");
         updated.setEmail("updated@example.com");
+        updated.setUserName("Updated");
+        updated.setRole("STUDENT");
 
-        mockMvc.perform(put("/api/users/{userId}", testUserId)
+        mockMvc.perform(put("/api/service-users/{userId}", testUserId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(updated)))
                 .andExpect(status().isOk())
@@ -94,7 +91,7 @@ public class SoaInsightControllerUserTest {
     @Test
     @WithMockUser(username = "admin", roles = {"ADMIN"})
     void testDeleteUser() throws Exception {
-        mockMvc.perform(delete("/api/users/{userId}", testUserId))
+        mockMvc.perform(delete("/api/service-users/{userId}", testUserId))
                 .andExpect(status().isNoContent());
     }
 
