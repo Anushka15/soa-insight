@@ -53,12 +53,13 @@ public class DeployEventConsumer {
                         userDeployedEnvironment.setDeployedIp(basicDeployedEnvironment.getResultIp());
                         userDeployedEnvironment.setDisplayName(environment.getName());
 
-                        restTemplate.put("http://nginx/api/users/associate-deployed-environment", userDeployedEnvironment);
+                        restTemplate.put("http://nginx/api/service-users/associate-instance", userDeployedEnvironment);
                     } else {
                         logger.warn("Environment not found for ID: {}", event.getUserDeployedEnvironment().getEnvironmentId());
                     }
                     break;
                 case "RESTART":
+                    // TODO contact put endpoint to update name
                     Environment restartEnvironment = environmentsRepository.findById(event.getUserDeployedEnvironment().getEnvironmentId()).orElse(null);
                     deploymentService.restartDeployment(restartEnvironment, event.getUserDeployedEnvironment().getId());
                     break;
@@ -66,7 +67,7 @@ public class DeployEventConsumer {
                     Environment terminateEnvironment = environmentsRepository.findById(event.getUserDeployedEnvironment().getEnvironmentId()).orElse(null);
                     try {
                         deploymentService.terminateDeployment(terminateEnvironment, event.getUserDeployedEnvironment().getId());
-                        restTemplate.delete("http://nginx/api/users/delete-deployed-environment/" + event.getUserDeployedEnvironment().getId());
+                        restTemplate.delete("http://nginx/api/service-users/delete-instance/" + event.getUserDeployedEnvironment().getId());
                     } catch (Exception e) {
                         logger.error("Error terminating deployment for environmentId: {} with correlationId: {}",
                                 event.getUserDeployedEnvironment().getEnvironmentId(), event.getUserDeployedEnvironment(), e);

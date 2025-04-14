@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GET Request Information</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .info-block {
+            margin-bottom: 15px;
+        }
+        .key {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .value {
+            margin-left: 20px;
+            color: #34495e;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>GET Request Information</h1>
+        {% for key, value in request_info.items() %}
+        <div class="info-block">
+            <div class="key">{{ key }}:</div>
+            <div class="value">{{ value }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

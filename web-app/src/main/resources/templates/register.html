@@ -54,7 +54,7 @@
         <input type="text" id="lastName" placeholder="Last Name" required>
         <select id="role" required>
             <option value="STUDENT">Student</option>
-            <option value="TEACHER">Teacher</option>
+            <option value="INSTRUCTOR">Instructor</option>
         </select>
         <button type="submit">Register</button>
         <p id="registerError" class="error"></p>
@@ -78,7 +78,7 @@
       };
 
       try {
-        const res = await fetch("/api/auth/register", {
+        const res = await fetch("/api/service-auth/register", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),

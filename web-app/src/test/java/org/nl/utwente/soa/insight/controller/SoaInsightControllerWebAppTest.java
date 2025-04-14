@@ -49,28 +49,35 @@ class SoaInsightControllerWebAppTest {
     void testGetAllCourses() throws Exception {
         UUID courseId = UUID.randomUUID();
         Course course = new Course();
+        course.setId(courseId);
         course.setTitle("Intro to AI");
         course.setDescription("Basics of AI and ML");
         course.setThumbnail("ai.jpg");
-        course.setCreatedAt(OffsetDateTime.now(ZoneOffset.UTC));
-        course.setUpdatedAt(OffsetDateTime.now(ZoneOffset.UTC));
         course.setInstructorId(UUID.randomUUID());
-        course.setId(courseId);
-        RestResponse<Course> sampleResponse = new RestResponse<>();
-        sampleResponse.setContent(List.of(course));
+        course.setCreatedAt(OffsetDateTime.now());
+        course.setUpdatedAt(OffsetDateTime.now());
+
+        // Because the controller returns List<Course> from List.class,
+        // we must suppress unchecked warnings and cast.
+        @SuppressWarnings("unchecked")
+        List<Course> courseList = List.of(course);
+
+        ResponseEntity<List> response = new ResponseEntity<>(courseList, HttpStatus.OK);
 
         when(restTemplate.exchange(
                 eq("http://nginx/api/service-courses/courses"),
                 eq(HttpMethod.GET),
                 any(HttpEntity.class),
-                ArgumentMatchers.<ParameterizedTypeReference<RestResponse<Course>>>any())
-        ).thenReturn(ResponseEntity.ok(sampleResponse));
+                eq(List.class)
+        )).thenReturn(response);
 
         mockMvc.perform(get("/api/get-all-courses")
                         .header("Authorization", "Bearer mock-jwt"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].title").value("Intro to AI"));
+                .andExpect(jsonPath("$[0].title").value("Intro to AI"))
+                .andExpect(jsonPath("$[0].description").value("Basics of AI and ML"));
     }
+
 
     @Test
     void testGetAllUsers() throws Exception {
@@ -88,10 +95,10 @@ class SoaInsightControllerWebAppTest {
         RestResponse<User> sampleResponse = new RestResponse<>();
         sampleResponse.setContent(List.of(user));
 
-        when(restTemplate.getForObject(eq("http://nginx/api/users/get-all-users"), eq(RestResponse.class)))
+        when(restTemplate.getForObject(eq("http://nginx/api/service-users/users"), eq(RestResponse.class)))
                 .thenReturn(sampleResponse);
 
-        mockMvc.perform(get("/api/get-all-users"))
+        mockMvc.perform(get("/api/users"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].email").value("user1@example.com"));
     }
@@ -202,7 +209,7 @@ class SoaInsightControllerWebAppTest {
         ResponseEntity<List> mockResponse = new ResponseEntity<>(mockList, HttpStatus.OK);
 
         when(restTemplate.exchange(
-                eq("http://nginx/api/users/running-instances"),
+                eq("http://nginx/api/service-users/running-instances"),
                 eq(HttpMethod.GET),
                 any(HttpEntity.class),
                 eq(List.class)
@@ -266,7 +273,7 @@ class SoaInsightControllerWebAppTest {
         ResponseEntity<String> mockResponse = new ResponseEntity<>("Deployed", HttpStatus.OK);
 
         when(restTemplate.exchange(
-                eq("http://nginx/api/users/associate-deployed-environment"),
+                eq("http://nginx/api/service-users/associate-instance"),
                 eq(HttpMethod.POST),
                 any(HttpEntity.class),
                 eq(String.class)

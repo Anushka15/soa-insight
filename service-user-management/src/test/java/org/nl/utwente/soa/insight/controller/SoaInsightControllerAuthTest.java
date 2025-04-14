@@ -47,14 +47,6 @@ public class SoaInsightControllerAuthTest {
     void setUp() {
         userId = UUID.randomUUID();
     }
-
-    @Test
-    void testHelloEndpoint() throws Exception {
-        mockMvc.perform(get("/api/auth/hello"))
-                .andExpect(status().isOk())
-                .andExpect(content().string("Hello from Auth service"));
-    }
-
     @Test
     void testRegisterAndLoginFlow() throws Exception {
         RegisterUser register = new RegisterUser();
@@ -64,7 +56,7 @@ public class SoaInsightControllerAuthTest {
         register.setRole("ADMIN");
 
 
-        mockMvc.perform(post("/api/auth/register")
+        mockMvc.perform(post("/api/service-auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(register)))
                 .andExpect(status().isOk())
@@ -75,7 +67,7 @@ public class SoaInsightControllerAuthTest {
         login.setPassword(password);
 
 
-        mockMvc.perform(post("/api/auth/login")
+        mockMvc.perform(post("/api/service-auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(login)))
                 .andExpect(status().isOk())

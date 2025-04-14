@@ -1,5 +1,6 @@
 package org.nl.utwente.soa.insight.security;
 
+import org.nl.utwente.soa.insight.models.Role;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -11,9 +12,8 @@ import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
 import java.security.Key;
-import java.util.Base64;
-import java.util.Date;
-import java.util.UUID;
+import java.util.*;
+
 public class JwtUtil {
     private static final String SECRET = "please-help-me-ferygudslgkrehfdiuslgbitresvfn uipgerznzgbrjeskjg;rebgbersgr!!!!!:r;;gre;g;regknrenjkgnresjkbjgreqbhgfkaezrvbgfvezqufvkeuZGVEZIGKHEZ"; // Must match auth service
 
@@ -30,6 +30,25 @@ public class JwtUtil {
 
             System.out.println("Token claims: " + claims);
             return claims.getSubject();
+        } catch (Exception e) {
+            System.out.println("Token validation error: " + e.getMessage());
+            throw e;
+        }
+    }
+
+    public static Role extractUserRole(String token) {
+        try {
+            Key key = Keys.hmacShaKeyFor(SECRET.getBytes());
+            System.out.println("Using secret key: " + SECRET);
+
+            Claims claims = Jwts.parserBuilder()
+                    .setSigningKey(key)
+                    .build()
+                    .parseClaimsJws(token)
+                    .getBody();
+
+            System.out.println("Token claims: " + claims);
+            return Role.valueOf((String) claims.get("role"));
         } catch (Exception e) {
             System.out.println("Token validation error: " + e.getMessage());
             throw e;
@@ -53,12 +72,17 @@ public class JwtUtil {
         }
     }
 
-    public static String generateToken(UUID userId) {
+
+
+    public static String generateToken(UUID userId, Role role) {
         Key key = Keys.hmacShaKeyFor(SECRET.getBytes());
+//        HashMap<String, Object> claims = new HashMap<>();
+//        claims.put("role", role);
         return Jwts.builder()
                 .setSubject(userId.toString())
+                .claim("role", role)
                 .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 10)) // 10 hours
+                .setExpiration(new Date(System.currentTimeMillis() + 1000L * 60 * 60 * 24*30)) // 1
                 .signWith(key, SignatureAlgorithm.HS256)
                 .compact();
     }
