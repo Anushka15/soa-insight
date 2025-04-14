@@ -9,6 +9,7 @@ import org.nl.utwente.soa.insight.models.LessonRequest;
 import org.nl.utwente.soa.insight.repository.LessonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.UUID;
@@ -19,6 +20,8 @@ public class SoaInsightControllerLessons {
 
     @Autowired
     private LessonRepository lessonRepository;
+
+    private RestTemplate restTemplate = new RestTemplate();
 
     @GetMapping("/{courseId}/lessons")
     public List<Lesson> getLessonsByCourseId(@PathVariable UUID courseId) {
@@ -49,10 +52,27 @@ public class SoaInsightControllerLessons {
         return lessonRepository.save(lesson);
     }
 
+    @DeleteMapping("/{courseId}/lessons")
+    public void deleteLessonsByCourseId(@PathVariable UUID courseId) {
+        List<Lesson> lessons = lessonRepository.findByCourseId(courseId);
+        for (Lesson lesson : lessons) {
+            deleteLesson(lesson.getId());
+        }
+    }
+
+
     @DeleteMapping("/{lessonId}")
     public void deleteLesson(@PathVariable UUID lessonId) {
         Lesson lesson = lessonRepository.findById(lessonId)
                 .orElseThrow(() -> new ResourceNotFoundException("Lesson not found"));
+
+        // Delete associated modules first
+        try {
+            restTemplate.delete("http://nginx/api/service-modules/" + lessonId + "/modules");
+        } catch (Exception e) {
+            // Log the error but continue with lesson deletion
+            System.err.println("Error deleting associated modules: " + e.getMessage());
+        }
 
         lessonRepository.delete(lesson);
     }

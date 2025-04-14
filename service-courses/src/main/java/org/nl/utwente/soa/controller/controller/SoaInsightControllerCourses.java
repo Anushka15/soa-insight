@@ -9,6 +9,7 @@ import org.nl.utwente.soa.insight.models.CourseRequest;
 import org.nl.utwente.soa.controller.repository.CourseRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.UUID;
@@ -20,6 +21,8 @@ public class SoaInsightControllerCourses {
     @Autowired
     private CourseRepository courseRepository;
 
+
+    private RestTemplate restTemplate = new RestTemplate();
 
     @GetMapping("/courses")
     public List<Course> getCourses() {
@@ -53,6 +56,14 @@ public class SoaInsightControllerCourses {
     public void deleteCourse(@PathVariable UUID courseId) {
         Course course = courseRepository.findById(courseId)
                 .orElseThrow(() -> new ResourceNotFoundException("Course not found"));
+
+        // Delete associated lessons first
+        try {
+            restTemplate.delete("http://nginx/api/service-lessons/" + courseId + "/lessons");
+        } catch (Exception e) {
+            // Log the error but continue with course deletion
+            System.err.println("Error deleting associated lessons: " + e.getMessage());
+        }
 
         courseRepository.delete(course);
     }

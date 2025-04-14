@@ -2,6 +2,7 @@ package org.nl.utwente.soa.insight.controller;
 
 import org.nl.utwente.soa.insight.exceptions.ResourceNotFoundException;
 import org.nl.utwente.soa.insight.repository.ModuleRepository;
+import org.nl.utwente.soa.insight.models.Lesson;
 import org.nl.utwente.soa.insight.models.Module;
 import org.nl.utwente.soa.insight.exceptions.ResourceNotFoundException;
 import org.nl.utwente.soa.insight.models.Module;
@@ -56,5 +57,13 @@ public class SoaInsightControllerModules {
                 .orElseThrow(() -> new ResourceNotFoundException("Module not found"));
 
         moduleRepository.delete(module);
+    }
+
+    @DeleteMapping("/{lessonId}/modules")
+    public void deleteLessonsByCourseId(@PathVariable UUID lessonId) {
+        List<Module> modules = moduleRepository.findByLessonId(lessonId);
+        for (Module module : modules) {
+            deleteModule(module.getId());
+        }
     }
 }
