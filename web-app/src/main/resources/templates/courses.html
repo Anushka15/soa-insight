@@ -126,12 +126,16 @@
 
                     instances.forEach(instance => {
                         let instanceHtml = `<div class="instance" id="${instance.id}">
-        <h3>Environment ID: ${instance.display_name}</h3>
+        <h3>Environment : ${instance.displayName}</h3>
         <p>IP: ${instance.deployedIp || 'Pending...'}</p>
         <p>Port: ${instance.deployedPort || 'Pending...'}</p>
         <p>Created: ${new Date(instance.createdAt).toLocaleString()}</p>
         <button onclick="restartInstance('${instance.id}')">Restart</button>
-        <button onclick="terminateInstance('${instance.id}')">Terminate</button>
+        <button onclick="terminateInstance('${instance.id}')">Terminate</button>`;
+                        if (instance.deployedIp) {
+                            instanceHtml += `<a href="http://${instance.deployedIp}:${instance.deployedPort}" target="_blank">Go there</a>`;
+                        }
+                        instanceHtml += `
     </div>`;
                         container.innerHTML += instanceHtml;
                     });
@@ -170,6 +174,7 @@
         }
 
     </script>
+    <script th:replace="fragments/navbar :: script"></script>
 
 </head>
 <body>

@@ -2,6 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Manage Courses</title>
+    <link rel="stylesheet" th:href="@{/web-app/css/styles.css}">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -69,6 +70,7 @@
             height: 100px;
         }
     </style>
+    <script th:replace="fragments/navbar :: script"></script>
 </head>
 <body>
 <div th:insert="fragments/navbar :: nav"></div>
@@ -443,7 +445,6 @@
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
-                return response.json();
             })
             .then(() => {
                 toggleForm('course-form', false);
@@ -487,7 +488,6 @@
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
-                return response.json();
             })
             .then(() => {
                 toggleForm('lesson-form', false);
@@ -533,7 +533,6 @@
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
-                return response.json();
             })
             .then(() => {
                 toggleForm('module-form', false);

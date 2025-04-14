@@ -36,26 +36,30 @@
           color: white;
         }
     </style>
+    <script th:replace="fragments/navbar :: script"></script>
+
 </head>
-<body>
-<h2>User Management</h2>
-<div id="userContainer"></div>
+    <body>
+    <div th:insert="fragments/navbar :: nav"></div>
 
-<!-- Edit Modal -->
-<div id="editModal" style="display:none; background:white; padding:20px; border:1px solid #ccc;">
-    <h3>Edit User</h3>
-    <input id="editUserName" type="text" placeholder="Username"><br><br>
-    <input id="editEmail" type="email" placeholder="Email"><br><br>
-    <input id="editFirstName" type="text" placeholder="First Name"><br><br>
-    <input id="editLastName" type="text" placeholder="Last Name"><br><br>
-    <input id="editRole" type="text" placeholder="Role"><br><br>
-    <button onclick="submitEdit()">Save</button>
-    <button onclick="closeModal()">Cancel</button>
-</div>
+    <h2>User Management</h2>
+    <div id="userContainer"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/jwt-decode/build/jwt-decode.min.js"></script>
-<script>
-    let editUserId = null;
+    <!-- Edit Modal -->
+    <div id="editModal" style="display:none; background:white; padding:20px; border:1px solid #ccc;">
+        <h3>Edit User</h3>
+        <input id="editUserName" type="text" placeholder="Username"/><br/><br/>
+        <input id="editEmail" type="email" placeholder="Email"/><br/><br/>
+        <input id="editFirstName" type="text" placeholder="First Name"/><br/><br/>
+        <input id="editLastName" type="text" placeholder="Last Name"/><br/><br/>
+        <input id="editRole" type="text" placeholder="Role"/><br/><br/>
+        <button onclick="submitEdit()">Save</button>
+        <button onclick="closeModal()">Cancel</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jwt-decode/build/jwt-decode.min.js"></script>
+    <script>
+        let editUserId = null;
 
     document.addEventListener("DOMContentLoaded", () => {
       const token = localStorage.getItem("token");
