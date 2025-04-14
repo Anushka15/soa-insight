@@ -12,9 +12,8 @@ To start the project, be sure to have minikube, kubectl, and have minikube start
 YOU WILL PROBABLY GET THIS ERROR : SVC_UNREACHABLE, do not worry about it, it is just that the script queries for the nginx instance even though it may not be up yet, it should still output the url to connect to.
 To access the web-app, go to http://ip:port/web-app/
 
-If there are docker errors during the build process, it is likely that it's just that the .jar files were not pushed to git, so you have to run the maven "package" command on each service.
+If there are docker errors during the build process, it is likely that it's just that the .jar files were not pushed to git, so you have to run `mvn package` to generate them all.
 
-As of now we only have dummy implementations of the services, but we have synchronous and asynchronous communication.
 
 ## Final deliverable
 
