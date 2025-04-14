@@ -11,8 +11,8 @@ docker build -t soa-service-modules ./service-modules
 docker build -t soa-service-environments ./service-environments
 docker build -t soa-service-user-management ./service-user-management
 
-docker build -t localhost:5000/soa-demo-get-playground ./docker-environments/get_playground
-docker push localhost:5000/soa-demo-get-playground
+# docker build -t localhost:5000/soa-demo-get-playground ./docker-environments/get_playground
+# docker push localhost:5000/soa-demo-get-playground
 
 echo "Docker builds OK!"
 
