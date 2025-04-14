@@ -1,11 +1,11 @@
-# soa-insight
-
-# For the peer-reviewers !
-
-Hello and thank you for looking at our project !
+# InSight
 
 This project is a self-hosted learning platform. Each course is made of lessons, and each lesson is made of modules.
 Modules can have "environments" : those are containarized environments that the user can access to do some exercises.
+
+# For the teachers reviewing the project
+
+Hello and thank you for reviewing our project !
 
 To start the project, be sure to have minikube, kubectl, and have minikube started (`minikube start`). Then doing `./init_run.sh` should be enough to get the project running.
 
@@ -16,6 +16,10 @@ If there are docker errors during the build process, it is likely that it's just
 
 As of now we only have dummy implementations of the services, but we have synchronous and asynchronous communication.
 
+## Final deliverable
+
+Each service has its own folder, with source code and tests. You may also find the OpenAPI specification in the file `openapi.yaml`.
+
 # Manual k8s workflow :
 
 IN THE SAME TERMINAL :
@@ -25,8 +29,6 @@ From the root directory (where the README is)
 # First compile all the jars (package command in maven), then
 eval $(minikube -p minikube docker-env) # to have the images available in k8s' repo
 docker build -t soa-web-app ./web-app
-docker build -t soa-service-a ./service-a
-docker build -t soa-service-b ./service-b
 docker build -t soa-service-courses ./service-courses
 docker build -t soa-service-lessons ./service-lessons
 docker build -t soa-service-modules ./service-modules
@@ -49,7 +51,7 @@ kubectl apply -f k8s-manifests/09-rbac/
 ```
 
 
-### To get the app's ip
+### To get the app's ip/port
 
 ```bash
 minikube service nginx --url -n soa-insight

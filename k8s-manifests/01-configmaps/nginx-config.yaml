@@ -13,19 +13,6 @@ data:
         server {
             listen 80;
 
-            location /api/service-a/ {
-                proxy_pass http://service-a.soa-insight.svc.cluster.local:8081;
-                rewrite ^/api/service-a/(.*)$ /api/service-a/$1 break;
-                proxy_set_header Host $host;
-                proxy_set_header X-Real-IP $remote_addr;
-            }
-
-            location /api/service-b/ {
-                proxy_pass http://service-b.soa-insight.svc.cluster.local:8082;
-                rewrite ^/api/service-b/(.*)$ /api/service-b/$1 break;
-                proxy_set_header Host $host;
-                proxy_set_header X-Real-IP $remote_addr;
-            }
 
             location /web-app/ {
                 proxy_pass http://web-app.soa-insight.svc.cluster.local:8083;
