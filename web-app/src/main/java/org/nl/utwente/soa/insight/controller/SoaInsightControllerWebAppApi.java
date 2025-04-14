@@ -19,8 +19,12 @@ import java.util.UUID;
 @RequestMapping("/api")
 class SoaInsightControllerWebAppApi {
 
-    @Autowired
     private RestTemplate restTemplate;
+
+    @Autowired
+    public SoaInsightControllerWebAppApi(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
+    }
 
     @GetMapping("/get-all-courses")
     public List<Course> get_all_courses(@RequestHeader("Authorization") String authHeader) {
