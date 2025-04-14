@@ -27,7 +27,8 @@ data:
     VALUES
         ('450e8400-e29b-41d4-a716-446655440000', 'Course 1', 'Description of Course 1', 'thumbnail1.png', gen_random_uuid(), NOW(), NOW()),
         ('450e8400-e29b-41d4-a716-446655440001', 'Course 2', 'Description of Course 2', 'thumbnail2.png', gen_random_uuid(), NOW(), NOW()),
-        ('450e8400-e29b-41d4-a716-446655440002', 'Course 3', 'Description of Course 3', 'thumbnail3.png', gen_random_uuid(), NOW(), NOW());
+        ('450e8400-e29b-41d4-a716-446655440002', 'Course 3', 'Description of Course 3', 'thumbnail3.png', gen_random_uuid(), NOW(), NOW()),
+        ('450e8400-e29b-41d4-a716-446655440003', 'Web security', 'Learn about web security fundamentals', 'web-security.png', gen_random_uuid(), NOW(), NOW());
 
     \c service_lessons;
 
@@ -46,7 +47,9 @@ data:
         ('550e8400-e29b-41d4-a716-446655440000', '450e8400-e29b-41d4-a716-446655440000', 'Lesson 1', 'Description of Lesson 1 in course 1', 1, NOW(), NOW()),
         ('550e8400-e29b-41d4-a716-446655440010', '450e8400-e29b-41d4-a716-446655440000', 'Lesson 2', 'Description of Lesson 2 in course 1', 1, NOW(), NOW()),
         ('550e8400-e29b-41d4-a716-446655440001', '450e8400-e29b-41d4-a716-446655440001', 'Lesson 1', 'Description of Lesson 1, in course 2', 2, NOW(), NOW()),
-        ('550e8400-e29b-41d4-a716-446655440002', '450e8400-e29b-41d4-a716-446655440002', 'Lesson 1', 'Description of Lesson 1, in course 3', 3, NOW(), NOW());
+        ('550e8400-e29b-41d4-a716-446655440002', '450e8400-e29b-41d4-a716-446655440002', 'Lesson 1', 'Description of Lesson 1, in course 3', 3, NOW(), NOW()),
+        ('550e8400-e29b-41d4-a716-446655440003', '450e8400-e29b-41d4-a716-446655440003', 'HTTP requests', 'Understanding HTTP requests basics', 1, NOW(), NOW()),
+        ('550e8400-e29b-41d4-a716-446655440004', '450e8400-e29b-41d4-a716-446655440003', 'SQL Injection', 'Understanding SQL injection vulnerabilities', 2, NOW(), NOW());
 
     \c service_modules;
 
@@ -67,7 +70,10 @@ data:
         (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440000', 'Module 2 for course 1 lesson 1', 'Text for Module 2', '660e8400-e29b-41d4-a716-446655440001', 1, NOW(), NOW()),
         (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440010', 'Module 1', 'Text for Module 1 for course 1 lesson 2', '660e8400-e29b-41d4-a716-446655440000', 1, NOW(), NOW()),
         (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440001', 'Module 2', 'Text for Module 2', '660e8400-e29b-41d4-a716-446655440000', 2, NOW(), NOW()),
-        (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440002', 'Module 3', 'Text for Module 3', '660e8400-e29b-41d4-a716-446655440000', 3, NOW(), NOW());
+        (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440002', 'Module 3', 'Text for Module 3', '660e8400-e29b-41d4-a716-446655440000', 3, NOW(), NOW()),
+        (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440003', 'Learn GET', 'Understanding GET requests', '660e8400-e29b-41d4-a716-446655440003', 1, NOW(), NOW()),
+        (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440003', 'Learn POST', 'Understanding POST requests', '660e8400-e29b-41d4-a716-446655440004', 2, NOW(), NOW()),
+        (gen_random_uuid(), '550e8400-e29b-41d4-a716-446655440004', 'Introduction to SQL injection', 'Basic concepts of SQL injection', '660e8400-e29b-41d4-a716-446655440005', 1, NOW(), NOW());
 
     \c service_environments;
 
@@ -85,8 +91,13 @@ data:
     VALUES
         ('660e8400-e29b-41d4-a716-446655440000', 'Environment 1', 'Description of Environment 1', 'nginx', 80, NOW(), NOW()),
         ('660e8400-e29b-41d4-a716-446655440001', 'Environment 2', 'Description of Environment 2', 'nginx', 80, NOW(), NOW()),
-        ('660e8400-e29b-41d4-a716-446655440002', 'Environment 3', 'Description of Environment 3', 'nginx', 80, NOW(), NOW());
-
+        ('660e8400-e29b-41d4-a716-446655440002', 'Environment 3', 'Description of Environment 3', 'nginx', 80, NOW(), NOW()),
+        ('660e8400-e29b-41d4-a716-446655440003', 'GET Playground', 'A place to play with GET requests', 'kennethreitz/httpbin', 80, NOW(), NOW()),
+        ('660e8400-e29b-41d4-a716-446655440004', 'POST Playground', 'A place to play with POST requests', 'kennethreitz/httpbin', 80, NOW(), NOW()),
+        ('660e8400-e29b-41d4-a716-446655440005', 'Basic SQL Injection', 'A place to learn about thhe basics of SQL injection', 'aisge/sqlinjection', 80, NOW(), NOW());
+    
+    
+    
     \c service_users;
 
     CREATE TABLE users (

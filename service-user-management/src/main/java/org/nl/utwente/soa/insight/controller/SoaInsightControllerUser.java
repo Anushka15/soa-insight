@@ -237,6 +237,8 @@ public class SoaInsightControllerUser {
             existingUserDeployedEnvironment.setUserId(userDeployedEnvironment.getUserId());
             existingUserDeployedEnvironment.setDeployedIp(userDeployedEnvironment.getDeployedIp());
             existingUserDeployedEnvironment.setDeployedPort(userDeployedEnvironment.getDeployedPort());
+            existingUserDeployedEnvironment.setDisplayName(userDeployedEnvironment.getDisplayName());
+            existingUserDeployedEnvironment.setEnvironmentId(userDeployedEnvironment.getEnvironmentId());
             userDeployedEnvironmentsRepository.save(existingUserDeployedEnvironment);
             return new ResponseEntity<>("Updated deployed environment associated to user", HttpStatus.OK);
         } else {

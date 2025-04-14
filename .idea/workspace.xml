@@ -5,10 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="55cb34df-ea91-4eb3-b412-ff8878a9b5ea" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/web-app/src/main/resources/templates/courses.html" beforeDir="false" afterPath="$PROJECT_DIR$/web-app/src/main/resources/templates/courses.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/web-app/src/main/resources/templates/manage_courses.html" beforeDir="false" afterPath="$PROJECT_DIR$/web-app/src/main/resources/templates/manage_courses.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/web-app/src/main/resources/templates/users.html" beforeDir="false" afterPath="$PROJECT_DIR$/web-app/src/main/resources/templates/users.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/k8s-manifests/01-configmaps/postgres-init.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/k8s-manifests/01-configmaps/postgres-init.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -403,7 +400,7 @@
       <workItem from="1744496239456" duration="7300000" />
       <workItem from="1744537272635" duration="48000" />
       <workItem from="1744537842257" duration="10349000" />
-      <workItem from="1744615834307" duration="2282000" />
+      <workItem from="1744615834307" duration="3362000" />
     </task>
     <servers />
   </component>
